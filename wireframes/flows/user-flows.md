@@ -1,8 +1,9 @@
 # User Flow Diagrams
 
 **Project**: Smart Nutrition Assistant
-**Version**: 1.0
+**Version**: 1.1
 **Date**: 2026-01-06
+**Updated**: Added Flow 6 - AI Food Scanning & Logging
 
 ---
 
@@ -576,6 +577,162 @@
 
 ---
 
+## Flow 6: AI Food Scanning & Logging 🆕
+
+**Duration**: 1-2 minutes
+**Goal**: Scan food, get nutrition info, log meal
+
+```
+┌─────────────────────┐
+│   Home Feed         │ (2.1)
+│                     │
+│  [Scan Button]      │
+│  Bottom right FAB   │
+└──────────┬──────────┘
+           │
+           └──[Tap Scan Button]
+              │
+              ▼
+┌─────────────────────────────────────┐
+│   Smart Menu Scanner                │ (5.1)
+│                                     │
+│  ┌──────────────────────────────┐  │
+│  │   Camera Viewfinder          │  │
+│  │                              │  │
+│  │   [AI Ready - Waiting...]    │  │
+│  │                              │  │
+│  │   Point camera at food       │  │
+│  └──────────────────────────────┘  │
+│                                     │
+│  Mode: [Food] [Menu] [Barcode]     │
+│                                     │
+│  Budget: 1,247 cal remaining       │
+│                                     │
+│  [Gallery] [📸 Capture] [History]  │
+└────┬───────────────────────────────┘
+     │
+     ├──[Capture Photo]
+     │  │
+     │  ▼
+     │  ┌─────────────────────┐
+     │  │  AI Processing      │
+     │  │                     │
+     │  │  🤖 Analyzing...    │
+     │  │  Using nateraw/food │
+     │  │  (HuggingFace)      │
+     │  │                     │
+     │  │  ~100ms inference   │
+     │  └──────────┬──────────┘
+     │             │
+     │             ▼
+     │  ┌─────────────────────────────────────┐
+     │  │   Scanner Results                   │ (5.2)
+     │  │                                     │
+     │  │  ✅ Detected: Pho Bo (92%)         │
+     │  │                                     │
+     │  │  ┌───────────────────────────────┐ │
+     │  │  │ Estimated Nutrition            │ │
+     │  │  │                                │ │
+     │  │  │ 450 kcal                      │ │
+     │  │  │ per serving (regular bowl)    │ │
+     │  │  │                                │ │
+     │  │  │ [-] 1 serving [+]             │ │
+     │  │  └───────────────────────────────┘ │
+     │  │                                     │
+     │  │  Budget Impact:                     │
+     │  │  1,247 - 450 = 797 cal remaining   │
+     │  │                                     │
+     │  │  Macros:                            │
+     │  │  🥖 Carbs: 45g                      │
+     │  │  🥩 Protein: 28g                    │
+     │  │  🥑 Fat: 12g                        │
+     │  │                                     │
+     │  │  💡 AI Alternatives: (Premium)     │
+     │  │  • Chicken Salad (-130 cal)        │
+     │  │  • Pho Ga (-70 cal)                │
+     │  │                                     │
+     │  │  [Cancel] [✓ Log Meal]             │
+     │  └────┬────────────────────┬──────────┘
+     │       │                    │
+     │       │                    └─[Cancel]──► Back to Scanner
+     │       │
+     │       └──[Log Meal]
+     │          │
+     │          ▼
+     │  ┌─────────────────────────────────────┐
+     │  │   Meal Logged Confirmation          │ (5.3)
+     │  │                                     │
+     │  │  ✅ Meal Logged!                    │
+     │  │  🎉 Confetti Animation              │
+     │  │                                     │
+     │  │  Pho Bo - 450 cal                   │
+     │  │  Lunch • 12:45 PM                   │
+     │  │                                     │
+     │  │  Budget Update:                     │
+     │  │  1,247 → 797 cal remaining          │
+     │  │                                     │
+     │  │  🔥 7-day logging streak!           │
+     │  │                                     │
+     │  │  🤖 AI Insight:                     │
+     │  │  "Great protein choice! Consider   │
+     │  │   a lighter dinner (350-500 cal)"  │
+     │  │                                     │
+     │  │  [Back to Home] [Scan Another]     │
+     │  └────┬─────────────────────┬─────────┘
+     │       │                     │
+     │       │                     └─[Scan Another]──► Scanner (5.1)
+     │       │
+     │       └──[Back to Home]
+     │          │
+     │          ▼
+     │  ┌─────────────────────┐
+     │  │   Home Feed         │ (2.1 - Updated)
+     │  │                     │
+     │  │  Budget: 797 cal    │ (Updated from 1,247)
+     │  │  Consumed: 1,304 cal│ (Updated)
+     │  │                     │
+     │  │  "Your lunch was    │
+     │  │   logged ✓"         │
+     │  └─────────────────────┘
+     │
+     └──[Gallery Import]
+        │
+        ▼
+        ┌─────────────────────┐
+        │  Photo Gallery      │ (System)
+        │                     │
+        │  Select food photo  │
+        └──────────┬──────────┘
+                   │
+                   └──► AI Processing → Results (same flow)
+```
+
+**AI Technology**:
+- **Model**: `nateraw/food` (HuggingFace ViT)
+- **Inference**: ~100ms on-device
+- **Confidence**: Show % accuracy (90%+ = green)
+- **Database**: USDA + Vietnamese food database
+- **Privacy**: On-device processing, no images uploaded
+
+**Scan Modes**:
+1. **Food Mode**: Direct food recognition from camera
+2. **Menu Mode**: OCR to extract menu text (Premium)
+3. **Barcode Mode**: Scan packaged food barcodes (Pro)
+
+**Edge Cases**:
+- **Low Confidence (<70%)**: Prompt user to confirm/correct
+- **Multiple Foods**: Show list, user selects one
+- **Not Food**: Show "No food detected, try again"
+- **Dark/Blurry**: Suggest better lighting/focus
+- **Unknown Food**: Allow manual entry fallback
+
+**Gamification**:
+- **Logging Streak**: Track consecutive days of logging
+- **Badges**: "First Scan", "Week Warrior", "Calorie Master"
+- **Insights**: AI provides personalized tips after logging
+
+---
+
 ## Navigation Structure
 
 ```
@@ -630,6 +787,7 @@ Bottom Tab Bar (Always Visible)
 | Allergen Detection | 2 | 3 | 30 sec | >70% accept AI prompt |
 | Subscription | 3 | 4 | 2 min | >10% conversion (free→premium) |
 | Post-Workout | 2 | 2 | 1 min | >30% engagement (premium) |
+| **AI Food Scanner** | 3 | 4-5 | 1-2 min | >60% successful log |
 
 ---
 

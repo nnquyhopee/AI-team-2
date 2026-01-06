@@ -6,7 +6,7 @@
 
 ## Feature Overview
 
-Smart Nutrition Assistant includes **50+ features** across 6 modules.
+Smart Nutrition Assistant includes **60+ features** across 7 modules.
 
 ---
 
@@ -105,6 +105,31 @@ Smart Nutrition Assistant includes **50+ features** across 6 modules.
 
 ---
 
+## Module 7: AI Smart Menu Scanner (10 features) 🆕
+
+| ID   | Feature                    | Description                                      | Priority | Tier     |
+| ---- | -------------------------- | ------------------------------------------------ | -------- | -------- |
+| 7.1  | Food recognition camera    | AI-powered food detection via camera             | Must     | All      |
+| 7.2  | Photo import               | Scan food from gallery photos                    | Must     | All      |
+| 7.3  | AI food classification     | HuggingFace ViT model (nateraw/food)            | Must     | All      |
+| 7.4  | Nutrition estimation       | Auto-estimate calories from detected food        | Must     | All      |
+| 7.5  | Portion size adjustment    | User-adjustable serving sizes                    | Must     | All      |
+| 7.6  | Meal logging               | One-tap log detected food to daily intake        | Must     | All      |
+| 7.7  | Budget impact display      | Show remaining calories after logging            | Must     | All      |
+| 7.8  | AI alternatives            | Suggest lower-calorie alternatives               | Should   | Premium+ |
+| 7.9  | Menu text scanning (OCR)   | Extract menu items from photos                   | Should   | Premium+ |
+| 7.10 | Barcode scanning           | Scan packaged food barcodes for nutrition        | Nice     | Pro      |
+
+**AI Technology Stack**:
+- **Food Recognition**: `nateraw/food` (HuggingFace) - 100+ food categories
+- **Inference**: ~100ms on-device (optimized for mobile)
+- **Database**: USDA FoodData Central + custom Vietnamese food database
+- **Privacy**: All processing done on-device, no images uploaded
+
+**User Flow**: Camera → Capture → AI Detection → Results → Adjust Portion → Log Meal → Confirmation
+
+---
+
 ## Feature Matrix by Tier
 
 ### Free Tier (10 recommendations/day)
@@ -113,6 +138,7 @@ Smart Nutrition Assistant includes **50+ features** across 6 modules.
 - ✅ Health sync (2.1-2.7)
 - ✅ Discovery (3.1-3.12 except premium)
 - ✅ Behavioral AI (4.1-4.6)
+- ✅ **AI Scanner basic** (7.1-7.7) - Food recognition & logging
 - ❌ Advanced filters
 - ❌ Data export
 - ❌ API access
@@ -126,6 +152,8 @@ Smart Nutrition Assistant includes **50+ features** across 6 modules.
 - ✅ Advanced cuisine filters (3.13-3.14)
 - ✅ Cuisine affinity (4.7-4.8)
 - ✅ User dashboard (6.1)
+- ✅ **AI alternatives suggestions** (7.8)
+- ✅ **Menu text scanning** (7.9)
 - ❌ Team sharing
 - ❌ API access
 
@@ -137,6 +165,7 @@ Smart Nutrition Assistant includes **50+ features** across 6 modules.
 - ✅ Social proof adjustment (4.9)
 - ✅ Team sharing (1 + 5 members)
 - ✅ Export reports (6.4)
+- ✅ **Barcode scanning** (7.10)
 - ✅ API access (read-only)
 - ✅ White-label option
 

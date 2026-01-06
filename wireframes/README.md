@@ -78,7 +78,10 @@ wireframes/
     ├── 11-allergen-confirmed.html     # 3.2 Allergen Confirmed
     ├── 12-subscription-paywall.html   # 4.1 Paywall
     ├── 13-subscription-plans.html     # 4.2 Plans
-    └── 14-profile-settings.html       # 2.11 Settings
+    ├── 14-profile-settings.html       # 2.11 Settings
+    ├── 15-smart-menu-scanner.html     # 5.1 AI Scanner Camera
+    ├── 16-scanner-results.html        # 5.2 AI Scanner Results
+    └── 17-food-log-confirmation.html  # 5.3 Meal Logged
 ```
 
 ---
@@ -132,6 +135,24 @@ wireframes/
 | 4.2 Plans | `13-subscription-plans.html` | Must | Free/Premium/Pro tiers |
 
 **Flow**: [10/10 searches used] → Paywall → Plans → Stripe Checkout → Success
+
+---
+
+### Module 5: AI Smart Menu Scanner (3 screens) 🆕
+
+| Screen | File | Priority | Description |
+|--------|------|----------|-------------|
+| 5.1 Scanner Camera | `15-smart-menu-scanner.html` | Must | AI-powered food recognition camera |
+| 5.2 Scanner Results | `16-scanner-results.html` | Must | Detected food with nutrition data |
+| 5.3 Meal Logged | `17-food-log-confirmation.html` | Should | Success state with AI insights |
+
+**Flow**: Home Feed → [Scan Button] → Camera → Capture → AI Detection → Results → Log Meal → Confirmation
+
+**AI Technology**:
+- Model: `nateraw/food` (HuggingFace) for food classification
+- Inference: ~100ms on-device
+- Database: USDA + custom Vietnamese foods
+- Features: Portion adjustment, alternatives suggestion, calorie tracking
 
 ---
 
@@ -323,12 +344,13 @@ final navigationProvider = StateProvider<int>((ref) => 0);
 
 | Metric | Target | Actual | Status |
 |--------|--------|--------|--------|
-| Total Screens | 40 | 14 | Phase 1 ✅ |
-| Must-Have Screens | 24 | 11 | 46% ✅ |
-| Should-Have Screens | 13 | 3 | 23% 🚧 |
+| Total Screens | 40 | 17 | Phase 1+ ✅ |
+| Must-Have Screens | 24 | 13 | 54% ✅ |
+| Should-Have Screens | 13 | 4 | 31% 🚧 |
 | Design System | Complete | Complete | ✅ |
-| User Flows | 5 | 5 | ✅ |
+| User Flows | 6 | 6 | ✅ |
 | Component Library | Basic | Basic | ✅ |
+| AI Features | 5 | 5 | ✅ |
 
 **Phase 1 Scope**: Foundation + Onboarding + Core Discovery
 **Phase 2 Target**: Remaining Must-Have screens + Behavioral AI + Monetization
@@ -379,7 +401,15 @@ final navigationProvider = StateProvider<int>((ref) => 0);
 
 ## 📝 Version History
 
-### v2.0 (2026-01-06) - Current
+### v2.1 (2026-01-06) - AI Scanner Update
+- ✅ Added Smart Menu Scanner feature (3 screens)
+- ✅ AI food recognition camera interface
+- ✅ Scanner results with nutrition data
+- ✅ Meal logging confirmation with AI insights
+- ✅ Added Flow 6: Food Scanning & Logging
+- ✅ Updated documentation with HuggingFace AI specs
+
+### v2.0 (2026-01-06)
 - ✅ Added comprehensive wireframe viewer
 - ✅ Created complete design system documentation
 - ✅ Added 5 detailed user flow diagrams
