@@ -392,7 +392,7 @@
         </div>
 
         <div class="top-bar">
-            <div class="back-button" onclick="alert('Navigate back')">
+            <div class="back-button" onclick="window.location.href='01-welcome.html'">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                     <path d="M15 18l-6-6 6-6"/>
                 </svg>
@@ -572,7 +572,7 @@
             }
 
             setTimeout(() => {
-                alert('Profile saved! Navigating to Health Permissions screen...');
+                window.location.href = '03-health-permissions.html';
             }, 300);
         }
 

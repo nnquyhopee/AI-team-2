@@ -45,17 +45,37 @@
             margin: 0 auto 24px;
         }
 
+        .ai-badge-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+            color: white;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0 auto 16px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            animation: aiPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes aiPulse {
+            0%, 100% { box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 4px 20px rgba(139, 92, 246, 0.5); transform: scale(1.02); }
+        }
+
         .ai-icon {
             width: 88px;
             height: 88px;
             margin: 0 auto 24px;
-            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
             border-radius: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 48px;
-            box-shadow: 0 12px 32px rgba(245, 158, 11, 0.35);
+            box-shadow: 0 12px 32px rgba(139, 92, 246, 0.35);
             animation: float 3s ease-in-out infinite;
             position: relative;
         }
@@ -65,8 +85,22 @@
             position: absolute;
             inset: -8px;
             border-radius: 32px;
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.3) 0%, rgba(217, 119, 6, 0.1) 100%);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(99, 102, 241, 0.1) 100%);
             animation: pulse 2s ease-in-out infinite;
+        }
+
+        .ai-icon::after {
+            content: 'AI';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
         }
 
         .modal-title {
@@ -246,8 +280,9 @@
         <div class="modal-overlay">
             <div class="modal-content">
                 <div class="modal-handle"></div>
+                <div class="ai-badge-header">&#10024; AI Detection Active</div>
                 <div class="ai-icon">&#129302;</div>
-                <h2 class="modal-title">We noticed a pattern</h2>
+                <h2 class="modal-title">AI Detected a Pattern</h2>
                 <p class="modal-text">
                     You've skipped restaurants with peanuts 3 times. Would you like us to filter these out?
                 </p>
@@ -256,8 +291,8 @@
                     <div class="detection-header">
                         <div class="detection-icon">&#129372;</div>
                         <div class="detection-info">
-                            <div class="detection-title">Detected Allergen</div>
-                            <div class="detection-subtitle">Based on your behavior</div>
+                            <div class="detection-title">AI Detected Allergen</div>
+                            <div class="detection-subtitle">Pattern recognized from behavior</div>
                         </div>
                     </div>
                     <div class="detection-body">
@@ -280,10 +315,10 @@
                 </div>
 
                 <div class="button-group">
-                    <button class="btn btn-secondary" onclick="alert('Dismissed. Pattern tracking continues.')">
+                    <button class="btn btn-secondary" onclick="window.location.href='06-home-feed.html'">
                         Not Now
                     </button>
-                    <button class="btn btn-primary" onclick="alert('Peanut filter enabled! Navigating to confirmation...')">
+                    <button class="btn btn-primary" onclick="window.location.href='11-allergen-confirmed.html'">
                         Yes, Filter Out
                     </button>
                 </div>

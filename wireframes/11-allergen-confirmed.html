@@ -41,6 +41,23 @@
             border-radius: 50%;
         }
 
+        .ai-powered-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            color: white;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
         .success-icon {
             width: 100px;
             height: 100px;
@@ -56,6 +73,20 @@
             animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
             z-index: 1;
+        }
+
+        .success-icon::after {
+            content: 'AI';
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4);
         }
 
         @keyframes scaleIn {
@@ -313,9 +344,10 @@
         </div>
 
         <div class="success-banner">
+            <div class="ai-powered-badge">&#129302; AI-Powered Filter</div>
             <div class="success-icon">&#10003;</div>
-            <div class="success-title">Filter Enabled!</div>
-            <div class="success-subtitle">We'll now hide restaurants with peanuts from your feed</div>
+            <div class="success-title">AI Filter Enabled!</div>
+            <div class="success-subtitle">Our AI will now automatically hide restaurants with peanuts from your feed</div>
         </div>
 
         <div class="content">
@@ -328,14 +360,14 @@
                     <div class="filter-toggle"></div>
                 </div>
                 <div class="filter-description">
-                    Automatically detected from your preferences. You can adjust this in Settings anytime.
+                    &#129302; AI automatically detected this from your browsing patterns. You can adjust this in Settings anytime.
                 </div>
             </div>
 
             <div class="preview-section">
-                <div class="preview-title">Updated Recommendations</div>
+                <div class="preview-title">&#10024; AI-Updated Recommendations</div>
 
-                <div class="restaurant-card" onclick="alert('Navigate to Green Bowl Kitchen')">
+                <div class="restaurant-card" onclick="window.location.href='07-restaurant-detail.html'">
                     <div class="restaurant-icon">&#129367;</div>
                     <div class="restaurant-info">
                         <div class="restaurant-name">Green Bowl Kitchen</div>
@@ -344,7 +376,7 @@
                     <div class="safe-badge">&#9989; Safe</div>
                 </div>
 
-                <div class="restaurant-card" onclick="alert('Navigate to Pho House')">
+                <div class="restaurant-card" onclick="window.location.href='07-restaurant-detail.html'">
                     <div class="restaurant-icon">&#127836;</div>
                     <div class="restaurant-info">
                         <div class="restaurant-name">Pho House</div>
@@ -354,12 +386,12 @@
                 </div>
             </div>
 
-            <button class="btn-primary" onclick="alert('Return to updated home feed')">
+            <button class="btn-primary" onclick="window.location.href='06-home-feed.html'">
                 Continue Browsing
             </button>
 
             <div class="settings-link">
-                <a href="#" onclick="alert('Navigate to allergen settings'); return false;">Manage Allergen Filters</a>
+                <a href="14-profile-settings.html">Manage Allergen Filters</a>
             </div>
         </div>
 

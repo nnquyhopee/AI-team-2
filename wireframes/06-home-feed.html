@@ -129,6 +129,45 @@
             font-size: 18px;
             font-weight: 700;
             color: #18181B;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* AI Badge Styles */
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 10px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+            color: white;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+            animation: aiGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes aiGlow {
+            0%, 100% { box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3); }
+            50% { box-shadow: 0 2px 14px rgba(139, 92, 246, 0.5); }
+        }
+
+        .ai-match-indicator {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(139, 92, 246, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .section-link {
@@ -356,7 +395,7 @@
                     <div class="greeting">Good morning</div>
                     <div class="user-name">John &#128075;</div>
                 </div>
-                <div class="profile-btn" onclick="alert('Navigate to Profile')">&#128100;</div>
+                <div class="profile-btn" onclick="window.location.href='14-profile-settings.html'">&#128100;</div>
             </div>
             <div class="budget-card">
                 <div class="budget-label">REMAINING BUDGET</div>
@@ -374,7 +413,10 @@
 
         <div class="content">
             <div class="section-header">
-                <div class="section-title">Near You</div>
+                <div class="section-title">
+                    <span class="ai-badge">&#10024; AI Picks</span>
+                    Near You
+                </div>
                 <div class="section-link" onclick="alert('View all restaurants')">See All</div>
             </div>
 
@@ -386,10 +428,11 @@
                 <div class="filter-tab">&#127843; Sushi</div>
             </div>
 
-            <div class="restaurant-card" onclick="alert('Navigate to Green Bowl Kitchen detail')">
+            <div class="restaurant-card" onclick="window.location.href='07-restaurant-detail.html'">
                 <div class="card-image" style="background: linear-gradient(135deg, #4ADE80 0%, #22C55E 100%);">
                     &#129367;
                     <div class="card-badge">92% match</div>
+                    <div class="ai-match-indicator">&#129302; AI Match</div>
                     <div class="card-favorite active">&#10084;&#65039;</div>
                 </div>
                 <div class="card-content">
@@ -408,10 +451,11 @@
                 </div>
             </div>
 
-            <div class="restaurant-card" onclick="alert('Navigate to Sakura Sushi detail')">
+            <div class="restaurant-card" onclick="window.location.href='07-restaurant-detail.html'">
                 <div class="card-image" style="background: linear-gradient(135deg, #FB7185 0%, #F43F5E 100%);">
                     &#127843;
                     <div class="card-badge">88% match</div>
+                    <div class="ai-match-indicator">&#129302; AI Match</div>
                     <div class="card-favorite">&#128420;</div>
                 </div>
                 <div class="card-content">
@@ -431,10 +475,11 @@
                 </div>
             </div>
 
-            <div class="restaurant-card" onclick="alert('Navigate to Pho Vietnam detail')">
+            <div class="restaurant-card" onclick="window.location.href='07-restaurant-detail.html'">
                 <div class="card-image" style="background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);">
                     &#127836;
                     <div class="card-badge">85% match</div>
+                    <div class="ai-match-indicator">&#129302; AI Match</div>
                     <div class="card-favorite">&#128420;</div>
                 </div>
                 <div class="card-content">
@@ -459,15 +504,15 @@
                 <span class="nav-icon">&#127968;</span>
                 <span class="nav-label">Home</span>
             </div>
-            <div class="nav-item" onclick="alert('Navigate to Map View')">
+            <div class="nav-item" onclick="window.location.href='08-map-view.html'">
                 <span class="nav-icon">&#128506;</span>
                 <span class="nav-label">Map</span>
             </div>
-            <div class="nav-item" onclick="alert('Navigate to Saved')">
+            <div class="nav-item" onclick="window.location.href='09-saved-favorites.html'">
                 <span class="nav-icon">&#128420;</span>
                 <span class="nav-label">Saved</span>
             </div>
-            <div class="nav-item" onclick="alert('Navigate to Profile')">
+            <div class="nav-item" onclick="window.location.href='14-profile-settings.html'">
                 <span class="nav-icon">&#128100;</span>
                 <span class="nav-label">Profile</span>
             </div>
