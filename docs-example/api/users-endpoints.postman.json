@@ -1,0 +1,283 @@
+{
+	"name": "Users Management",
+	"description": "User management endpoints - Create, read, update, delete users with role-based access control",
+	"item": [
+		{
+			"name": "Create User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"staff3@tokyo-logistics.jp\",\n  \"password\": \"Password123\",\n  \"first_name\": \"Yumi\",\n  \"last_name\": \"Tanaka\",\n  \"phone\": \"+81-90-1111-0005\",\n  \"role\": \"staff\",\n  \"warehouse_ids\": [\"aaaa1111-aaaa-4aaa-aaaa-aaaaaaaaaaaa\"],\n  \"language\": \"ja\",\n  \"notification_preferences\": {\n    \"email\": true,\n    \"sms\": true\n  }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/organizations/{{org_id}}/users",
+					"host": ["{{base_url}}"],
+					"path": ["organizations", "{{org_id}}", "users"]
+				},
+				"description": "Create a new user in an organization. **Roles**: SuperAdmin, OrgAdmin\n\n**Restrictions**:\n- OrgAdmin cannot create SuperAdmin users\n- Warehouse IDs must belong to the target organization\n- Email must be unique\n- Password must be at least 8 characters with uppercase, lowercase, and number"
+			},
+			"response": []
+		},
+		{
+			"name": "List Users",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/organizations/{{org_id}}/users?page=1&limit=20&sortBy=created_at&sortOrder=desc",
+					"host": ["{{base_url}}"],
+					"path": ["organizations", "{{org_id}}", "users"],
+					"query": [
+						{
+							"key": "page",
+							"value": "1",
+							"description": "Page number (default: 1)"
+						},
+						{
+							"key": "limit",
+							"value": "20",
+							"description": "Items per page (default: 20, max: 100)"
+						},
+						{
+							"key": "search",
+							"value": "",
+							"description": "Search by email, first_name, or last_name",
+							"disabled": true
+						},
+						{
+							"key": "role",
+							"value": "",
+							"description": "Filter by role",
+							"disabled": true
+						},
+						{
+							"key": "status",
+							"value": "",
+							"description": "Filter by status (active, inactive, suspended, deleted)",
+							"disabled": true
+						},
+						{
+							"key": "sortBy",
+							"value": "created_at",
+							"description": "Sort field (email, first_name, last_name, role, status, created_at, last_login_at)"
+						},
+						{
+							"key": "sortOrder",
+							"value": "desc",
+							"description": "Sort order (asc, desc)"
+						}
+					]
+				},
+				"description": "List all users in an organization with pagination and filtering. **Roles**: SuperAdmin, OrgAdmin, WarehouseManager\n\n**Filters**:\n- `search`: Searches across email, first_name, last_name\n- `role`: Filter by specific role\n- `status`: Filter by status (excludes deleted by default)\n- `sortBy`: Sort by any field\n- `sortOrder`: asc or desc"
+			},
+			"response": []
+		},
+		{
+			"name": "List Users - Filter by Role",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/organizations/{{org_id}}/users?role=staff",
+					"host": ["{{base_url}}"],
+					"path": ["organizations", "{{org_id}}", "users"],
+					"query": [
+						{
+							"key": "role",
+							"value": "staff",
+							"description": "Filter by role (super_admin, org_admin, warehouse_manager, staff, transport_admin, driver, shipper)"
+						}
+					]
+				},
+				"description": "List users filtered by role"
+			},
+			"response": []
+		},
+		{
+			"name": "List Users - Search",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/organizations/{{org_id}}/users?search=tanaka",
+					"host": ["{{base_url}}"],
+					"path": ["organizations", "{{org_id}}", "users"],
+					"query": [
+						{
+							"key": "search",
+							"value": "tanaka",
+							"description": "Search term (case insensitive)"
+						}
+					]
+				},
+				"description": "Search users by email, first name, or last name"
+			},
+			"response": []
+		},
+		{
+			"name": "Get User by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/users/{{user_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["users", "{{user_id}}"]
+				},
+				"description": "Get a single user by ID. **Roles**: SuperAdmin, OrgAdmin, WarehouseManager\n\n**Access Control**:\n- SuperAdmin can view any user\n- OrgAdmin/WarehouseManager can only view users in their organization"
+			},
+			"response": []
+		},
+		{
+			"name": "Update User",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"first_name\": \"Yumi Updated\",\n  \"last_name\": \"Tanaka Updated\",\n  \"phone\": \"+81-90-1111-0099\",\n  \"warehouse_ids\": [\"aaaa1111-aaaa-4aaa-aaaa-aaaaaaaaaaaa\", \"aaaa2222-aaaa-4aaa-aaaa-aaaaaaaaaaaa\"]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/users/{{user_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["users", "{{user_id}}"]
+				},
+				"description": "Update user details. **Roles**: SuperAdmin, OrgAdmin\n\n**Updateable Fields**:\n- email, password, phone, first_name, last_name\n- role (subject to role creation restrictions)\n- warehouse_ids (must belong to user's organization)\n- language, status, notification_preferences\n\n**Restrictions**:\n- Cannot change user's ID or org_id\n- Email must be unique if changed\n- Warehouse IDs must belong to the organization"
+			},
+			"response": []
+		},
+		{
+			"name": "Update User Password",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"password\": \"NewPassword123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/users/{{user_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["users", "{{user_id}}"]
+				},
+				"description": "Update user password. Password must be at least 8 characters with uppercase, lowercase, and number."
+			},
+			"response": []
+		},
+		{
+			"name": "Update User Status",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"status\": \"suspended\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/users/{{user_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["users", "{{user_id}}"]
+				},
+				"description": "Update user status. Values: active, inactive, suspended, deleted"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete User",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/users/{{user_id}}",
+					"host": ["{{base_url}}"],
+					"path": ["users", "{{user_id}}"]
+				},
+				"description": "Soft delete a user (sets status to 'deleted'). **Roles**: SuperAdmin, OrgAdmin\n\n**Restrictions**:\n- Cannot delete your own account\n- Data is preserved for audit purposes (soft delete)\n\n**Response**: 204 No Content on success"
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Favorites - Smart Nutrition Assistant</title>
+    <link rel="stylesheet" href="design-system.css">
+    <style>
+        .device-frame {
+            background: #F4F4F5;
+        }
+
+        .header {
+            background: white;
+            padding: 16px 20px 0;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #18181B;
+        }
+
+        .sort-button {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            background: #F4F4F5;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #71717A;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sort-button:hover {
+            background: #E4E4E7;
+            color: #3F3F46;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 32px;
+            border-bottom: 2px solid #F4F4F5;
+        }
+
+        .tab {
+            padding: 14px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #A1A1AA;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover {
+            color: #71717A;
+        }
+
+        .tab.active {
+            color: #6366F1;
+            border-bottom-color: #6366F1;
+        }
+
+        .content {
+            padding: 20px;
+            height: calc(844px - 54px - 130px - 84px);
+            overflow-y: auto;
+        }
+
+        .collection-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .collection-header {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .collection-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #18181B;
+        }
+
+        .collection-count {
+            font-size: 14px;
+            color: #71717A;
+            font-weight: 500;
+        }
+
+        .collection-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: #E4E4E7;
+        }
+
+        .preview-item {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+        }
+
+        .collection-card:nth-child(1) .preview-item:nth-child(1) {
+            background: linear-gradient(135deg, #4ADE80 0%, #22C55E 100%);
+        }
+
+        .collection-card:nth-child(1) .preview-item:nth-child(2) {
+            background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+        }
+
+        .collection-card:nth-child(1) .preview-item:nth-child(3) {
+            background: linear-gradient(135deg, #FB7185 0%, #F43F5E 100%);
+        }
+
+        .collection-card:nth-child(2) .preview-item:nth-child(1) {
+            background: linear-gradient(135deg, #F472B6 0%, #EC4899 100%);
+        }
+
+        .collection-card:nth-child(2) .preview-item:nth-child(2) {
+            background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%);
+        }
+
+        .collection-card:nth-child(2) .preview-item:nth-child(3) {
+            background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%);
+        }
+
+        .add-collection {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 24px;
+            background: white;
+            border: 2px dashed #D4D4D8;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-collection:hover {
+            border-color: #6366F1;
+            background: #EEF2FF;
+        }
+
+        .add-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .add-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #6366F1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+            display: none;
+        }
+
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            opacity: 0.3;
+        }
+
+        .empty-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #18181B;
+            margin-bottom: 12px;
+        }
+
+        .empty-text {
+            font-size: 16px;
+            color: #71717A;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .btn-discover {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 28px;
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-discover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.45);
+        }
+
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 84px;
+            background: white;
+            border-top: 1px solid #E4E4E7;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding-top: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            color: #A1A1AA;
+        }
+
+        .nav-item.active .nav-icon {
+            color: #6366F1;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #A1A1AA;
+        }
+
+        .nav-item.active .nav-label {
+            color: #6366F1;
+        }
+    </style>
+</head>
+<body>
+    <div class="device-frame">
+        <div class="status-bar light">
+            <div class="status-bar-left">
+                <span style="font-weight: 600;">9:41</span>
+            </div>
+            <div class="status-bar-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M1.5 8.5L12 2l10.5 6.5L12 15 1.5 8.5zm0 4L12 6l10.5 6.5L12 19 1.5 12.5z" opacity="0.3"/>
+                    <path d="M12 2l10.5 6.5L12 15 1.5 8.5 12 2z"/>
+                </svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 17h20v2H2v-2zm1.5-5h17v2h-17v-2zm3-5h11v2H6.5V7z"/>
+                </svg>
+                <svg width="26" height="14" viewBox="0 0 26 14" fill="currentColor">
+                    <rect x="0.5" y="0.5" width="21" height="13" rx="3" stroke="currentColor" fill="none" stroke-width="1"/>
+                    <rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/>
+                    <path d="M23 4.5v5a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2z" fill="currentColor" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="header-top">
+                <h1 class="page-title">Saved</h1>
+                <button class="sort-button" onclick="alert('Sort/filter options')">
+                    <span>&#9881;</span> Sort
+                </button>
+            </div>
+            <div class="tabs">
+                <div class="tab active">Collections</div>
+                <div class="tab" onclick="alert('Show all saved restaurants')">All Saved</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="collection-card" onclick="alert('Open Healthy Lunches collection')">
+                <div class="collection-header">
+                    <div class="collection-title">Healthy Lunches</div>
+                    <div class="collection-count">6 places</div>
+                </div>
+                <div class="collection-preview">
+                    <div class="preview-item">&#129367;</div>
+                    <div class="preview-item">&#127836;</div>
+                    <div class="preview-item">&#129379;</div>
+                </div>
+            </div>
+
+            <div class="collection-card" onclick="alert('Open Weekend Spots collection')">
+                <div class="collection-header">
+                    <div class="collection-title">Weekend Spots</div>
+                    <div class="collection-count">4 places</div>
+                </div>
+                <div class="collection-preview">
+                    <div class="preview-item">&#127829;</div>
+                    <div class="preview-item">&#127843;</div>
+                    <div class="preview-item">&#127856;</div>
+                </div>
+            </div>
+
+            <div class="add-collection" onclick="alert('Create new collection')">
+                <div class="add-icon">+</div>
+                <div class="add-text">Create New Collection</div>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">&#10084;&#65039;</div>
+                <div class="empty-title">No saved favorites yet</div>
+                <div class="empty-text">Start exploring and save restaurants you love to easily find them later</div>
+                <button class="btn-discover" onclick="alert('Navigate to Home Feed')">
+                    &#128269; Discover Restaurants
+                </button>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="alert('Navigate to Home')">
+                <span class="nav-icon">&#127968;</span>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item" onclick="alert('Navigate to Map')">
+                <span class="nav-icon">&#128506;</span>
+                <span class="nav-label">Map</span>
+            </div>
+            <div class="nav-item active">
+                <span class="nav-icon">&#128420;</span>
+                <span class="nav-label">Saved</span>
+            </div>
+            <div class="nav-item" onclick="alert('Navigate to Profile')">
+                <span class="nav-icon">&#128100;</span>
+                <span class="nav-label">Profile</span>
+            </div>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <div class="annotation-box">
+        <div class="annotation-title">
+            <span>&#127919;</span> Screen Purpose
+        </div>
+        <div class="annotation-content">
+            <strong>Organize and access favorite restaurants</strong>
+            <ul>
+                <li>Collections group saved places</li>
+                <li>Preview thumbnails with gradients</li>
+                <li>Create new collection action</li>
+                <li>Empty state for new users (hidden)</li>
+            </ul>
+            <strong>Interactions:</strong>
+            <ul>
+                <li>Collection tap - View restaurants in collection</li>
+                <li>Tab switch - Show all saved restaurants</li>
+                <li>Sort - Filter/sort options</li>
+                <li>Add - Create new collection</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

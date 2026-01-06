@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allergen Prompt - Smart Nutrition Assistant</title>
+    <link rel="stylesheet" href="design-system.css">
+    <style>
+        .device-frame {
+            background: white;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: flex-end;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            width: 100%;
+            background: white;
+            border-radius: 32px 32px 0 0;
+            padding: 32px 24px 40px;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-handle {
+            width: 40px;
+            height: 5px;
+            background: #D4D4D8;
+            border-radius: 3px;
+            margin: 0 auto 24px;
+        }
+
+        .ai-icon {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 12px 32px rgba(245, 158, 11, 0.35);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .ai-icon::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.3) 0%, rgba(217, 119, 6, 0.1) 100%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .modal-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #18181B;
+            margin-bottom: 12px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .modal-text {
+            font-size: 16px;
+            color: #71717A;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .detection-card {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border: 2px solid #FDE68A;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .detection-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .detection-icon {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .detection-info {
+            flex: 1;
+        }
+
+        .detection-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #92400E;
+            margin-bottom: 2px;
+        }
+
+        .detection-subtitle {
+            font-size: 13px;
+            color: #B45309;
+        }
+
+        .detection-body {
+            font-size: 14px;
+            color: #78716C;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .detection-list {
+            background: white;
+            border-radius: 14px;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .detection-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            transition: background 0.2s ease;
+        }
+
+        .detection-item:hover {
+            background: #F4F4F5;
+        }
+
+        .detection-check {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .detection-text {
+            flex: 1;
+            font-size: 14px;
+            color: #3F3F46;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: #F4F4F5;
+            color: #52525B;
+        }
+
+        .btn-secondary:hover {
+            background: #E4E4E7;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            color: white;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(245, 158, 11, 0.45);
+        }
+
+        .annotation-box {
+            border-color: #F59E0B;
+        }
+
+        .annotation-title {
+            color: #F59E0B;
+        }
+    </style>
+</head>
+<body>
+    <div class="device-frame">
+        <div class="status-bar light">
+            <div class="status-bar-left">
+                <span style="font-weight: 600;">9:41</span>
+            </div>
+            <div class="status-bar-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M1.5 8.5L12 2l10.5 6.5L12 15 1.5 8.5zm0 4L12 6l10.5 6.5L12 19 1.5 12.5z" opacity="0.3"/>
+                    <path d="M12 2l10.5 6.5L12 15 1.5 8.5 12 2z"/>
+                </svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 17h20v2H2v-2zm1.5-5h17v2h-17v-2zm3-5h11v2H6.5V7z"/>
+                </svg>
+                <svg width="26" height="14" viewBox="0 0 26 14" fill="currentColor">
+                    <rect x="0.5" y="0.5" width="21" height="13" rx="3" stroke="currentColor" fill="none" stroke-width="1"/>
+                    <rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/>
+                    <path d="M23 4.5v5a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2z" fill="currentColor" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-handle"></div>
+                <div class="ai-icon">&#129302;</div>
+                <h2 class="modal-title">We noticed a pattern</h2>
+                <p class="modal-text">
+                    You've skipped restaurants with peanuts 3 times. Would you like us to filter these out?
+                </p>
+
+                <div class="detection-card">
+                    <div class="detection-header">
+                        <div class="detection-icon">&#129372;</div>
+                        <div class="detection-info">
+                            <div class="detection-title">Detected Allergen</div>
+                            <div class="detection-subtitle">Based on your behavior</div>
+                        </div>
+                    </div>
+                    <div class="detection-body">
+                        We think you may be avoiding peanuts. Here's what we observed:
+                    </div>
+                    <div class="detection-list">
+                        <div class="detection-item">
+                            <div class="detection-check">&#10003;</div>
+                            <span class="detection-text">Skipped: Thai Kitchen (peanut sauce)</span>
+                        </div>
+                        <div class="detection-item">
+                            <div class="detection-check">&#10003;</div>
+                            <span class="detection-text">Skipped: Satay House (peanut dish)</span>
+                        </div>
+                        <div class="detection-item">
+                            <div class="detection-check">&#10003;</div>
+                            <span class="detection-text">Skipped: Pad Thai Place (peanut garnish)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="alert('Dismissed. Pattern tracking continues.')">
+                        Not Now
+                    </button>
+                    <button class="btn btn-primary" onclick="alert('Peanut filter enabled! Navigating to confirmation...')">
+                        Yes, Filter Out
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <div class="annotation-box">
+        <div class="annotation-title">
+            <span>&#127919;</span> Screen Purpose
+        </div>
+        <div class="annotation-content">
+            <strong>AI-powered implicit allergen detection</strong>
+            <ul>
+                <li>Triggered after 3 skips of same ingredient</li>
+                <li>Show evidence of detection pattern</li>
+                <li>Transparent AI explanation</li>
+                <li>Non-intrusive modal overlay</li>
+            </ul>
+            <strong>Interactions:</strong>
+            <ul>
+                <li>Not Now - Dismiss, keep tracking</li>
+                <li>Yes - Enable filter & confirm</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

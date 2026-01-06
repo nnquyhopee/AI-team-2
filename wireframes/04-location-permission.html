@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Permission - Smart Nutrition Assistant</title>
+    <link rel="stylesheet" href="design-system.css">
+    <style>
+        .device-frame {
+            background: white;
+        }
+
+        .status-bar {
+            background: white;
+            color: #18181B;
+        }
+
+        .top-bar {
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            background: white;
+            border-bottom: 1px solid #F4F4F5;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #18181B;
+        }
+
+        .back-button:hover {
+            background: #F4F4F5;
+        }
+
+        .back-button svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .top-bar-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #18181B;
+        }
+
+        .progress-indicator {
+            width: 44px;
+            height: 44px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-bg {
+            fill: none;
+            stroke: #E4E4E7;
+            stroke-width: 3;
+        }
+
+        .progress-ring-fill {
+            fill: none;
+            stroke: url(#progressGradient);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 100.53;
+            stroke-dashoffset: 25.13; /* 75% progress (3/4) */
+        }
+
+        .progress-text {
+            position: absolute;
+            font-size: 11px;
+            font-weight: 700;
+            color: #06B6D4;
+        }
+
+        .content {
+            padding: 24px 24px 120px;
+            height: calc(844px - 54px - 56px);
+            overflow-y: auto;
+            text-align: center;
+            background: linear-gradient(180deg, #FAFAFA 0%, #ECFEFF 100%);
+        }
+
+        .map-preview {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #06B6D4 0%, #0891B2 50%, #0E7490 100%);
+            border-radius: 24px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(6, 182, 212, 0.25);
+        }
+
+        .map-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .map-pin {
+            font-size: 64px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+            z-index: 1;
+        }
+
+        .map-circle {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border: 3px solid rgba(255,255,255,0.4);
+            border-radius: 50%;
+            animation: pulse-ring 2s ease-out infinite;
+        }
+
+        .map-circle:nth-child(2) {
+            width: 180px;
+            height: 180px;
+            animation-delay: 0.5s;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #18181B;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #71717A;
+            margin-bottom: 28px;
+            line-height: 1.6;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .privacy-list {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            text-align: left;
+        }
+
+        .privacy-item {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #F4F4F5;
+        }
+
+        .privacy-item:last-child {
+            border-bottom: none;
+        }
+
+        .privacy-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .privacy-text {
+            flex: 1;
+        }
+
+        .privacy-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #18181B;
+            margin-bottom: 2px;
+        }
+
+        .privacy-desc {
+            font-size: 13px;
+            color: #71717A;
+        }
+
+        .cta-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 24px 34px;
+            background: linear-gradient(180deg, transparent 0%, #ECFEFF 30%);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+            color: white;
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(6, 182, 212, 0.45);
+        }
+
+        .btn-primary svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #71717A;
+        }
+
+        .btn-secondary:hover {
+            color: #06B6D4;
+        }
+
+        .annotation-box {
+            border-color: #06B6D4;
+        }
+
+        .annotation-title {
+            color: #06B6D4;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="device-frame">
+        <div class="status-bar light">
+            <div class="status-bar-left">
+                <span style="font-weight: 600;">9:41</span>
+            </div>
+            <div class="status-bar-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M1.5 8.5L12 2l10.5 6.5L12 15 1.5 8.5zm0 4L12 6l10.5 6.5L12 19 1.5 12.5z" opacity="0.3"/>
+                    <path d="M12 2l10.5 6.5L12 15 1.5 8.5 12 2z"/>
+                </svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 17h20v2H2v-2zm1.5-5h17v2h-17v-2zm3-5h11v2H6.5V7z"/>
+                </svg>
+                <svg width="26" height="14" viewBox="0 0 26 14" fill="currentColor">
+                    <rect x="0.5" y="0.5" width="21" height="13" rx="3" stroke="currentColor" fill="none" stroke-width="1"/>
+                    <rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/>
+                    <path d="M23 4.5v5a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2z" fill="currentColor" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <div class="back-button" onclick="alert('Navigate back')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </div>
+            <div class="top-bar-title">Location Access</div>
+            <div class="progress-indicator">
+                <svg class="progress-ring" width="44" height="44" viewBox="0 0 44 44">
+                    <defs>
+                        <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#06B6D4"/>
+                            <stop offset="100%" stop-color="#0891B2"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="progress-ring-bg" cx="22" cy="22" r="16"/>
+                    <circle class="progress-ring-fill" cx="22" cy="22" r="16"/>
+                </svg>
+                <span class="progress-text">3/4</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="map-preview">
+                <div class="map-grid"></div>
+                <div class="map-circle"></div>
+                <div class="map-circle"></div>
+                <span class="map-pin">&#128205;</span>
+            </div>
+
+            <h1>Find restaurants near you</h1>
+            <p class="subtitle">
+                We use your location to discover healthy options wherever you are
+            </p>
+
+            <div class="privacy-list">
+                <div class="privacy-item">
+                    <div class="privacy-icon">&#128274;</div>
+                    <div class="privacy-text">
+                        <div class="privacy-label">Privacy first</div>
+                        <div class="privacy-desc">Location is never stored or shared with third parties</div>
+                    </div>
+                </div>
+                <div class="privacy-item">
+                    <div class="privacy-icon">&#9889;</div>
+                    <div class="privacy-text">
+                        <div class="privacy-label">Only when needed</div>
+                        <div class="privacy-desc">Used only while the app is open</div>
+                    </div>
+                </div>
+                <div class="privacy-item">
+                    <div class="privacy-icon">&#127919;</div>
+                    <div class="privacy-text">
+                        <div class="privacy-label">Better results</div>
+                        <div class="privacy-desc">Enable precise location for accurate recommendations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-bottom">
+            <button class="btn btn-primary" onclick="alert('iOS location permission dialog appears\n\nAfter approval: Navigate to Onboarding Complete')">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                Enable Location
+            </button>
+            <button class="btn btn-secondary" onclick="alert('Skip location. Can enable in settings later.')">
+                Skip for now
+            </button>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <div class="annotation-box">
+        <div class="annotation-title">
+            <span>&#127919;</span> Screen Purpose
+        </div>
+        <div class="annotation-content">
+            <strong>Request location permission for discovery</strong>
+            <ul>
+                <li>Map preview shows value proposition</li>
+                <li>Privacy guarantees build trust</li>
+                <li>Progress: 3/4 onboarding</li>
+                <li>Animated map with pulse effect</li>
+            </ul>
+            <strong>Interactions:</strong>
+            <ul>
+                <li>Enable - iOS permission dialog</li>
+                <li>Skip - Manual search only</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

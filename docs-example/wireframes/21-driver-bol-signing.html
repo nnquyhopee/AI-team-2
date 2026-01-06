@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill of Lading (BOL) Signing - Berth Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .mobile-frame {
+            width: 375px;
+            height: 812px;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            height: 44px;
+            background: #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .header-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .info-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .cargo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .cargo-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cargo-info {
+            flex: 1;
+        }
+
+        .cargo-sku {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 3px;
+        }
+
+        .cargo-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .cargo-qty {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1976d2;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: #1976d2;
+            font-size: 16px;
+        }
+
+        .summary-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .summary-value {
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .inspection-checklist {
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .inspection-checklist h4 {
+            font-size: 15px;
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4caf50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .check-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .bol-document {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .bol-header {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 15px;
+        }
+
+        .bol-header h2 {
+            font-size: 20px;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .bol-number {
+            font-size: 14px;
+            color: #1976d2;
+            font-weight: 600;
+        }
+
+        .bol-section {
+            margin-bottom: 20px;
+        }
+
+        .bol-section h4 {
+            font-size: 14px;
+            color: #1976d2;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .bol-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+        }
+
+        .bol-label {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .bol-value {
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .bol-items {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .bol-item-row {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .bol-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .terms-box {
+            background: #fff9c4;
+            border-left: 4px solid #fbc02d;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .signature-pad {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .signature-pad h4 {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .canvas-container {
+            background: #fafafa;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 200px;
+            background: white;
+            border-radius: 8px;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .signature-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #666;
+            border: 2px solid #e0e0e0;
+            flex: 1;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-danger {
+            background: white;
+            color: #f44336;
+            border: 2px solid #ffcdd2;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            text-align: center;
+            margin: 30px 0;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .download-link {
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .download-link p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .download-link strong {
+            font-size: 16px;
+            color: #1976d2;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 400px) {
+            .mobile-frame {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-frame">
+        <div class="status-bar">
+            <span>10:23</span>
+            <span>📶 ⚡️ 85%</span>
+        </div>
+
+        <div class="header">
+            <div class="header-icon" id="headerIcon">📦</div>
+            <h1 id="headerTitle">Confirm Cargo Receipt</h1>
+            <p id="headerSubtitle">Review items loaded on your truck</p>
+        </div>
+
+        <div class="content">
+            <!-- Screen 1: Cargo Confirmation -->
+            <div class="screen active" id="screen1">
+                <div class="info-card">
+                    <h3>📋 Shipment Details</h3>
+                    <div class="summary-row">
+                        <span class="summary-label">Shipment ID:</span>
+                        <span class="summary-value">WMS-OUT-9876</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">BOL Number:</span>
+                        <span class="summary-value">BOL-20251125-0042</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Pickup Time:</span>
+                        <span class="summary-value">10:23 AM</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>📦 Items Loaded</h3>
+                    <div class="cargo-item">
+                        <div class="cargo-info">
+                            <div class="cargo-sku">BOX-A</div>
+                            <div class="cargo-desc">Electronics Components</div>
+                        </div>
+                        <div class="cargo-qty">×30</div>
+                    </div>
+                    <div class="cargo-item">
+                        <div class="cargo-info">
+                            <div class="cargo-sku">BOX-B</div>
+                            <div class="cargo-desc">Cables & Accessories</div>
+                        </div>
+                        <div class="cargo-qty">×20</div>
+                    </div>
+                    <div class="summary-row" style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #e0e0e0;">
+                        <span class="summary-label">Total Items:</span>
+                        <span class="summary-value">50 boxes / 1,250 kg</span>
+                    </div>
+                </div>
+
+                <div class="inspection-checklist">
+                    <h4>✅ Inspection Checklist</h4>
+                    <div class="check-item">
+                        <div class="check-icon">✓</div>
+                        <div class="check-text">All items present and counted</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-icon">✓</div>
+                        <div class="check-text">No visible damage or defects</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-icon">✓</div>
+                        <div class="check-text">Cargo properly secured for transport</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 2: BOL Review -->
+            <div class="screen" id="screen2">
+                <div class="bol-document">
+                    <div class="bol-header">
+                        <h2>Bill of Lading</h2>
+                        <div class="bol-number">BOL-20251125-0042</div>
+                        <div style="font-size: 12px; color: #666; margin-top: 5px;">November 25, 2025</div>
+                    </div>
+
+                    <div class="bol-section">
+                        <h4>SHIPPER</h4>
+                        <div class="bol-row">
+                            <span class="bol-label">Company:</span>
+                            <span class="bol-value">ABC Corp</span>
+                        </div>
+                        <div class="bol-row">
+                            <span class="bol-label">Address:</span>
+                            <span class="bol-value">123 Shibuya, Tokyo</span>
+                        </div>
+                        <div class="bol-row">
+                            <span class="bol-label">Tel:</span>
+                            <span class="bol-value">03-1234-5678</span>
+                        </div>
+                    </div>
+
+                    <div class="bol-section">
+                        <h4>CONSIGNEE</h4>
+                        <div class="bol-row">
+                            <span class="bol-label">Company:</span>
+                            <span class="bol-value">Tokyo Retail Inc.</span>
+                        </div>
+                        <div class="bol-row">
+                            <span class="bol-label">Address:</span>
+                            <span class="bol-value">456 Shinjuku, Tokyo</span>
+                        </div>
+                        <div class="bol-row">
+                            <span class="bol-label">Tel:</span>
+                            <span class="bol-value">03-8765-4321</span>
+                        </div>
+                    </div>
+
+                    <div class="bol-section">
+                        <h4>CARRIER</h4>
+                        <div class="bol-row">
+                            <span class="bol-label">Company:</span>
+                            <span class="bol-value">XYZ Logistics</span>
+                        </div>
+                        <div class="bol-row">
+                            <span class="bol-label">Truck:</span>
+                            <span class="bol-value">Tokyo 300 あ 12-34</span>
+                        </div>
+                        <div class="bol-row">
+                            <span class="bol-label">Driver:</span>
+                            <span class="bol-value">Tanaka Taro</span>
+                        </div>
+                    </div>
+
+                    <div class="bol-section">
+                        <h4>CARGO DETAILS</h4>
+                        <div class="bol-items">
+                            <div class="bol-item-row">
+                                • 30 boxes: BOX-A Electronics Components
+                            </div>
+                            <div class="bol-item-row">
+                                • 20 boxes: BOX-B Cables & Accessories
+                            </div>
+                            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #ddd; font-weight: 700;">
+                                Total: 50 boxes / 1,250 kg
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bol-section">
+                        <h4>PICKUP DETAILS</h4>
+                        <div class="bol-row">
+                            <span class="bol-label">Location:</span>
+                            <span class="bol-value">Tokyo DC, Berth 5</span>
+                        </div>
+                        <div class="bol-row">
+                            <span class="bol-label">Date/Time:</span>
+                            <span class="bol-value">2025-11-25 10:23</span>
+                        </div>
+                        <div class="bol-row">
+                            <span class="bol-label">Duration:</span>
+                            <span class="bol-value">18 minutes</span>
+                        </div>
+                    </div>
+
+                    <div class="terms-box">
+                        ⚠️ <strong>Special Instructions:</strong> Handle with care - fragile electronics
+                    </div>
+                </div>
+
+                <div style="font-size: 12px; color: #666; text-align: center; margin-bottom: 20px;">
+                    By signing, you acknowledge receipt of cargo in good condition
+                </div>
+            </div>
+
+            <!-- Screen 3: Signature -->
+            <div class="screen" id="screen3">
+                <div class="signature-pad">
+                    <h4>✍️ Sign Below</h4>
+                    <div class="canvas-container">
+                        <canvas id="signatureCanvas"></canvas>
+                    </div>
+                    <div class="signature-actions">
+                        <button class="btn btn-secondary" onclick="clearSignature()">
+                            🗑️ Clear
+                        </button>
+                        <button class="btn btn-secondary" onclick="undoSignature()">
+                            ↶ Undo
+                        </button>
+                    </div>
+                </div>
+
+                <div style="font-size: 13px; color: #666; text-align: center; margin-bottom: 20px; padding: 0 20px; line-height: 1.6;">
+                    Your signature confirms that you have received the cargo in good condition and accept responsibility for its transport.
+                </div>
+            </div>
+
+            <!-- Screen 4: Success -->
+            <div class="screen" id="screen4">
+                <div class="success-icon">✅</div>
+
+                <div class="info-card">
+                    <h3 style="text-align: center; color: #4caf50;">BOL Signed Successfully!</h3>
+                    <div style="text-align: center; color: #666; font-size: 14px; margin-top: 10px;">
+                        Your shipment is ready to depart
+                    </div>
+                </div>
+
+                <div class="download-link">
+                    <p>📄 Your Bill of Lading</p>
+                    <strong>BOL-20251125-0042</strong>
+                    <button class="btn btn-primary" onclick="downloadBOL()">
+                        📥 Download PDF
+                    </button>
+                </div>
+
+                <div class="info-card">
+                    <h3>📊 Pickup Summary</h3>
+                    <div class="summary-row">
+                        <span class="summary-label">Arrival Time:</span>
+                        <span class="summary-value">10:05 AM</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Loading Duration:</span>
+                        <span class="summary-value">18 minutes</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">BOL Signed:</span>
+                        <span class="summary-value">10:23 AM</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Total Time:</span>
+                        <span class="summary-value">18 minutes</span>
+                    </div>
+                </div>
+
+                <div style="background: #fff3e0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                    <div style="font-size: 15px; font-weight: 700; color: #e65100; margin-bottom: 10px;">
+                        🚪 Next Step: Exit Gate
+                    </div>
+                    <div style="font-size: 14px; color: #666; line-height: 1.6;">
+                        Please proceed to the exit gate and scan the QR code to complete your check-out. Safe travels!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="mainBtn" onclick="nextScreen()">
+                ✓ Confirm Cargo Receipt
+            </button>
+            <button class="btn btn-danger" onclick="reportIssue()">
+                ⚠️ Report Issue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        const canvas = document.getElementById('signatureCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let signatureData = [];
+        let currentStroke = [];
+
+        // Setup canvas
+        function setupCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * 2;
+            canvas.height = rect.height * 2;
+            ctx.scale(2, 2);
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#1a1a1a';
+        }
+
+        window.addEventListener('load', setupCanvas);
+
+        // Drawing functions
+        function getCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches[0].clientX) - rect.left;
+            const y = (e.clientY || e.touches[0].clientY) - rect.top;
+            return { x, y };
+        }
+
+        function startDrawing(e) {
+            e.preventDefault();
+            isDrawing = true;
+            const coords = getCoordinates(e);
+            lastX = coords.x;
+            lastY = coords.y;
+            currentStroke = [{ x: lastX, y: lastY }];
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+
+            const coords = getCoordinates(e);
+
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(coords.x, coords.y);
+            ctx.stroke();
+
+            currentStroke.push({ x: coords.x, y: coords.y });
+            lastX = coords.x;
+            lastY = coords.y;
+        }
+
+        function stopDrawing() {
+            if (isDrawing && currentStroke.length > 0) {
+                signatureData.push([...currentStroke]);
+                currentStroke = [];
+            }
+            isDrawing = false;
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing);
+        canvas.addEventListener('touchmove', draw);
+        canvas.addEventListener('touchend', stopDrawing);
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            signatureData = [];
+            currentStroke = [];
+        }
+
+        function undoSignature() {
+            if (signatureData.length === 0) return;
+
+            signatureData.pop();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            signatureData.forEach(stroke => {
+                ctx.beginPath();
+                ctx.moveTo(stroke[0].x, stroke[0].y);
+                stroke.forEach(point => {
+                    ctx.lineTo(point.x, point.y);
+                });
+                ctx.stroke();
+            });
+        }
+
+        function nextScreen() {
+            if (currentScreen === 1) {
+                // Move to BOL review
+                document.getElementById('screen1').classList.remove('active');
+                document.getElementById('screen2').classList.add('active');
+                document.getElementById('headerIcon').textContent = '📄';
+                document.getElementById('headerTitle').textContent = 'Review Bill of Lading';
+                document.getElementById('headerSubtitle').textContent = 'Please review all details carefully';
+                document.getElementById('mainBtn').textContent = '➡️ Proceed to Sign';
+                currentScreen = 2;
+            } else if (currentScreen === 2) {
+                // Move to signature
+                document.getElementById('screen2').classList.remove('active');
+                document.getElementById('screen3').classList.add('active');
+                document.getElementById('headerIcon').textContent = '✍️';
+                document.getElementById('headerTitle').textContent = 'Sign BOL';
+                document.getElementById('headerSubtitle').textContent = 'Draw your signature below';
+                document.getElementById('mainBtn').textContent = '✅ Submit Signature';
+                currentScreen = 3;
+            } else if (currentScreen === 3) {
+                // Validate signature
+                if (signatureData.length === 0) {
+                    alert('⚠️ Please sign before submitting\n\nDraw your signature on the pad above.');
+                    return;
+                }
+
+                // Submit signature
+                document.getElementById('screen3').classList.remove('active');
+                document.getElementById('screen4').classList.add('active');
+                document.getElementById('headerIcon').textContent = '🎉';
+                document.getElementById('headerTitle').textContent = 'All Done!';
+                document.getElementById('headerSubtitle').textContent = 'Shipment ready to depart';
+                document.getElementById('mainBtn').textContent = '🚪 Proceed to Exit Gate';
+                document.querySelector('.btn-danger').style.display = 'none';
+                currentScreen = 4;
+            } else if (currentScreen === 4) {
+                // Exit to gate
+                alert('🚪 Proceed to Exit Gate\n\nPlease drive to the exit gate and scan the QR code to complete your departure.\n\nBOL PDF has been sent to:\n📧 tanaka@xyzlogistics.com\n📱 SMS: 090-1234-5678\n\nSafe travels!');
+            }
+        }
+
+        function reportIssue() {
+            const issues = [
+                'Quantity mismatch',
+                'Cargo damaged',
+                'Wrong items',
+                'Missing items',
+                'Other issue'
+            ];
+
+            const issueList = issues.map((issue, i) => `${i + 1}. ${issue}`).join('\n');
+
+            alert(`⚠️ Report Issue\n\nWhat issue would you like to report?\n\n${issueList}\n\n[In production: This would open an issue reporting form]`);
+        }
+
+        function downloadBOL() {
+            alert('📥 Downloading BOL...\n\nBOL-20251125-0042.pdf\n\nThe PDF has also been sent to:\n📧 tanaka@xyzlogistics.com\n📱 SMS link sent to 090-1234-5678\n\n[In production: This would download the actual PDF file]');
+        }
+    </script>
+</body>
+</html>

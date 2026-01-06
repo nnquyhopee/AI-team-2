@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-In History Log - Berth Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #1976d2;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1a1a1a;
+        }
+
+        .refresh-btn {
+            padding: 10px 20px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+        }
+
+        .refresh-btn:hover {
+            background: #1565c0;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1976d2;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            padding-bottom: 30px;
+            border-left: 3px solid #e0e0e0;
+            margin-left: 20px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+            border-left: none;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -13px;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .timeline-item.success .timeline-dot {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .timeline-item.warning .timeline-dot {
+            border-color: #ff9800;
+            background: #fff3e0;
+        }
+
+        .timeline-item.error .timeline-dot {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .timeline-item.info .timeline-dot {
+            border-color: #2196f3;
+            background: #e3f2fd;
+        }
+
+        .timeline-time {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #e0e0e0;
+        }
+
+        .timeline-item.success .timeline-content {
+            border-color: #4caf50;
+        }
+
+        .timeline-item.warning .timeline-content {
+            border-color: #ff9800;
+        }
+
+        .timeline-item.error .timeline-content {
+            border-color: #f44336;
+        }
+
+        .timeline-item.info .timeline-content {
+            border-color: #2196f3;
+        }
+
+        .timeline-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .timeline-details {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .timeline-meta {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .event-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-qr {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .badge-manual {
+            background: #fff9c4;
+            color: #f57f17;
+        }
+
+        .badge-anpr {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .badge-override {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Index</a>
+
+        <div class="header">
+            <div class="header-top">
+                <h1>📋 Check-In History Log</h1>
+                <button class="refresh-btn" onclick="refreshLog()">🔄 Refresh</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Date:</label>
+                    <input type="date" value="2025-11-25">
+                </div>
+
+                <div class="filter-group">
+                    <label>Method:</label>
+                    <select>
+                        <option value="all">All Methods</option>
+                        <option value="qr">QR Code</option>
+                        <option value="manual">Manual</option>
+                        <option value="anpr">ANPR Camera</option>
+                        <option value="override">Override</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select>
+                        <option value="all">All Status</option>
+                        <option value="success">Success</option>
+                        <option value="warning">Warning</option>
+                        <option value="error">Error</option>
+                    </select>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search by vehicle plate, driver, or reservation ID...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="number">127</div>
+                <div class="label">Total Check-Ins Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">98</div>
+                <div class="label">QR Code</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">18</div>
+                <div class="label">Manual</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">8</div>
+                <div class="label">ANPR Camera</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">3</div>
+                <div class="label">Override</div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <!-- Success Event -->
+            <div class="timeline-item success">
+                <div class="timeline-dot">✓</div>
+                <div class="timeline-time">Nov 25, 10:15 AM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        Successful Check-In
+                        <span class="event-badge badge-qr">QR Code</span>
+                    </div>
+                    <div class="timeline-details">
+                        <strong>RES-2025-001234</strong> | Tokyo 300 あ 12-34 | Yamada Taro<br>
+                        Scheduled: 09:00 • Actual: 10:15 (15 min late)<br>
+                        Type: Inbound Delivery • Berth: Assigned to B-11
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="meta-item">👤 Staff: K. Tanaka</div>
+                        <div class="meta-item">📍 Gate: Main Gate</div>
+                        <div class="meta-item">⏱️ Process time: 45s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Event -->
+            <div class="timeline-item warning">
+                <div class="timeline-dot">⚠️</div>
+                <div class="timeline-time">Nov 25, 10:10 AM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        Late Arrival Warning
+                        <span class="event-badge badge-manual">Manual</span>
+                    </div>
+                    <div class="timeline-details">
+                        <strong>RES-2025-001230</strong> | Yokohama 500 か 67-89 | Sato Hanako<br>
+                        Scheduled: 09:30 • Actual: 10:10 (40 min late)<br>
+                        Type: Outbound Shipment • Status: Checked in with warning
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="meta-item">👤 Staff: M. Suzuki</div>
+                        <div class="meta-item">📍 Gate: Side Gate</div>
+                        <div class="meta-item">💬 Note: Traffic delay on highway</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANPR Event -->
+            <div class="timeline-item success">
+                <div class="timeline-dot">📸</div>
+                <div class="timeline-time">Nov 25, 10:05 AM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        Automatic Check-In
+                        <span class="event-badge badge-anpr">ANPR Camera</span>
+                    </div>
+                    <div class="timeline-details">
+                        <strong>RES-2025-001228</strong> | Osaka 300 さ 11-22 | Tanaka Ichiro<br>
+                        Scheduled: 10:00 • Actual: 10:05 (5 min late)<br>
+                        Type: Inbound Delivery • Auto-assigned to Berth A-05
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="meta-item">📸 Camera: Gate 1-ANPR-01</div>
+                        <div class="meta-item">🎯 Confidence: 98%</div>
+                        <div class="meta-item">⏱️ Process time: 2s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Override Event -->
+            <div class="timeline-item error">
+                <div class="timeline-dot">🚨</div>
+                <div class="timeline-time">Nov 25, 09:50 AM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        Override Check-In
+                        <span class="event-badge badge-override">Override</span>
+                    </div>
+                    <div class="timeline-details">
+                        <strong>OVERRIDE-1732517400</strong> | Saitama 400 た 33-44 | Suzuki Kenji<br>
+                        No reservation • Walk-in customer<br>
+                        Type: Emergency Delivery • Reason: VIP customer - urgent shipment
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="meta-item">👤 Staff: K. Tanaka</div>
+                        <div class="meta-item">✅ Approved by: Manager M. Watanabe</div>
+                        <div class="meta-item">🅿️ Assigned: B-15</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Event -->
+            <div class="timeline-item success">
+                <div class="timeline-dot">✓</div>
+                <div class="timeline-time">Nov 25, 09:35 AM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        Early Arrival Check-In
+                        <span class="event-badge badge-qr">QR Code</span>
+                    </div>
+                    <div class="timeline-details">
+                        <strong>RES-2025-001225</strong> | Nagoya 500 な 55-66 | Watanabe Yuki<br>
+                        Scheduled: 10:00 • Actual: 09:35 (25 min early)<br>
+                        Type: Inbound Delivery • Moved to waiting area
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="meta-item">👤 Staff: Y. Kobayashi</div>
+                        <div class="meta-item">📍 Gate: Main Gate</div>
+                        <div class="meta-item">⏳ Est. wait: 25 min</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Event -->
+            <div class="timeline-item info">
+                <div class="timeline-dot">ℹ️</div>
+                <div class="timeline-time">Nov 25, 09:15 AM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        Reservation Updated
+                        <span class="event-badge badge-manual">Manual</span>
+                    </div>
+                    <div class="timeline-details">
+                        <strong>RES-2025-001220</strong> | Chiba 300 は 77-88 | Kobayashi Mai<br>
+                        Vehicle plate updated: Chiba 300 は 77-87 → Chiba 300 は 77-88<br>
+                        Reason: Typo correction before arrival
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="meta-item">👤 Staff: K. Tanaka</div>
+                        <div class="meta-item">📞 Verified by phone with driver</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Event -->
+            <div class="timeline-item success">
+                <div class="timeline-dot">✓</div>
+                <div class="timeline-time">Nov 25, 09:00 AM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        On-Time Check-In
+                        <span class="event-badge badge-qr">QR Code</span>
+                    </div>
+                    <div class="timeline-details">
+                        <strong>RES-2025-001218</strong> | Kyoto 400 ま 99-00 | Nakamura Ryo<br>
+                        Scheduled: 09:00 • Actual: 09:00 (on time)<br>
+                        Type: Outbound Shipment • Assigned to Berth C-08
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="meta-item">👤 Staff: M. Suzuki</div>
+                        <div class="meta-item">📍 Gate: Main Gate</div>
+                        <div class="meta-item">⏱️ Process time: 32s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Event -->
+            <div class="timeline-item error">
+                <div class="timeline-dot">✗</div>
+                <div class="timeline-time">Nov 25, 08:45 AM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        Check-In Failed
+                        <span class="event-badge badge-qr">QR Code</span>
+                    </div>
+                    <div class="timeline-details">
+                        <strong>RES-2025-001215</strong> | Kanagawa 500 や 12-34 | Yamamoto Akira<br>
+                        Error: Reservation not found in system<br>
+                        Resolution: Staff manually verified and processed
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="meta-item">👤 Staff: K. Tanaka</div>
+                        <div class="meta-item">❌ Error code: RES_NOT_FOUND</div>
+                        <div class="meta-item">⏱️ Resolved in: 5 min</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function refreshLog() {
+            alert('🔄 Refreshing check-in history...\n\nIn real app: Would fetch latest events from API.');
+            location.reload();
+        }
+
+        // Auto-refresh every 30 seconds
+        let autoRefreshInterval = setInterval(() => {
+            console.log('Auto-refreshing check-in history...');
+        }, 30000);
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', () => {
+            clearInterval(autoRefreshInterval);
+        });
+    </script>
+</body>
+</html>

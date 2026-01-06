@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Queue - Berth Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #1976d2;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            color: #1a1a1a;
+        }
+
+        .pending-badges {
+            display: flex;
+            gap: 10px;
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .badge-change {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .badge-cancel {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .badge-emergency {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            color: #1976d2;
+        }
+
+        .tab.active {
+            color: #1976d2;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #1976d2;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab .count {
+            display: inline-block;
+            min-width: 20px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+
+        .tab.active .count {
+            background: #1976d2;
+            color: white;
+        }
+
+        .tab:not(.active) .count {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .filter-group select {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .approval-cards {
+            display: grid;
+            gap: 20px;
+        }
+
+        .approval-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .approval-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .request-type {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .request-type.change {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .request-type.cancel {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .request-type.emergency {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .reservation-id {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1976d2;
+        }
+
+        .submitted-time {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .card-body {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-section h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #999;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #666;
+            min-width: 80px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .change-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+
+        .change-from {
+            padding: 8px 12px;
+            background: #ffebee;
+            color: #c62828;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: line-through;
+        }
+
+        .change-arrow {
+            font-size: 20px;
+            color: #4caf50;
+        }
+
+        .change-to {
+            padding: 8px 12px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .reason-box {
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .reason-box p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .availability-check {
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .availability-check.available {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .availability-check.conflict {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .card-footer {
+            padding: 20px;
+            background: #fafafa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .requester-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .requester-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .requester-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .requester-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        .requester-company {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-approve {
+            background: #4caf50;
+            color: white;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-approve:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-reject {
+            background: #f44336;
+            color: white;
+            box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+        }
+
+        .btn-reject:hover {
+            background: #da190b;
+            transform: translateY(-2px);
+        }
+
+        .btn-view {
+            background: white;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-view:hover {
+            background: #f5f5f5;
+        }
+
+        .temp-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .temp-badge.ambient {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .temp-badge.chilled {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .temp-badge.frozen {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .priority-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .priority-badge.high {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .priority-badge.normal {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .empty-state {
+            padding: 80px 30px;
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .empty-state .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h2 {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 15px;
+            color: #999;
+        }
+
+        @media (max-width: 1200px) {
+            .card-body {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .card-body {
+                grid-template-columns: 1fr;
+            }
+
+            .card-footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                width: 100%;
+            }
+
+            .action-buttons .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Index</a>
+
+        <div class="header">
+            <div class="header-top">
+                <div class="header-title">
+                    <h1>📋 Approval Queue</h1>
+                    <div class="pending-badges">
+                        <span class="badge badge-change">2 Change</span>
+                        <span class="badge badge-cancel">1 Cancel</span>
+                        <span class="badge badge-emergency">1 Emergency</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('all')">
+                    All Requests <span class="count">4</span>
+                </button>
+                <button class="tab" onclick="switchTab('change')">
+                    🔄 Time Change <span class="count">2</span>
+                </button>
+                <button class="tab" onclick="switchTab('cancel')">
+                    ❌ Cancellation <span class="count">1</span>
+                </button>
+                <button class="tab" onclick="switchTab('emergency')">
+                    🚨 Emergency <span class="count">1</span>
+                </button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Warehouse:</label>
+                    <select onchange="filterCards()">
+                        <option value="all">All Warehouses</option>
+                        <option value="tokyo">Tokyo DC</option>
+                        <option value="osaka">Osaka Hub</option>
+                        <option value="nagoya">Nagoya Center</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select onchange="sortCards(this.value)">
+                        <option value="time">Request Time</option>
+                        <option value="priority">Priority</option>
+                        <option value="type">Request Type</option>
+                    </select>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search by ID, company, or driver..." oninput="searchCards(this.value)">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="approval-cards" id="approvalCards">
+            <!-- Emergency Slot Request -->
+            <div class="approval-card" data-type="emergency" data-id="REQ-2025-E001">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <div class="request-type emergency">
+                            🚨 Emergency Slot
+                        </div>
+                        <span class="reservation-id">REQ-2025-E001</span>
+                    </div>
+                    <span class="submitted-time">Submitted 5 min ago</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <h4>Request Details</h4>
+                        <div class="info-row">
+                            <span class="info-label">Date:</span>
+                            <span class="info-value">Nov 25, 2025</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Time:</span>
+                            <span class="info-value">09:15 AM (Emergency)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Warehouse:</span>
+                            <span class="info-value">Tokyo DC</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Zone:</span>
+                            <span class="temp-badge chilled">❄️ CHILLED</span>
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Cargo Info</h4>
+                        <div class="info-row">
+                            <span class="info-label">Type:</span>
+                            <span class="info-value">Medical Supplies</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Quantity:</span>
+                            <span class="info-value">8 Pallets</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Priority:</span>
+                            <span class="priority-badge high">🔴 HIGH</span>
+                        </div>
+                        <div class="availability-check available">
+                            ✓ Emergency slot available
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Reason</h4>
+                        <div class="reason-box">
+                            <p>"Urgent medical supplies for Tokyo Hospital. Regular delivery delayed due to supplier issue. Need immediate delivery."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="requester-info">
+                        <div class="requester-avatar">MS</div>
+                        <div class="requester-details">
+                            <span class="requester-name">Medical Supply Co.</span>
+                            <span class="requester-company">Tanaka Kenji • +81-90-1234-5678</span>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-view" onclick="viewDetails('REQ-2025-E001')">👁️ Details</button>
+                        <button class="btn btn-reject" onclick="rejectRequest('REQ-2025-E001')">✗ Reject</button>
+                        <button class="btn btn-approve" onclick="approveRequest('REQ-2025-E001')">✓ Approve</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Change Request -->
+            <div class="approval-card" data-type="change" data-id="REQ-2025-C042">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <div class="request-type change">
+                            🔄 Time Change
+                        </div>
+                        <span class="reservation-id">RES-20251125-0042</span>
+                    </div>
+                    <span class="submitted-time">Submitted 10 min ago</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <h4>Requested Change</h4>
+                        <div class="change-indicator">
+                            <span class="change-from">Nov 25, 09:00 AM</span>
+                            <span class="change-arrow">→</span>
+                            <span class="change-to">Nov 25, 02:00 PM</span>
+                        </div>
+                        <div class="info-row" style="margin-top: 10px;">
+                            <span class="info-label">Warehouse:</span>
+                            <span class="info-value">Tokyo DC</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Zone:</span>
+                            <span class="temp-badge ambient">🌿 AMBIENT</span>
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Reservation Info</h4>
+                        <div class="info-row">
+                            <span class="info-label">Vehicle:</span>
+                            <span class="info-value">Tokyo 300 あ 12-34</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Cargo:</span>
+                            <span class="info-value">Electronics (12 Pallets)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Priority:</span>
+                            <span class="priority-badge normal">🔵 NORMAL</span>
+                        </div>
+                        <div class="availability-check available">
+                            ✓ 2:00 PM slot available
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Reason</h4>
+                        <div class="reason-box">
+                            <p>"Driver scheduling conflict. The originally assigned driver is unavailable in the morning."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="requester-info">
+                        <div class="requester-avatar">XY</div>
+                        <div class="requester-details">
+                            <span class="requester-name">XYZ Logistics</span>
+                            <span class="requester-company">Yamada Taro • +81-80-5678-1234</span>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-view" onclick="viewDetails('REQ-2025-C042')">👁️ Details</button>
+                        <button class="btn btn-reject" onclick="rejectRequest('REQ-2025-C042')">✗ Reject</button>
+                        <button class="btn btn-approve" onclick="approveRequest('REQ-2025-C042')">✓ Approve</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Change Request with Conflict -->
+            <div class="approval-card" data-type="change" data-id="REQ-2025-C043">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <div class="request-type change">
+                            🔄 Time Change
+                        </div>
+                        <span class="reservation-id">RES-20251125-0055</span>
+                    </div>
+                    <span class="submitted-time">Submitted 25 min ago</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <h4>Requested Change</h4>
+                        <div class="change-indicator">
+                            <span class="change-from">Nov 25, 11:00 AM</span>
+                            <span class="change-arrow">→</span>
+                            <span class="change-to">Nov 25, 09:30 AM</span>
+                        </div>
+                        <div class="info-row" style="margin-top: 10px;">
+                            <span class="info-label">Warehouse:</span>
+                            <span class="info-value">Tokyo DC</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Zone:</span>
+                            <span class="temp-badge frozen">🧊 FROZEN</span>
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Reservation Info</h4>
+                        <div class="info-row">
+                            <span class="info-label">Vehicle:</span>
+                            <span class="info-value">Osaka 500 い 67-89</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Cargo:</span>
+                            <span class="info-value">Frozen Food (20 Pallets)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Priority:</span>
+                            <span class="priority-badge high">🔴 HIGH</span>
+                        </div>
+                        <div class="availability-check conflict">
+                            ⚠️ 9:30 AM FROZEN berth full (Peak time)
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Reason</h4>
+                        <div class="reason-box">
+                            <p>"Temperature-sensitive cargo. Need earlier delivery to maintain cold chain integrity."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="requester-info">
+                        <div class="requester-avatar">FF</div>
+                        <div class="requester-details">
+                            <span class="requester-name">Fresh Foods Inc.</span>
+                            <span class="requester-company">Suzuki Mai • +81-70-9876-5432</span>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-view" onclick="viewDetails('REQ-2025-C043')">👁️ Details</button>
+                        <button class="btn btn-reject" onclick="rejectRequest('REQ-2025-C043')">✗ Reject</button>
+                        <button class="btn btn-approve" onclick="approveRequest('REQ-2025-C043')" style="background: #ff9800;">⚠️ Force Approve</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cancellation Request -->
+            <div class="approval-card" data-type="cancel" data-id="REQ-2025-X012">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <div class="request-type cancel">
+                            ❌ Cancellation
+                        </div>
+                        <span class="reservation-id">RES-20251125-0068</span>
+                    </div>
+                    <span class="submitted-time">Submitted 45 min ago</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-section">
+                        <h4>Reservation to Cancel</h4>
+                        <div class="info-row">
+                            <span class="info-label">Date:</span>
+                            <span class="info-value">Nov 25, 2025</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Time:</span>
+                            <span class="info-value">03:00 PM - 03:30 PM</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Warehouse:</span>
+                            <span class="info-value">Osaka Hub</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Zone:</span>
+                            <span class="temp-badge ambient">🌿 AMBIENT</span>
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Reservation Info</h4>
+                        <div class="info-row">
+                            <span class="info-label">Vehicle:</span>
+                            <span class="info-value">Nagoya 400 う 33-44</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Cargo:</span>
+                            <span class="info-value">General Goods (6 Pallets)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Lead Time:</span>
+                            <span class="info-value" style="color: #2e7d32;">✓ > 24h (No fee)</span>
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Reason</h4>
+                        <div class="reason-box">
+                            <p>"Order cancelled by customer. Shipment no longer needed."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="requester-info">
+                        <div class="requester-avatar">AB</div>
+                        <div class="requester-details">
+                            <span class="requester-name">ABC Transport</span>
+                            <span class="requester-company">Watanabe Yuki • +81-90-2468-1357</span>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-view" onclick="viewDetails('REQ-2025-X012')">👁️ Details</button>
+                        <button class="btn btn-reject" onclick="rejectRequest('REQ-2025-X012')">✗ Reject</button>
+                        <button class="btn btn-approve" onclick="approveRequest('REQ-2025-X012')">✓ Approve Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(type) {
+            // Update tab styles
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.closest('.tab').classList.add('active');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.approval-card');
+            cards.forEach(card => {
+                if (type === 'all' || card.dataset.type === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function approveRequest(id) {
+            const card = document.querySelector(`[data-id="${id}"]`);
+            const type = card.dataset.type;
+
+            let message = '';
+            if (type === 'emergency') {
+                message = `✅ Emergency slot approved!\n\nReservation created for Medical Supply Co.\nSMS notification sent to driver.`;
+            } else if (type === 'change') {
+                message = `✅ Time change approved!\n\nReservation updated.\nOriginal slot released.\nSMS notification sent.`;
+            } else if (type === 'cancel') {
+                message = `✅ Cancellation approved!\n\nSlot released and available for booking.\nNotification sent to requester.`;
+            }
+
+            if (confirm(`Approve this ${type} request?`)) {
+                alert(message);
+                removeCard(id);
+            }
+        }
+
+        function rejectRequest(id) {
+            const reason = prompt('Please provide a reason for rejection:');
+            if (reason) {
+                alert(`❌ Request rejected.\n\nReason: ${reason}\n\nNotification sent to requester.`);
+                removeCard(id);
+            }
+        }
+
+        function viewDetails(id) {
+            alert(`📄 Viewing full details for ${id}\n\nIn real app: Would show modal with complete reservation history, audit trail, and contact options.`);
+        }
+
+        function removeCard(id) {
+            const card = document.querySelector(`[data-id="${id}"]`);
+            card.style.opacity = '0';
+            card.style.transform = 'translateX(100px)';
+            setTimeout(() => {
+                card.remove();
+                updateCounts();
+            }, 300);
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.approval-card').length;
+            const change = document.querySelectorAll('[data-type="change"]').length;
+            const cancel = document.querySelectorAll('[data-type="cancel"]').length;
+            const emergency = document.querySelectorAll('[data-type="emergency"]').length;
+
+            document.querySelectorAll('.tab .count')[0].textContent = all;
+            document.querySelectorAll('.tab .count')[1].textContent = change;
+            document.querySelectorAll('.tab .count')[2].textContent = cancel;
+            document.querySelectorAll('.tab .count')[3].textContent = emergency;
+
+            // Update header badges
+            const badges = document.querySelector('.pending-badges');
+            badges.innerHTML = `
+                ${change > 0 ? `<span class="badge badge-change">${change} Change</span>` : ''}
+                ${cancel > 0 ? `<span class="badge badge-cancel">${cancel} Cancel</span>` : ''}
+                ${emergency > 0 ? `<span class="badge badge-emergency">${emergency} Emergency</span>` : ''}
+            `;
+
+            if (all === 0) {
+                showEmptyState();
+            }
+        }
+
+        function showEmptyState() {
+            document.getElementById('approvalCards').innerHTML = `
+                <div class="empty-state">
+                    <div class="icon">✅</div>
+                    <h2>All caught up!</h2>
+                    <p>No pending approval requests at the moment.</p>
+                </div>
+            `;
+        }
+
+        function filterCards() {
+            console.log('Filtering cards...');
+        }
+
+        function sortCards(sortBy) {
+            console.log('Sorting by:', sortBy);
+        }
+
+        function searchCards(query) {
+            const cards = document.querySelectorAll('.approval-card');
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(query.toLowerCase()) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

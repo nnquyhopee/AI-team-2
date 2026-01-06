@@ -1,0 +1,1402 @@
+openapi: 3.0.3
+info:
+  title: berth-managerment API
+  description: |
+    berth-managerment Warehouse Berth Management System API
+
+    ## Authentication
+    All endpoints (except `/auth/*`) require JWT Bearer token.
+
+    ## Rate Limiting
+    - 100 requests/minute per IP
+    - 1000 requests/hour per authenticated user
+
+    ## Base URLs
+    - Production: https://api.berth-managerment.com/v1
+    - Staging: https://staging-api.berth-managerment.com/v1
+  version: 1.0.0
+  contact:
+    name: berth-managerment API Support
+    email: api@berth-managerment.com
+  license:
+    name: Proprietary
+
+servers:
+  - url: https://api.berth-managerment.com/v1
+    description: Production
+  - url: https://staging-api.berth-managerment.com/v1
+    description: Staging
+  - url: http://localhost:3000/v1
+    description: Development
+
+tags:
+  - name: Auth
+    description: Authentication and authorization
+  - name: Organizations
+    description: Organization management
+  - name: Warehouses
+    description: Warehouse and berth management
+  - name: Reservations
+    description: Reservation booking and management
+  - name: Check-In/Out
+    description: Truck check-in and check-out operations
+  - name: Schedule
+    description: Schedule management
+  - name: Analytics
+    description: Analytics and reporting
+  - name: Integrations
+    description: WMS and hardware integrations
+  - name: Notifications
+    description: Email, SMS, push notifications
+  - name: Users
+    description: User management
+
+security:
+  - BearerAuth: []
+
+paths:
+  # ==================== AUTH ====================
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register new user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, full_name, role]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                full_name:
+                  type: string
+                role:
+                  type: string
+                  enum: [driver, staff, manager, org_admin]
+                phone:
+                  type: string
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  email:
+                    type: string
+                  access_token:
+                    type: string
+                  refresh_token:
+                    type: string
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid credentials
+
+  /auth/refresh-token:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh_token]
+              properties:
+                refresh_token:
+                  type: string
+      responses:
+        '200':
+          description: Token refreshed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+
+  /auth/forgot-password:
+    post:
+      tags: [Auth]
+      summary: Request password reset
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: Reset email sent
+
+  # ==================== ORGANIZATIONS ====================
+  /organizations:
+    post:
+      tags: [Organizations]
+      summary: Create organization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationCreate'
+      responses:
+        '201':
+          description: Organization created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+
+  /organizations/{id}:
+    get:
+      tags: [Organizations]
+      summary: Get organization details
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Organization details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+
+    put:
+      tags: [Organizations]
+      summary: Update organization
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationUpdate'
+      responses:
+        '200':
+          description: Organization updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+
+  /organizations/{id}/users:
+    get:
+      tags: [Organizations]
+      summary: Get organization users
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/User'
+                  total:
+                    type: integer
+
+  /organizations/{id}/invite:
+    post:
+      tags: [Organizations]
+      summary: Invite user to organization
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, role]
+              properties:
+                email:
+                  type: string
+                  format: email
+                role:
+                  type: string
+                  enum: [staff, manager, org_admin]
+      responses:
+        '201':
+          description: Invitation sent
+
+  # ==================== WAREHOUSES ====================
+  /warehouses:
+    get:
+      tags: [Warehouses]
+      summary: List warehouses
+      parameters:
+        - name: org_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of warehouses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Warehouse'
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  limit:
+                    type: integer
+
+    post:
+      tags: [Warehouses]
+      summary: Create warehouse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WarehouseCreate'
+      responses:
+        '201':
+          description: Warehouse created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Warehouse'
+
+  /warehouses/{id}:
+    get:
+      tags: [Warehouses]
+      summary: Get warehouse details
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Warehouse details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Warehouse'
+
+  /warehouses/{id}/berths:
+    get:
+      tags: [Warehouses]
+      summary: Get warehouse berths
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: List of berths
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Berth'
+
+  /warehouses/{id}/settings:
+    get:
+      tags: [Warehouses]
+      summary: Get warehouse settings
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Warehouse settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WarehouseSettings'
+
+    put:
+      tags: [Warehouses]
+      summary: Update warehouse settings
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WarehouseSettings'
+      responses:
+        '200':
+          description: Settings updated
+
+  # ==================== RESERVATIONS ====================
+  /reservations:
+    get:
+      tags: [Reservations]
+      summary: List reservations
+      parameters:
+        - name: warehouse_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [scheduled, arrived_at_gate, at_berth, work_in_progress, work_completed, departed, cancelled, no_show]
+        - name: date_from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          schema:
+            type: string
+            format: date
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of reservations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reservation'
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  limit:
+                    type: integer
+
+    post:
+      tags: [Reservations]
+      summary: Create reservation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationCreate'
+      responses:
+        '201':
+          description: Reservation created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationResponse'
+
+  /reservations/{id}:
+    get:
+      tags: [Reservations]
+      summary: Get reservation details
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Reservation details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+
+    put:
+      tags: [Reservations]
+      summary: Update reservation
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationUpdate'
+      responses:
+        '200':
+          description: Reservation updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+
+    delete:
+      tags: [Reservations]
+      summary: Delete reservation
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '204':
+          description: Reservation deleted
+
+  /reservations/{id}/confirm:
+    post:
+      tags: [Reservations]
+      summary: Confirm reservation
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Reservation confirmed
+
+  /reservations/{id}/cancel:
+    post:
+      tags: [Reservations]
+      summary: Cancel reservation
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+      responses:
+        '200':
+          description: Reservation cancelled
+
+  /reservations/{id}/assign-berth:
+    post:
+      tags: [Reservations]
+      summary: Assign berth to reservation
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [berth_id]
+              properties:
+                berth_id:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Berth assigned
+
+  # ==================== CHECK-IN/OUT ====================
+  /check-in:
+    post:
+      tags: [Check-In/Out]
+      summary: Check in truck at gate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reservation_id, timestamp, method]
+              properties:
+                reservation_id:
+                  type: string
+                  format: uuid
+                timestamp:
+                  type: string
+                  format: date-time
+                gate_id:
+                  type: string
+                method:
+                  type: string
+                  enum: [qr_scan, manual, anpr]
+                vehicle_plate:
+                  type: string
+      responses:
+        '200':
+          description: Check-in successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservation_id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                  berth_assignment:
+                    type: string
+                  next_steps:
+                    type: array
+                    items:
+                      type: string
+
+  /check-in/{reservationId}:
+    get:
+      tags: [Check-In/Out]
+      summary: QR code landing page data
+      security: []
+      parameters:
+        - name: reservationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Reservation details for check-in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+
+  /check-out:
+    post:
+      tags: [Check-In/Out]
+      summary: Check out truck
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reservation_id, timestamp]
+              properties:
+                reservation_id:
+                  type: string
+                  format: uuid
+                timestamp:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Check-out successful
+
+  /reservations/{id}/work-start:
+    post:
+      tags: [Check-In/Out]
+      summary: Mark work start at berth
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [timestamp]
+              properties:
+                timestamp:
+                  type: string
+                  format: date-time
+                method:
+                  type: string
+                  enum: [qr_scan, manual]
+      responses:
+        '200':
+          description: Work started
+
+  /reservations/{id}/work-end:
+    post:
+      tags: [Check-In/Out]
+      summary: Mark work complete at berth
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [timestamp]
+              properties:
+                timestamp:
+                  type: string
+                  format: date-time
+                method:
+                  type: string
+                  enum: [qr_scan, manual]
+      responses:
+        '200':
+          description: Work completed
+
+  # ==================== SCHEDULE ====================
+  /warehouses/{id}/schedule:
+    get:
+      tags: [Schedule]
+      summary: Get warehouse schedule
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Schedule for the day
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                  warehouse_id:
+                    type: string
+                    format: uuid
+                  berths:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        berth_id:
+                          type: string
+                        berth_name:
+                          type: string
+                        time_slots:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              time:
+                                type: string
+                              reservation:
+                                $ref: '#/components/schemas/Reservation'
+
+  /warehouses/{id}/schedule/bulk-confirm:
+    put:
+      tags: [Schedule]
+      summary: Bulk confirm reservations
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reservation_ids]
+              properties:
+                reservation_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: Reservations confirmed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  confirmed_count:
+                    type: integer
+                  failed:
+                    type: array
+                    items:
+                      type: string
+
+  # ==================== ANALYTICS ====================
+  /analytics/berth-utilization:
+    get:
+      tags: [Analytics]
+      summary: Get berth utilization metrics
+      parameters:
+        - name: warehouse_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: date_from
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Berth utilization data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  overall_utilization:
+                    type: number
+                    format: float
+                  by_berth:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        berth_id:
+                          type: string
+                        berth_name:
+                          type: string
+                        utilization_percent:
+                          type: number
+                  by_hour:
+                    type: array
+                    items:
+                      type: object
+
+  /analytics/wait-times:
+    get:
+      tags: [Analytics]
+      summary: Get wait time analytics
+      parameters:
+        - name: warehouse_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: date_from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Wait time metrics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  average_wait_minutes:
+                    type: number
+                  median_wait_minutes:
+                    type: number
+                  p95_wait_minutes:
+                    type: number
+                  by_hour:
+                    type: array
+                    items:
+                      type: object
+
+  /analytics/work-duration:
+    get:
+      tags: [Analytics]
+      summary: Get work duration analytics
+      parameters:
+        - name: warehouse_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: date_from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Work duration metrics
+
+  /analytics/throughput:
+    get:
+      tags: [Analytics]
+      summary: Get throughput metrics
+      parameters:
+        - name: warehouse_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: date_from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Throughput metrics
+
+  /analytics/cross-location:
+    get:
+      tags: [Analytics]
+      summary: Cross-location analytics
+      parameters:
+        - name: org_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: date_from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Cross-location metrics
+
+  # ==================== INTEGRATIONS ====================
+  /webhooks/wms-cargo-ready:
+    post:
+      tags: [Integrations]
+      summary: WMS webhook - cargo ready
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reservation_id, cargo_ready]
+              properties:
+                reservation_id:
+                  type: string
+                  format: uuid
+                cargo_ready:
+                  type: boolean
+                staging_location:
+                  type: string
+      responses:
+        '200':
+          description: Webhook processed
+
+  /integrations/wms/notify-arrival:
+    post:
+      tags: [Integrations]
+      summary: Notify WMS of truck arrival
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [order_id, truck_plate]
+              properties:
+                order_id:
+                  type: string
+                truck_plate:
+                  type: string
+                cargo_details:
+                  type: object
+                received_at:
+                  type: string
+                  format: date-time
+                berth:
+                  type: string
+      responses:
+        '200':
+          description: WMS notified
+
+  /integrations/wms/notify-complete:
+    post:
+      tags: [Integrations]
+      summary: Notify WMS of work completion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [order_id]
+              properties:
+                order_id:
+                  type: string
+                completed_at:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: WMS notified
+
+  /hardware/gate/{gateId}/open:
+    post:
+      tags: [Integrations]
+      summary: Open gate (stub)
+      parameters:
+        - name: gateId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Gate opened
+        '501':
+          description: Not implemented (stub)
+
+  /hardware/camera/{cameraId}/plate-detected:
+    post:
+      tags: [Integrations]
+      summary: ANPR camera detected plate (stub)
+      parameters:
+        - name: cameraId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [plate_number]
+              properties:
+                plate_number:
+                  type: string
+                confidence:
+                  type: number
+                image_url:
+                  type: string
+      responses:
+        '200':
+          description: Plate processed
+        '501':
+          description: Not implemented (stub)
+
+  /hardware/led/{ledId}/display:
+    post:
+      tags: [Integrations]
+      summary: Update LED display (stub)
+      parameters:
+        - name: ledId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text:
+                  type: string
+                color:
+                  type: string
+                  enum: [green, yellow, red]
+      responses:
+        '200':
+          description: LED updated
+        '501':
+          description: Not implemented (stub)
+
+# ==================== COMPONENTS ====================
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    IdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+
+  schemas:
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        expires_in:
+          type: integer
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        full_name:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, org_admin, warehouse_manager, warehouse_staff, transport_admin, driver, shipper]
+        org_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+
+    Organization:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [warehouse_operator, transport_company, shipper]
+        contact_email:
+          type: string
+          format: email
+        contact_phone:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    OrganizationCreate:
+      type: object
+      required: [name, type, contact_email]
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum: [warehouse_operator, transport_company, shipper]
+        contact_email:
+          type: string
+          format: email
+        contact_phone:
+          type: string
+
+    OrganizationUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        contact_email:
+          type: string
+          format: email
+        contact_phone:
+          type: string
+
+    Warehouse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        org_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        address:
+          type: string
+        operating_hours_start:
+          type: string
+        operating_hours_end:
+          type: string
+        berth_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+
+    WarehouseCreate:
+      type: object
+      required: [name, address, operating_hours_start, operating_hours_end]
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        operating_hours_start:
+          type: string
+          example: "08:00"
+        operating_hours_end:
+          type: string
+          example: "18:00"
+
+    WarehouseSettings:
+      type: object
+      properties:
+        allow_early_checkin_minutes:
+          type: integer
+          default: 15
+        allow_late_checkin_minutes:
+          type: integer
+          default: 30
+        auto_assign_berth:
+          type: boolean
+          default: true
+        require_confirmation:
+          type: boolean
+          default: true
+        default_slot_duration_minutes:
+          type: integer
+          default: 30
+
+    Berth:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        warehouse_id:
+          type: string
+          format: uuid
+        berth_name:
+          type: string
+        berth_number:
+          type: integer
+        is_active:
+          type: boolean
+        vehicle_type_supported:
+          type: array
+          items:
+            type: string
+
+    Reservation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        org_id:
+          type: string
+          format: uuid
+        warehouse_id:
+          type: string
+          format: uuid
+        berth_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [scheduled, confirmed, arrived_at_gate, at_berth, work_in_progress, work_completed, departed, cancelled, no_show]
+        reservation_type:
+          type: string
+          enum: [inbound, outbound]
+        scheduled_date:
+          type: string
+          format: date
+        scheduled_start_time:
+          type: string
+        scheduled_end_time:
+          type: string
+        vehicle_plate:
+          type: string
+        vehicle_type:
+          type: string
+        driver_name:
+          type: string
+        driver_phone:
+          type: string
+        cargo_type:
+          type: string
+        cargo_quantity:
+          type: number
+        cargo_unit:
+          type: string
+        gate_arrival_time:
+          type: string
+          format: date-time
+        work_start_time:
+          type: string
+          format: date-time
+        work_end_time:
+          type: string
+          format: date-time
+        departure_time:
+          type: string
+          format: date-time
+        qr_code_url:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    ReservationCreate:
+      type: object
+      required:
+        - warehouse_id
+        - scheduled_date
+        - scheduled_start_time
+        - scheduled_end_time
+        - reservation_type
+        - vehicle_plate
+        - driver_phone
+      properties:
+        warehouse_id:
+          type: string
+          format: uuid
+        scheduled_date:
+          type: string
+          format: date
+        scheduled_start_time:
+          type: string
+          example: "09:00"
+        scheduled_end_time:
+          type: string
+          example: "09:30"
+        reservation_type:
+          type: string
+          enum: [inbound, outbound]
+        cargo_type:
+          type: string
+        cargo_quantity:
+          type: number
+        cargo_unit:
+          type: string
+        vehicle_type:
+          type: string
+        vehicle_plate:
+          type: string
+        driver_phone:
+          type: string
+        driver_name:
+          type: string
+        transport_company_id:
+          type: string
+          format: uuid
+        delivery_slip_url:
+          type: string
+
+    ReservationUpdate:
+      type: object
+      properties:
+        scheduled_date:
+          type: string
+          format: date
+        scheduled_start_time:
+          type: string
+        scheduled_end_time:
+          type: string
+        berth_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+
+    ReservationResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+        qr_code_url:
+          type: string
+        confirmation_required:
+          type: boolean
+        estimated_wait_minutes:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        code:
+          type: string
+        details:
+          type: object

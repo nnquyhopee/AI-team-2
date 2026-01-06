@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Nutrition Assistant - Wireframes</title>
+  <link rel="stylesheet" href="design-system.css">
+  <style>
+    body {
+      background: var(--color-light);
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 40px;
+      background: white;
+      border-radius: var(--radius-l);
+      box-shadow: var(--shadow-m);
+    }
+    .module {
+      margin-bottom: 40px;
+      background: white;
+      border-radius: var(--radius-l);
+      padding: 24px;
+      box-shadow: var(--shadow-s);
+    }
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--color-mid-light);
+    }
+    .wireframe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .wireframe-card {
+      border: 1px solid var(--color-mid-light);
+      border-radius: var(--radius-m);
+      padding: 16px;
+      transition: all 0.2s;
+      background: white;
+    }
+    .wireframe-card:hover {
+      box-shadow: var(--shadow-m);
+      transform: translateY(-2px);
+    }
+    .wireframe-card a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .wireframe-preview {
+      width: 100%;
+      height: 180px;
+      background: var(--color-light);
+      border-radius: var(--radius-s);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .wireframe-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .wireframe-meta {
+      font-size: var(--font-caption);
+      color: var(--color-mid);
+    }
+    .priority-must { border-left: 4px solid var(--color-success); }
+    .priority-should { border-left: 4px solid var(--color-info); }
+    .priority-nice { border-left: 4px solid var(--color-mid); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .stat-card {
+      background: var(--color-light);
+      padding: 20px;
+      border-radius: var(--radius-m);
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+    .stat-label {
+      font-size: var(--font-caption);
+      color: var(--color-mid);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 style="font-size: 36px; margin-bottom: 8px;">Smart Nutrition Assistant</h1>
+      <p class="caption" style="font-size: 18px; color: var(--color-mid);">
+        Mid-Fidelity Wireframes - Mobile App (iOS/Android)
+      </p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value">14</div>
+          <div class="stat-label">Total Screens</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">5</div>
+          <div class="stat-label">Modules</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">375px</div>
+          <div class="stat-label">Screen Width</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8pt</div>
+          <div class="stat-label">Grid System</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 1: Onboarding & Authentication -->
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <h2>Module 1: Onboarding & Authentication</h2>
+          <p class="caption">First-time user experience - signup to profile setup</p>
+        </div>
+        <div class="badge badge-success">5 screens</div>
+      </div>
+      <div class="wireframe-grid">
+        <div class="wireframe-card priority-must">
+          <a href="01-welcome.html">
+            <div class="wireframe-preview">🎉</div>
+            <div class="wireframe-title">1.1 Welcome/Splash</div>
+            <div class="wireframe-meta">Brand intro, auth options</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-must">
+          <a href="02-profile-setup.html">
+            <div class="wireframe-preview">📝</div>
+            <div class="wireframe-title">1.4 Profile Setup</div>
+            <div class="wireframe-meta">Height, weight, age, goal</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-must">
+          <a href="03-health-permissions.html">
+            <div class="wireframe-preview">💪</div>
+            <div class="wireframe-title">1.5 Health Permissions</div>
+            <div class="wireframe-meta">Apple Health/Google Fit sync</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-must">
+          <a href="04-location-permission.html">
+            <div class="wireframe-preview">📍</div>
+            <div class="wireframe-title">1.6 Location Permission</div>
+            <div class="wireframe-meta">Location access request</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-should">
+          <a href="05-onboarding-complete.html">
+            <div class="wireframe-preview">✅</div>
+            <div class="wireframe-title">1.8 Onboarding Complete</div>
+            <div class="wireframe-meta">Success celebration screen</div>
+            <div class="badge badge-info mt-xs">Should</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 2: Core Discovery & Navigation -->
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <h2>Module 2: Core Discovery & Navigation</h2>
+          <p class="caption">Primary user journey - finding restaurants</p>
+        </div>
+        <div class="badge badge-success">5 screens</div>
+      </div>
+      <div class="wireframe-grid">
+        <div class="wireframe-card priority-must">
+          <a href="06-home-feed.html">
+            <div class="wireframe-preview">🏠</div>
+            <div class="wireframe-title">2.1 Home/Feed</div>
+            <div class="wireframe-meta">Main discovery screen</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-must">
+          <a href="07-restaurant-detail.html">
+            <div class="wireframe-preview">🍽️</div>
+            <div class="wireframe-title">2.4 Restaurant Detail</div>
+            <div class="wireframe-meta">Full restaurant info</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-must">
+          <a href="08-map-view.html">
+            <div class="wireframe-preview">🗺️</div>
+            <div class="wireframe-title">2.2 Map View</div>
+            <div class="wireframe-meta">Location-based map</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-should">
+          <a href="09-saved-favorites.html">
+            <div class="wireframe-preview">❤️</div>
+            <div class="wireframe-title">2.9 Saved Favorites</div>
+            <div class="wireframe-meta">User's saved restaurants</div>
+            <div class="badge badge-info mt-xs">Should</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-must">
+          <a href="14-profile-settings.html">
+            <div class="wireframe-preview">⚙️</div>
+            <div class="wireframe-title">2.11 Settings</div>
+            <div class="wireframe-meta">App configuration</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 3: Behavioral AI & Learning -->
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <h2>Module 3: Behavioral AI & Learning</h2>
+          <p class="caption">Implicit preference learning interactions</p>
+        </div>
+        <div class="badge badge-success">2 screens</div>
+      </div>
+      <div class="wireframe-grid">
+        <div class="wireframe-card priority-must">
+          <a href="10-allergen-prompt.html">
+            <div class="wireframe-preview">🤔</div>
+            <div class="wireframe-title">3.1 Allergen Detection</div>
+            <div class="wireframe-meta">AI allergen prompt</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-must">
+          <a href="11-allergen-confirmed.html">
+            <div class="wireframe-preview">✅</div>
+            <div class="wireframe-title">3.2 Allergen Confirmed</div>
+            <div class="wireframe-meta">Filter applied success</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 4: Monetization & Subscriptions -->
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <h2>Module 4: Monetization & Subscriptions</h2>
+          <p class="caption">Freemium conversion flows</p>
+        </div>
+        <div class="badge badge-success">2 screens</div>
+      </div>
+      <div class="wireframe-grid">
+        <div class="wireframe-card priority-must">
+          <a href="12-subscription-paywall.html">
+            <div class="wireframe-preview">🔒</div>
+            <div class="wireframe-title">4.1 Paywall</div>
+            <div class="wireframe-meta">Daily limit reached</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+        <div class="wireframe-card priority-must">
+          <a href="13-subscription-plans.html">
+            <div class="wireframe-preview">💳</div>
+            <div class="wireframe-title">4.2 Plans</div>
+            <div class="wireframe-meta">Free/Premium/Pro tiers</div>
+            <div class="badge badge-success mt-xs">Must</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design System Reference -->
+    <div class="module">
+      <div class="module-header">
+        <div>
+          <h2>Design System</h2>
+          <p class="caption">Foundational styles and components</p>
+        </div>
+      </div>
+      <div class="wireframe-grid">
+        <div class="wireframe-card">
+          <a href="design-system.css" target="_blank">
+            <div class="wireframe-preview">🎨</div>
+            <div class="wireframe-title">Design System CSS</div>
+            <div class="wireframe-meta">Typography, spacing, colors</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Design System Specs -->
+      <div style="margin-top: 24px; padding: 20px; background: var(--color-light); border-radius: var(--radius-m);">
+        <h3 class="mb-s">Key Specifications</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+          <div>
+            <div class="caption text-muted mb-xxs">Grid System</div>
+            <div class="font-semibold">8pt base unit</div>
+          </div>
+          <div>
+            <div class="caption text-muted mb-xxs">Screen Width</div>
+            <div class="font-semibold">375px (iPhone SE)</div>
+          </div>
+          <div>
+            <div class="caption text-muted mb-xxs">Typography</div>
+            <div class="font-semibold">H1: 28px, Body: 16px</div>
+          </div>
+          <div>
+            <div class="caption text-muted mb-xxs">Touch Target</div>
+            <div class="font-semibold">44×44pt minimum</div>
+          </div>
+          <div>
+            <div class="caption text-muted mb-xxs">Accent Color</div>
+            <div class="font-semibold">#4CAF50 (Green)</div>
+          </div>
+          <div>
+            <div class="caption text-muted mb-xxs">Fidelity</div>
+            <div class="font-semibold">Mid-Fidelity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; padding: 40px; color: var(--color-mid);">
+      <p class="caption">Smart Nutrition Assistant - Wireframe Documentation</p>
+      <p class="tiny mt-xs">Created: January 3, 2026 | Version 1.0</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Smart Nutrition Assistant</title>
+    <link rel="stylesheet" href="design-system.css">
+    <style>
+        .device-frame {
+            background: linear-gradient(165deg, #667eea 0%, #764ba2 40%, #f093fb 100%);
+        }
+
+        .status-bar {
+            color: white;
+        }
+
+        .content {
+            padding: 60px 32px 40px;
+            height: calc(844px - 54px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating background elements */
+        .bg-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bg-circle:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: -50px;
+            right: -50px;
+            animation-delay: 0s;
+        }
+
+        .bg-circle:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: -40px;
+            animation-delay: 2s;
+        }
+
+        .bg-circle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        .app-icon {
+            width: 130px;
+            height: 130px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 36px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.15),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+            animation: scaleIn 0.6s ease, float 4s ease-in-out infinite;
+            animation-delay: 0s, 0.6s;
+            position: relative;
+        }
+
+        .app-icon::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 39px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 16px;
+            line-height: 1.15;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+            letter-spacing: -0.5px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 48px;
+            max-width: 300px;
+            line-height: 1.6;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .button-group {
+            width: 100%;
+            max-width: 320px;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(255,255,255,0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-google {
+            background: white;
+            color: #1a1a1a;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-google:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-apple {
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-apple:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        .btn-email {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-email:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-icon {
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .signin-link {
+            margin-top: 24px;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.85);
+            animation: fadeInUp 0.6s ease 0.5s both;
+        }
+
+        .signin-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .signin-link a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: white;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .signin-link a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .home-indicator {
+            background: white;
+            opacity: 0.3;
+        }
+
+        /* Annotation styling override */
+        .annotation-box {
+            border-color: #764ba2;
+        }
+
+        .annotation-title {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="device-frame">
+        <div class="status-bar dark">
+            <div class="status-bar-left">
+                <span style="font-weight: 600;">9:41</span>
+            </div>
+            <div class="status-bar-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M1.5 8.5L12 2l10.5 6.5L12 15 1.5 8.5zm0 4L12 6l10.5 6.5L12 19 1.5 12.5z" opacity="0.3"/>
+                    <path d="M12 2l10.5 6.5L12 15 1.5 8.5 12 2z"/>
+                </svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 17h20v2H2v-2zm1.5-5h17v2h-17v-2zm3-5h11v2H6.5V7z"/>
+                </svg>
+                <svg width="26" height="14" viewBox="0 0 26 14" fill="currentColor">
+                    <rect x="0.5" y="0.5" width="21" height="13" rx="3" stroke="currentColor" fill="none" stroke-width="1"/>
+                    <rect x="2" y="2" width="16" height="10" rx="1.5" fill="currentColor"/>
+                    <path d="M23 4.5v5a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2z" fill="currentColor" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="bg-shapes">
+                <div class="bg-circle"></div>
+                <div class="bg-circle"></div>
+                <div class="bg-circle"></div>
+            </div>
+
+            <div class="app-icon">
+                <span role="img" aria-label="salad">&#129367;</span>
+            </div>
+
+            <h1>Smart Nutrition<br>Assistant</h1>
+            <p class="subtitle">
+                Discover healthy restaurants that match your taste and fitness goals
+            </p>
+
+            <div class="button-group">
+                <button class="btn btn-google" onclick="alert('Google OAuth flow would start here')">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        </svg>
+                    </span>
+                    Continue with Google
+                </button>
+
+                <button class="btn btn-apple" onclick="alert('Apple Sign In flow would start here')">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                        </svg>
+                    </span>
+                    Continue with Apple
+                </button>
+
+                <button class="btn btn-email" onclick="alert('Email registration form would open')">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </span>
+                    Continue with Email
+                </button>
+
+                <div class="signin-link">
+                    Already have an account? <a href="#" onclick="alert('Login screen would open'); return false;">Sign In</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <div class="annotation-box">
+        <div class="annotation-title">
+            <span>&#127919;</span> Screen Purpose
+        </div>
+        <div class="annotation-content">
+            <strong>First impression & authentication</strong>
+            <ul>
+                <li>Emphasize value proposition with gradient hero</li>
+                <li>Easy signup with OAuth prioritized</li>
+                <li>Glass morphism app icon with float animation</li>
+                <li>70% conversion target</li>
+            </ul>
+            <strong>Interactions:</strong>
+            <ul>
+                <li>Google/Apple - OAuth flow</li>
+                <li>Email - Registration form</li>
+                <li>Sign In - Login screen</li>
+            </ul>
+            <strong>Design Notes:</strong>
+            <ul>
+                <li>Vibrant gradient background</li>
+                <li>Floating background shapes</li>
+                <li>Staggered entrance animations</li>
+                <li>Hover lift effects on buttons</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

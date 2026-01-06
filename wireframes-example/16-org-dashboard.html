@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Dashboard - Berth Management</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #1976d2;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #1976d2 0%, #1565c0 100%);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .kpi-icon {
+            font-size: 32px;
+        }
+
+        .kpi-trend {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .trend-up {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .trend-down {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .kpi-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1976d2;
+            margin-bottom: 5px;
+        }
+
+        .kpi-label {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .chart-card.full {
+            grid-column: 1 / -1;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .warehouses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .warehouse-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .warehouse-header {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            color: white;
+            padding: 20px;
+        }
+
+        .warehouse-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .warehouse-location {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .warehouse-body {
+            padding: 20px;
+        }
+
+        .warehouse-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1976d2;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .utilization-bar {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .utilization-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50 0%, #45a049 100%);
+            transition: width 0.5s ease;
+        }
+
+        .progress-fill.warning {
+            background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+        }
+
+        .progress-fill.danger {
+            background: linear-gradient(90deg, #f44336 0%, #d32f2f 100%);
+        }
+
+        @media (max-width: 1400px) {
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .warehouses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Index</a>
+
+        <div class="header">
+            <div class="header-top">
+                <h1>📊 Organization Dashboard</h1>
+                <div class="filters">
+                    <select class="filter-select">
+                        <option>Today</option>
+                        <option>This Week</option>
+                        <option selected>This Month</option>
+                        <option>Last 3 Months</option>
+                    </select>
+                    <select class="filter-select">
+                        <option selected>All Warehouses</option>
+                        <option>Tokyo DC</option>
+                        <option>Osaka Hub</option>
+                        <option>Nagoya Center</option>
+                    </select>
+                </div>
+            </div>
+            <div style="font-size: 16px; opacity: 0.9;">Multi-Location Operations Overview</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">🚛</div>
+                    <div class="kpi-trend trend-up">↑ 12%</div>
+                </div>
+                <div class="kpi-value">2,847</div>
+                <div class="kpi-label">Total Reservations</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">✅</div>
+                    <div class="kpi-trend trend-up">↑ 5%</div>
+                </div>
+                <div class="kpi-value">96.8%</div>
+                <div class="kpi-label">On-Time Rate</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">⏱️</div>
+                    <div class="kpi-trend trend-down">↓ 8%</div>
+                </div>
+                <div class="kpi-value">18 min</div>
+                <div class="kpi-label">Avg Wait Time</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">🅿️</div>
+                    <div class="kpi-trend trend-up">↑ 3%</div>
+                </div>
+                <div class="kpi-value">78.5%</div>
+                <div class="kpi-label">Berth Utilization</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">⚡</div>
+                    <div class="kpi-trend trend-up">↑ 7%</div>
+                </div>
+                <div class="kpi-value">142</div>
+                <div class="kpi-label">Daily Throughput</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">❌</div>
+                    <div class="kpi-trend trend-down">↓ 15%</div>
+                </div>
+                <div class="kpi-value">2.3%</div>
+                <div class="kpi-label">No-Show Rate</div>
+            </div>
+        </div>
+
+        <div class="charts-row">
+            <div class="chart-card">
+                <div class="chart-title">📈 Daily Throughput Trend</div>
+                <canvas id="throughputChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">📊 Reservation Type Distribution</div>
+                <canvas id="typeChart"></canvas>
+            </div>
+
+            <div class="chart-card full">
+                <div class="chart-title">⏰ Hourly Berth Utilization</div>
+                <canvas id="utilizationChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card" style="margin-bottom: 30px;">
+            <div class="chart-title">🏢 Warehouse Performance Comparison</div>
+            <canvas id="warehouseChart"></canvas>
+        </div>
+
+        <div class="warehouses-grid">
+            <div class="warehouse-card">
+                <div class="warehouse-header">
+                    <div class="warehouse-name">Tokyo Distribution Center</div>
+                    <div class="warehouse-location">📍 Koto-ku, Tokyo</div>
+                </div>
+                <div class="warehouse-body">
+                    <div class="warehouse-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">1,245</div>
+                            <div class="stat-label">Reservations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">97.2%</div>
+                            <div class="stat-label">On-Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">16 min</div>
+                            <div class="stat-label">Avg Wait</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">20</div>
+                            <div class="stat-label">Berths</div>
+                        </div>
+                    </div>
+                    <div class="utilization-bar">
+                        <div class="utilization-label">
+                            <span>Berth Utilization</span>
+                            <span><strong>82%</strong></span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill warning" style="width: 82%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warehouse-card">
+                <div class="warehouse-header">
+                    <div class="warehouse-name">Osaka Hub</div>
+                    <div class="warehouse-location">📍 Osaka-shi, Osaka</div>
+                </div>
+                <div class="warehouse-body">
+                    <div class="warehouse-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">892</div>
+                            <div class="stat-label">Reservations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">95.8%</div>
+                            <div class="stat-label">On-Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">19 min</div>
+                            <div class="stat-label">Avg Wait</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">15</div>
+                            <div class="stat-label">Berths</div>
+                        </div>
+                    </div>
+                    <div class="utilization-bar">
+                        <div class="utilization-label">
+                            <span>Berth Utilization</span>
+                            <span><strong>76%</strong></span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 76%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warehouse-card">
+                <div class="warehouse-header">
+                    <div class="warehouse-name">Nagoya Center</div>
+                    <div class="warehouse-location">📍 Nagoya-shi, Aichi</div>
+                </div>
+                <div class="warehouse-body">
+                    <div class="warehouse-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">710</div>
+                            <div class="stat-label">Reservations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">96.5%</div>
+                            <div class="stat-label">On-Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">21 min</div>
+                            <div class="stat-label">Avg Wait</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Berths</div>
+                        </div>
+                    </div>
+                    <div class="utilization-bar">
+                        <div class="utilization-label">
+                            <span>Berth Utilization</span>
+                            <span><strong>73%</strong></span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 73%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Throughput Chart
+        const throughputCtx = document.getElementById('throughputChart').getContext('2d');
+        new Chart(throughputCtx, {
+            type: 'line',
+            data: {
+                labels: ['Nov 1', 'Nov 5', 'Nov 10', 'Nov 15', 'Nov 20', 'Nov 25'],
+                datasets: [{
+                    label: 'Daily Throughput',
+                    data: [120, 135, 128, 142, 150, 145],
+                    borderColor: '#1976d2',
+                    backgroundColor: 'rgba(25, 118, 210, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2
+            }
+        });
+
+        // Type Distribution Chart
+        const typeCtx = document.getElementById('typeChart').getContext('2d');
+        new Chart(typeCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Inbound', 'Outbound', 'Returns'],
+                datasets: [{
+                    data: [1654, 1095, 98],
+                    backgroundColor: ['#4caf50', '#2196f3', '#ff9800']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2
+            }
+        });
+
+        // Utilization Chart
+        const utilizationCtx = document.getElementById('utilizationChart').getContext('2d');
+        new Chart(utilizationCtx, {
+            type: 'bar',
+            data: {
+                labels: ['6AM', '8AM', '10AM', '12PM', '2PM', '4PM', '6PM'],
+                datasets: [{
+                    label: 'Utilization %',
+                    data: [45, 72, 85, 92, 88, 76, 52],
+                    backgroundColor: '#1976d2'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 3,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Warehouse Comparison Chart
+        const warehouseCtx = document.getElementById('warehouseChart').getContext('2d');
+        new Chart(warehouseCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Tokyo DC', 'Osaka Hub', 'Nagoya Center'],
+                datasets: [
+                    {
+                        label: 'On-Time Rate %',
+                        data: [97.2, 95.8, 96.5],
+                        backgroundColor: '#4caf50'
+                    },
+                    {
+                        label: 'Utilization %',
+                        data: [82, 76, 73],
+                        backgroundColor: '#2196f3'
+                    },
+                    {
+                        label: 'Avg Wait (min)',
+                        data: [16, 19, 21],
+                        backgroundColor: '#ff9800'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 3
+            }
+        });
+    </script>
+</body>
+</html>

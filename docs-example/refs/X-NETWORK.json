@@ -1,0 +1,2546 @@
+{
+  "chunking_strategy": "page",
+  "return_format": "html",
+  "element_types": [
+    "caption",
+    "footnote",
+    "formula",
+    "list-item",
+    "page-footer",
+    "page-header",
+    "picture",
+    "section-header",
+    "table",
+    "text",
+    "title"
+  ],
+  "chunks": [
+    {
+      "content": "<h2 class=\"section-header\">新規バース管理システム開発</h2>\n<p class=\"text\">作成日:2024年12月24日\n更新日:2025年01月22日</p>\n<p class=\"page-footer\">1</p>",
+      "content_to_embed": "The image shows the logo for \"COLD X NETWORK\" against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, bold, rounded sans-serif capital letters. The letter \"X\" is stylized in bright neon green lines, resembling a circuit or network connection, which visually links \"COLD\" and \"NETWORK.\" The neon green lines also extend above and below the text, framing the logo.\nThe image shows a title card featuring large, bold white Japanese characters on a dark slate gray background, framed by a black border. The text reads \"ご提案資料\" (Go Teian Shiryō), which translates to \"Proposal Materials\" or \"Proposal Document.\" The characters are rendered in a heavy, modern sans-serif font, suggesting a formal or professional document title.\n新規バース管理システム開発\n作成日:2024年12月24日\n更新日:2025年01月22日\n1",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.5533285140991211,
+          "bbox": [
+            180.56707763671875,
+            881.248291015625,
+            1531.7177734375,
+            1152.3284912109375
+          ],
+          "page": 1,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, bold, rounded sans-serif capital letters. The letter \"X\" is stylized in bright neon green lines, resembling a circuit or network connection, which visually links \"COLD\" and \"NETWORK.\" The neon green lines also extend above and below the text, framing the logo."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8911688327789307,
+          "bbox": [
+            1943.3592529296875,
+            946.1517944335938,
+            2740.31591796875,
+            1089.212646484375
+          ],
+          "page": 1,
+          "content": "",
+          "summary": "The image shows a title card featuring large, bold white Japanese characters on a dark slate gray background, framed by a black border. The text reads \"ご提案資料\" (Go Teian Shiryō), which translates to \"Proposal Materials\" or \"Proposal Document.\" The characters are rendered in a heavy, modern sans-serif font, suggesting a formal or professional document title."
+        },
+        {
+          "type": "section-header",
+          "confidence": 0.49872076511383057,
+          "bbox": [
+            195.4073028564453,
+            1293.8941650390625,
+            1544.2493896484375,
+            1408.8927001953125
+          ],
+          "page": 1,
+          "content": "新規バース管理システム開発",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.6224744915962219,
+          "bbox": [
+            2050.345947265625,
+            1270.9693603515625,
+            2640.2509765625,
+            1402.8621826171875
+          ],
+          "page": 1,
+          "content": "作成日:2024年12月24日\n更新日:2025年01月22日",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.6148340106010437,
+          "bbox": [
+            3143.438232421875,
+            2119.5361328125,
+            3204.099365234375,
+            2159.28759765625
+          ],
+          "page": 1,
+          "content": "1",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<p class=\"text\">06 予算 / スケジュール / 体制</p>\n<p class=\"page-footer\">2</p>",
+      "content_to_embed": "The image shows the word \"Contents\" in bold, white, sans-serif typeface centered within a dark charcoal gray rectangular banner. Below the text, a thick, bright neon green horizontal line extends across the width of the banner, with slightly angled ends, suggesting a dynamic or modern design element. The entire banner is set against a black background.\nThe image shows the two Chinese characters \"背景\" (bèijǐng), meaning \"background,\" rendered in white against a dark gray or slate-colored rectangular background, which is itself centered within a black frame.\nThe image shows a dark gray rectangular box containing two white Japanese characters, \"一\" (ichi, meaning one or a single) and \"覧\" (ran, meaning view or look), which together form the word \"一覧\" (ichiran), meaning \"list\" or \"overview.\" The box is centered against a solid black background.\n06 予算 / スケジュール / 体制\n2",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.6509155035018921,
+          "bbox": [
+            1622.669921875,
+            287.0139465332031,
+            2400.35888671875,
+            455.37493896484375
+          ],
+          "page": 2,
+          "content": "",
+          "summary": "The image shows the word \"Contents\" in bold, white, sans-serif typeface centered within a dark charcoal gray rectangular banner. Below the text, a thick, bright neon green horizontal line extends across the width of the banner, with slightly angled ends, suggesting a dynamic or modern design element. The entire banner is set against a black background."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.15901465713977814,
+          "bbox": [
+            2501.291015625,
+            642.2381591796875,
+            2711.41064453125,
+            723.4732055664062
+          ],
+          "page": 2,
+          "content": "",
+          "summary": "The image shows the two Chinese characters \"背景\" (bèijǐng), meaning \"background,\" rendered in white against a dark gray or slate-colored rectangular background, which is itself centered within a black frame."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.1125524491071701,
+          "bbox": [
+            1836.245849609375,
+            1643.2764892578125,
+            1964.4407958984375,
+            1722.2498779296875
+          ],
+          "page": 2,
+          "content": "",
+          "summary": "The image shows a dark gray rectangular box containing two white Japanese characters, \"一\" (ichi, meaning one or a single) and \"覧\" (ran, meaning view or look), which together form the word \"一覧\" (ichiran), meaning \"list\" or \"overview.\" The box is centered against a solid black background."
+        },
+        {
+          "type": "text",
+          "confidence": 0.1294628530740738,
+          "bbox": [
+            1116.978271484375,
+            1840.6744384765625,
+            2406.735107421875,
+            2008.1021728515625
+          ],
+          "page": 2,
+          "content": "06 予算 / スケジュール / 体制",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.6289621591567993,
+          "bbox": [
+            3149.031494140625,
+            2147.49853515625,
+            3223.793212890625,
+            2210.593994140625
+          ],
+          "page": 2,
+          "content": "2",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">プロジェクト目的、背景</h2>\n<p class=\"text\">X-NETWORK株式会社は、東京都千代田区霞が関に本社を構え、テクノロジーの力で日本の\n物流効率化を目指す企業です。同社は、冷凍自動倉庫等による荷物の保管サービスを提供し、\n物流のデジタル化に積極的に取り組んでいます。</p>\n<p class=\"text\">物流業界では、バース (荷役場) の混雑によるトラックの待機時間増加や、入出荷作業の効率化が課題とされています。</p>\n<p class=\"text\">X-NETWORK株式会社が提供する『COLD X NETWORK』にスクラッチ開発によるバース管\n理システムを導入することで、同社サービスに適応したトラックの待機時間削減、入出荷作業\nの効率化、労働環境の改善が期待できます。これにより、同社の掲げる「テクノロジーの力で\n日本の物流を効率化」というビジョンの実現に大きく貢献するものと考えます。</p>\n<p class=\"page-footer\">3</p>",
+      "content_to_embed": "プロジェクト目的、背景\nThe image shows a logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The letter \"X\" between the two words is stylized as a bright green, continuous line forming an 'X' shape, which also extends as a line underneath the entire text, suggesting connectivity or a circuit. The overall aesthetic is modern and technological.\nX-NETWORK株式会社は、東京都千代田区霞が関に本社を構え、テクノロジーの力で日本の\n物流効率化を目指す企業です。同社は、冷凍自動倉庫等による荷物の保管サービスを提供し、\n物流のデジタル化に積極的に取り組んでいます。\n物流業界では、バース (荷役場) の混雑によるトラックの待機時間増加や、入出荷作業の効率化が課題とされています。\nX-NETWORK株式会社が提供する『COLD X NETWORK』にスクラッチ開発によるバース管\n理システムを導入することで、同社サービスに適応したトラックの待機時間削減、入出荷作業\nの効率化、労働環境の改善が期待できます。これにより、同社の掲げる「テクノロジーの力で\n日本の物流を効率化」というビジョンの実現に大きく貢献するものと考えます。\n3",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.20773957669734955,
+          "bbox": [
+            173.60369873046875,
+            96.37499237060547,
+            1512.0615234375,
+            254.8251953125
+          ],
+          "page": 3,
+          "content": "プロジェクト目的、背景",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8834049105644226,
+          "bbox": [
+            2547.2119140625,
+            107.14219665527344,
+            3210.648193359375,
+            242.2866973876953
+          ],
+          "page": 3,
+          "content": "",
+          "summary": "The image shows a logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The letter \"X\" between the two words is stylized as a bright green, continuous line forming an 'X' shape, which also extends as a line underneath the entire text, suggesting connectivity or a circuit. The overall aesthetic is modern and technological."
+        },
+        {
+          "type": "text",
+          "confidence": 0.45201659202575684,
+          "bbox": [
+            180.89784240722656,
+            591.9779663085938,
+            3027.137939453125,
+            901.9923706054688
+          ],
+          "page": 3,
+          "content": "X-NETWORK株式会社は、東京都千代田区霞が関に本社を構え、テクノロジーの力で日本の\n物流効率化を目指す企業です。同社は、冷凍自動倉庫等による荷物の保管サービスを提供し、\n物流のデジタル化に積極的に取り組んでいます。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.629459023475647,
+          "bbox": [
+            181.93092346191406,
+            1071.747802734375,
+            3040.82666015625,
+            1259.7392578125
+          ],
+          "page": 3,
+          "content": "物流業界では、バース (荷役場) の混雑によるトラックの待機時間増加や、入出荷作業の効率化が課題とされています。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.7607721090316772,
+          "bbox": [
+            181.86822509765625,
+            1314.463623046875,
+            3034.0224609375,
+            1739.6246337890625
+          ],
+          "page": 3,
+          "content": "X-NETWORK株式会社が提供する『COLD X NETWORK』にスクラッチ開発によるバース管\n理システムを導入することで、同社サービスに適応したトラックの待機時間削減、入出荷作業\nの効率化、労働環境の改善が期待できます。これにより、同社の掲げる「テクノロジーの力で\n日本の物流を効率化」というビジョンの実現に大きく貢献するものと考えます。",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.6562014818191528,
+          "bbox": [
+            3149.463134765625,
+            2150.84130859375,
+            3222.853515625,
+            2210.103759765625
+          ],
+          "page": 3,
+          "content": "3",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h1 class=\"title\">バース管理システム</h1>\n<p class=\"page-footer\">4</p>",
+      "content_to_embed": "バース管理システム\n4",
+      "elements": [
+        {
+          "type": "title",
+          "confidence": 0.22783707082271576,
+          "bbox": [
+            122.8106689453125,
+            1109.424072265625,
+            1672.923095703125,
+            1289.9378662109375
+          ],
+          "page": 4,
+          "content": "バース管理システム",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.5870720148086548,
+          "bbox": [
+            3143.05615234375,
+            2121.61962890625,
+            3204.733642578125,
+            2157.552490234375
+          ],
+          "page": 4,
+          "content": "4",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<p class=\"text\">想定ユーザーの荷主、配送会社(配車担\n当)はサービスサイトを通じて操作を行\nい、直接バース管理システムを操作する\nことはありません。\nバース管理システムは、サービスサイト\nで入力された必要な情報が連携され、倉\n庫作業者とドライバーが操作、管理をす\nるシステムです。</p>\n<p class=\"text\">また、バース管理システムは、各倉庫内\nに設置された機器システムともインター\nネットを介して連携します。</p>\n<p class=\"text\">ゲート、カメラ</p>\n<p class=\"caption\">ゲート、カメラ</p>\n<p class=\"caption\">ゲート、カメラ</p>\n<p class=\"page-footer\">5</p>",
+      "content_to_embed": "The image shows a horizontal banner with Japanese text in white against a dark gray background. The text reads: **バース管理システムの位置づけ** (Bāsu kanri shisutemu no ichizuke), which translates to **\"Positioning of the Berth Management System\"** or **\"Role of the Berth Management System.\"** The text is bold and highly legible.\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between \"COLD\" and \"NETWORK\" is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as an underline beneath the entire text, connecting the \"C\" of \"COLD\" to the \"K\" of \"NETWORK.\" The overall design suggests connectivity, technology, and possibly a cold chain or data network.\nThe image shows a stylized icon of a man in a suit and tie, representing a user or profile, set against a light blue circular background. Below the icon, on a dark gray rectangular background, are two large white Chinese characters: \"荷主\" (Hè zhǔ), which translates to \"shipper\" or \"consignor.\" The overall composition suggests a profile or role designation, likely within a logistics or business context.\nThe image shows a stylized icon representing a worker, likely in a construction or industrial setting, wearing a yellow hard hat and overalls, centered within a red circle. This icon is set against a vertically split background of dark gray/black on the left and teal on the right. Below the icon, white Japanese text reads \"倉庫作業者\" (Sōko sagyōsha), which translates to \"Warehouse Worker.\" The overall design is characteristic of a profile picture or app icon for a job or service related to warehousing or manual labor.\nThe image shows Japanese text in white against a teal rectangular background, centered on a black field. The text reads \"バース管理システム\" (Bāsu Kanri Shisutemu), which translates to \"Birth Management System\" or \"Bus Management System\" (depending on the context of \"バース,\" which can mean \"birth,\" \"berth,\" or \"bus\"). The overall presentation is that of a title or header for a system or application.\nThe image shows an isometric illustration of a warehouse or industrial facility secured by a surveillance system. Key elements include a large blue and light gray warehouse building, a prominent security camera mounted on a stand, and an automated barrier gate (currently lowered) controlling access. Several stacks of yellow boxes/pallets are visible near the building and the gate. A teal line connects the facility area to a stylized web browser window at the top, suggesting remote monitoring, data transmission, or a connected security/management system. The overall color scheme is dark gray/black for the background, with bright accents of blue, yellow, red, and teal.\n想定ユーザーの荷主、配送会社(配車担\n当)はサービスサイトを通じて操作を行\nい、直接バース管理システムを操作する\nことはありません。\nバース管理システムは、サービスサイト\nで入力された必要な情報が連携され、倉\n庫作業者とドライバーが操作、管理をす\nるシステムです。\nまた、バース管理システムは、各倉庫内\nに設置された機器システムともインター\nネットを介して連携します。\nゲート、カメラ\nゲート、カメラ\nゲート、カメラ\n5",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.498080849647522,
+          "bbox": [
+            142.99530029296875,
+            89.34749603271484,
+            1864.984619140625,
+            262.87005615234375
+          ],
+          "page": 5,
+          "content": "",
+          "summary": "The image shows a horizontal banner with Japanese text in white against a dark gray background. The text reads: **バース管理システムの位置づけ** (Bāsu kanri shisutemu no ichizuke), which translates to **\"Positioning of the Berth Management System\"** or **\"Role of the Berth Management System.\"** The text is bold and highly legible."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8708670139312744,
+          "bbox": [
+            2547.5693359375,
+            107.22257232666016,
+            3210.031494140625,
+            241.90480041503906
+          ],
+          "page": 5,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between \"COLD\" and \"NETWORK\" is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as an underline beneath the entire text, connecting the \"C\" of \"COLD\" to the \"K\" of \"NETWORK.\" The overall design suggests connectivity, technology, and possibly a cold chain or data network."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.17040592432022095,
+          "bbox": [
+            550.7938842773438,
+            480.40753173828125,
+            725.9486083984375,
+            687.5650024414062
+          ],
+          "page": 5,
+          "content": "",
+          "summary": "The image shows a stylized icon of a man in a suit and tie, representing a user or profile, set against a light blue circular background. Below the icon, on a dark gray rectangular background, are two large white Chinese characters: \"荷主\" (Hè zhǔ), which translates to \"shipper\" or \"consignor.\" The overall composition suggests a profile or role designation, likely within a logistics or business context."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.4271208941936493,
+          "bbox": [
+            202.586181640625,
+            1142.9368896484375,
+            413.8020935058594,
+            1399.8953857421875
+          ],
+          "page": 5,
+          "content": "",
+          "summary": "The image shows a stylized icon representing a worker, likely in a construction or industrial setting, wearing a yellow hard hat and overalls, centered within a red circle. This icon is set against a vertically split background of dark gray/black on the left and teal on the right. Below the icon, white Japanese text reads \"倉庫作業者\" (Sōko sagyōsha), which translates to \"Warehouse Worker.\" The overall design is characteristic of a profile picture or app icon for a job or service related to warehousing or manual labor."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.12511765956878662,
+          "bbox": [
+            601.36376953125,
+            1243.87353515625,
+            1061.9261474609375,
+            1291.9029541015625
+          ],
+          "page": 5,
+          "content": "",
+          "summary": "The image shows Japanese text in white against a teal rectangular background, centered on a black field. The text reads \"バース管理システム\" (Bāsu Kanri Shisutemu), which translates to \"Birth Management System\" or \"Bus Management System\" (depending on the context of \"バース,\" which can mean \"birth,\" \"berth,\" or \"bus\"). The overall presentation is that of a title or header for a system or application."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.14835941791534424,
+          "bbox": [
+            209.1082763671875,
+            1489.11181640625,
+            612.7183227539062,
+            1914.5546875
+          ],
+          "page": 5,
+          "content": "",
+          "summary": "The image shows an isometric illustration of a warehouse or industrial facility secured by a surveillance system. Key elements include a large blue and light gray warehouse building, a prominent security camera mounted on a stand, and an automated barrier gate (currently lowered) controlling access. Several stacks of yellow boxes/pallets are visible near the building and the gate. A teal line connects the facility area to a stylized web browser window at the top, suggesting remote monitoring, data transmission, or a connected security/management system. The overall color scheme is dark gray/black for the background, with bright accents of blue, yellow, red, and teal."
+        },
+        {
+          "type": "text",
+          "confidence": 0.4929431080818176,
+          "bbox": [
+            1913.680908203125,
+            700.6866455078125,
+            3011.9169921875,
+            1526.88916015625
+          ],
+          "page": 5,
+          "content": "想定ユーザーの荷主、配送会社(配車担\n当)はサービスサイトを通じて操作を行\nい、直接バース管理システムを操作する\nことはありません。\nバース管理システムは、サービスサイト\nで入力された必要な情報が連携され、倉\n庫作業者とドライバーが操作、管理をす\nるシステムです。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.8346022963523865,
+          "bbox": [
+            1914.3243408203125,
+            1542.1300048828125,
+            3010.59033203125,
+            1812.82177734375
+          ],
+          "page": 5,
+          "content": "また、バース管理システムは、各倉庫内\nに設置された機器システムともインター\nネットを介して連携します。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.14874590933322906,
+          "bbox": [
+            198.74668884277344,
+            1930.026611328125,
+            504.25543212890625,
+            1969.099365234375
+          ],
+          "page": 5,
+          "content": "ゲート、カメラ",
+          "summary": ""
+        },
+        {
+          "type": "caption",
+          "confidence": 0.13586853444576263,
+          "bbox": [
+            675.2939453125,
+            1929.7705078125,
+            981.3094482421875,
+            1969.4610595703125
+          ],
+          "page": 5,
+          "content": "ゲート、カメラ",
+          "summary": ""
+        },
+        {
+          "type": "caption",
+          "confidence": 0.11546134203672409,
+          "bbox": [
+            1091.1982421875,
+            1930.5733642578125,
+            1397.6951904296875,
+            1969.70458984375
+          ],
+          "page": 5,
+          "content": "ゲート、カメラ",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.5289525985717773,
+          "bbox": [
+            3149.666259765625,
+            2149.142333984375,
+            3222.16455078125,
+            2208.556640625
+          ],
+          "page": 5,
+          "content": "5",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">バース管理システム概要</h2>\n<p class=\"text\">スマートフォン</p>\n<p class=\"text\">バース管理システムはクラウド上に設置\nされており、インターネット経由でどこから\nでもWEBブラウザを通じてアクセス可能\nです。</p>\n<p class=\"text\">バース管理システムではマスタ情報やバー\nスの利用状況などが確認、変更できます。\nまた、複数の拠点を同時に管理でき、各拠\n点の機器制御システム(カメラ・ゲート)と\nAPI連携します。</p>\n<p class=\"page-footer\">6</p>",
+      "content_to_embed": "バース管理システム概要\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between \"COLD\" and \"NETWORK\" is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as a horizontal line above and below the text, connecting the words and suggesting a network or connection. The overall design is modern and emphasizes the \"X\" as a central, dynamic element.\nThe image shows a horizontal banner featuring Japanese text in white against a dark teal and dark gray background. The text reads \"バース管理システム\" (Bāsu Kanri Shisutemu), which translates to \"Bus Management System\" or \"Birth Management System,\" though \"Bus Management System\" is the more likely context for this type of graphic. The background is split, with the upper portion being dark gray/blue and the lower portion being a bright teal/turquoise, separated by a curved line on the left side.\nスマートフォン\nバース管理システムはクラウド上に設置\nされており、インターネット経由でどこから\nでもWEBブラウザを通じてアクセス可能\nです。\nバース管理システムではマスタ情報やバー\nスの利用状況などが確認、変更できます。\nまた、複数の拠点を同時に管理でき、各拠\n点の機器制御システム(カメラ・ゲート)と\nAPI連携します。\nThe image shows an isometric illustration of a warehouse or logistics setting, featuring a large blue warehouse building in the background. In the foreground, there is a prominent security camera mounted on a stand, positioned next to stacks of yellow cardboard boxes on pallets. To the right, a yellow and white security barrier or boom gate is visible, with its red and white striped arm lowered across a path where more stacks of boxes are located, suggesting controlled access or inventory management. The overall scene conveys themes of security, logistics, and warehouse operations.\nThe image shows an isometric illustration depicting a secure warehouse or logistics area. Key elements include a large, modern security camera mounted on a stand, overlooking the scene. In the background is a blue and white warehouse building with stacked boxes visible inside. In the foreground, there are stacks of yellow cardboard boxes on small transport platforms or dollies. To the right, a yellow and gray automated barrier gate with red and white stripes is lowered, suggesting controlled access. The overall scene emphasizes security and logistics operations.\n6",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.27908751368522644,
+          "bbox": [
+            90.13312530517578,
+            68.26969909667969,
+            1508.529296875,
+            265.8667907714844
+          ],
+          "page": 6,
+          "content": "バース管理システム概要",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8728401064872742,
+          "bbox": [
+            2547.635009765625,
+            107.135009765625,
+            3210.13623046875,
+            242.2267303466797
+          ],
+          "page": 6,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between \"COLD\" and \"NETWORK\" is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as a horizontal line above and below the text, connecting the words and suggesting a network or connection. The overall design is modern and emphasizes the \"X\" as a central, dynamic element."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.2857494056224823,
+          "bbox": [
+            250.42141723632812,
+            439.31097412109375,
+            885.1522827148438,
+            507.0046691894531
+          ],
+          "page": 6,
+          "content": "",
+          "summary": "The image shows a horizontal banner featuring Japanese text in white against a dark teal and dark gray background. The text reads \"バース管理システム\" (Bāsu Kanri Shisutemu), which translates to \"Bus Management System\" or \"Birth Management System,\" though \"Bus Management System\" is the more likely context for this type of graphic. The background is split, with the upper portion being dark gray/blue and the lower portion being a bright teal/turquoise, separated by a curved line on the left side."
+        },
+        {
+          "type": "text",
+          "confidence": 0.11227574944496155,
+          "bbox": [
+            0,
+            755.492919921875,
+            311.58538818359375,
+            796.91845703125
+          ],
+          "page": 6,
+          "content": "スマートフォン",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.7105963230133057,
+          "bbox": [
+            1985.47802734375,
+            674.1768188476562,
+            3138.874267578125,
+            1052.9942626953125
+          ],
+          "page": 6,
+          "content": "バース管理システムはクラウド上に設置\nされており、インターネット経由でどこから\nでもWEBブラウザを通じてアクセス可能\nです。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.8394674062728882,
+          "bbox": [
+            1986.24755859375,
+            1091.446044921875,
+            3144.11669921875,
+            1578.299072265625
+          ],
+          "page": 6,
+          "content": "バース管理システムではマスタ情報やバー\nスの利用状況などが確認、変更できます。\nまた、複数の拠点を同時に管理でき、各拠\n点の機器制御システム(カメラ・ゲート)と\nAPI連携します。",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.12624509632587433,
+          "bbox": [
+            151.5978240966797,
+            1827.9437255859375,
+            563.3814697265625,
+            2011.969482421875
+          ],
+          "page": 6,
+          "content": "",
+          "summary": "The image shows an isometric illustration of a warehouse or logistics setting, featuring a large blue warehouse building in the background. In the foreground, there is a prominent security camera mounted on a stand, positioned next to stacks of yellow cardboard boxes on pallets. To the right, a yellow and white security barrier or boom gate is visible, with its red and white striped arm lowered across a path where more stacks of boxes are located, suggesting controlled access or inventory management. The overall scene conveys themes of security, logistics, and warehouse operations."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.10346422344446182,
+          "bbox": [
+            720.5343017578125,
+            1827.6982421875,
+            1141.1302490234375,
+            2017.2349853515625
+          ],
+          "page": 6,
+          "content": "",
+          "summary": "The image shows an isometric illustration depicting a secure warehouse or logistics area. Key elements include a large, modern security camera mounted on a stand, overlooking the scene. In the background is a blue and white warehouse building with stacked boxes visible inside. In the foreground, there are stacks of yellow cardboard boxes on small transport platforms or dollies. To the right, a yellow and gray automated barrier gate with red and white stripes is lowered, suggesting controlled access. The overall scene emphasizes security and logistics operations."
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.4317299425601959,
+          "bbox": [
+            3150.595947265625,
+            2146.856201171875,
+            3222.543212890625,
+            2210.125732421875
+          ],
+          "page": 6,
+          "content": "6",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">サービスサイトからの情報連携</h2>\n<p class=\"caption\">サービスサイト(荷主)</p>\n<h2 class=\"section-header\">サービスサイト(運送会社)/求貨求車</h2>\n<p class=\"page-footer\">7</p>",
+      "content_to_embed": "サービスサイトからの情報連携\nThe image shows the logo for \"COLD X NETWORK\" in white, sans-serif capital letters against a dark gray background. The \"X\" is stylized as a bright green, continuous line forming a knot or circuit-like pattern that connects the words \"COLD\" and \"NETWORK.\" The green line also extends above the \"COLD\" and below the \"NETWORK,\" framing the text.\nサービスサイト(荷主)\nサービスサイト(運送会社)/求貨求車\n7",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.5843883752822876,
+          "bbox": [
+            178.48825073242188,
+            91.8498306274414,
+            1863.398193359375,
+            257.9645690917969
+          ],
+          "page": 7,
+          "content": "サービスサイトからの情報連携",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8803077340126038,
+          "bbox": [
+            2547.98828125,
+            107.2681884765625,
+            3209.27978515625,
+            240.7653350830078
+          ],
+          "page": 7,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" in white, sans-serif capital letters against a dark gray background. The \"X\" is stylized as a bright green, continuous line forming a knot or circuit-like pattern that connects the words \"COLD\" and \"NETWORK.\" The green line also extends above the \"COLD\" and below the \"NETWORK,\" framing the text."
+        },
+        {
+          "type": "caption",
+          "confidence": 0.14594827592372894,
+          "bbox": [
+            400.98223876953125,
+            453.0902404785156,
+            1024.5547485351562,
+            528.098876953125
+          ],
+          "page": 7,
+          "content": "サービスサイト(荷主)",
+          "summary": ""
+        },
+        {
+          "type": "section-header",
+          "confidence": 0.22125741839408875,
+          "bbox": [
+            1868.2177734375,
+            452.8177185058594,
+            2876.708740234375,
+            527.7940063476562
+          ],
+          "page": 7,
+          "content": "サービスサイト(運送会社)/求貨求車",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.4221433103084564,
+          "bbox": [
+            3148.533447265625,
+            2146.970947265625,
+            3224.19921875,
+            2210.85400390625
+          ],
+          "page": 7,
+          "content": "7",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<p class=\"text\">バース管理システム処理フロー(入荷)\nCOLD NETWORK\n機器制御システム\n品川 300\nあ 12-34\n入荷トラック到着\n車両No取得\nQRコード取得\nゲート\n電光掲示板\nサービスサイト\n車両No\n照合NG\nオープン指示\n案内指示\n空バース有\n車両No照合\nゲート開閉指示\n早着・遅延\n待機場判定\nバース案内\n空バース無\nバース状況確認\n空バース有\n予定車両No照合\n空バース確認\n待機登録\n空バース\n再確認\nAPI連携\nトラック\n入荷情報\nバース管理\n待機管理\nバース管理\nバース管理システム\n照合NG\nNG\n待機場へ\n/○○バースへ\nドライバーアプリ\n8</p>\n<p class=\"page-footer\">8</p>",
+      "content_to_embed": "バース管理システム処理フロー(入荷)\nCOLD NETWORK\n機器制御システム\n品川 300\nあ 12-34\n入荷トラック到着\n車両No取得\nQRコード取得\nゲート\n電光掲示板\nサービスサイト\n車両No\n照合NG\nオープン指示\n案内指示\n空バース有\n車両No照合\nゲート開閉指示\n早着・遅延\n待機場判定\nバース案内\n空バース無\nバース状況確認\n空バース有\n予定車両No照合\n空バース確認\n待機登録\n空バース\n再確認\nAPI連携\nトラック\n入荷情報\nバース管理\n待機管理\nバース管理\nバース管理システム\n照合NG\nNG\n待機場へ\n/○○バースへ\nドライバーアプリ\n8\n8",
+      "elements": [
+        {
+          "type": "text",
+          "confidence": 0.828048825263977,
+          "bbox": [
+            71.6053237915039,
+            83.11905670166016,
+            3209.513671875,
+            2240.16552734375
+          ],
+          "page": 8,
+          "content": "バース管理システム処理フロー(入荷)\nCOLD NETWORK\n機器制御システム\n品川 300\nあ 12-34\n入荷トラック到着\n車両No取得\nQRコード取得\nゲート\n電光掲示板\nサービスサイト\n車両No\n照合NG\nオープン指示\n案内指示\n空バース有\n車両No照合\nゲート開閉指示\n早着・遅延\n待機場判定\nバース案内\n空バース無\nバース状況確認\n空バース有\n予定車両No照合\n空バース確認\n待機登録\n空バース\n再確認\nAPI連携\nトラック\n入荷情報\nバース管理\n待機管理\nバース管理\nバース管理システム\n照合NG\nNG\n待機場へ\n/○○バースへ\nドライバーアプリ\n8",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.10752049833536148,
+          "bbox": [
+            3148.56494140625,
+            2144.01953125,
+            3222.4580078125,
+            2211.0390625
+          ],
+          "page": 8,
+          "content": "8",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">バース管理システム処理フロー(庫内)</h2>\n<p class=\"text\">作業開始時、終了時に作業端末にQRコードをかざす。</p>\n<p class=\"text\">構内のバースまでのルートを動画やアニメーションでナビゲーション。</p>\n<p class=\"text\">荷降/積込</p>\n<p class=\"page-footer\">9</p>",
+      "content_to_embed": "バース管理システム処理フロー(庫内)\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized, bright green line forms an 'X' between \"COLD\" and \"NETWORK,\" and also extends as a continuous line above and below the text, connecting the words and framing the logo. The green line appears to represent a circuit or connection, emphasizing the \"NETWORK\" aspect.\nThe image shows the Japanese text \"退場\" (taijō), meaning \"exit\" or \"leaving the venue,\" rendered in large, bold white characters against a dark gray rectangular background, centered on a black field.\nThe image shows a digital screen, likely a tablet or large smartphone, displaying a Japanese interface against a bright lime-green background framed by dark gray borders. The screen shows a white panel on the left with black text: \"所沢拠点\" (Tokorozawa Base/Location), the date \"2024/12/09\", and \"バース1 積込\" (Berth 1 Loading). The right side of the screen is blue and displays a large, partially visible QR code. A black smartphone is positioned in front of the screen, obscuring part of the QR code. The overall composition suggests a digital ticket, loading manifest, or check-in system for logistics or transportation.\n作業開始時、終了時に作業端末にQRコードをかざす。\nThe image shows a stylized white smartphone screen displaying a map application interface. Two location pins, labeled 'A' (teal) and 'B' (yellow), mark the start and end points of a winding gray route line. Below the route, the Japanese text \"バース1\" (Bāsu 1, meaning \"Birth 1\" or \"Bus 1\" depending on context, but likely \"Bus 1\" in a navigation context) is visible. The smartphone is set against a vibrant lime green background.\nThe image shows a stylized illustration of a white smartphone with a black outline, set against a bright lime green background. The screen of the phone displays the text \"THANK YOU\" in large, dark gray, bold letters. A red, triangular flag or banner shape is positioned between the words \"THANK\" and \"YOU.\" The overall composition suggests a digital message of gratitude or confirmation, possibly related to a mobile application or online interaction.\n構内のバースまでのルートを動画やアニメーションでナビゲーション。\n荷降/積込\n9",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.22598828375339508,
+          "bbox": [
+            141.84730529785156,
+            97.19491577148438,
+            2201.63427734375,
+            246.2332000732422
+          ],
+          "page": 9,
+          "content": "バース管理システム処理フロー(庫内)",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8418797254562378,
+          "bbox": [
+            2547.072265625,
+            107.0452651977539,
+            3209.99365234375,
+            241.5806427001953
+          ],
+          "page": 9,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized, bright green line forms an 'X' between \"COLD\" and \"NETWORK,\" and also extends as a continuous line above and below the text, connecting the words and framing the logo. The green line appears to represent a circuit or connection, emphasizing the \"NETWORK\" aspect."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.16466543078422546,
+          "bbox": [
+            2514.78173828125,
+            451.23828125,
+            2690.330322265625,
+            518.011474609375
+          ],
+          "page": 9,
+          "content": "",
+          "summary": "The image shows the Japanese text \"退場\" (taijō), meaning \"exit\" or \"leaving the venue,\" rendered in large, bold white characters against a dark gray rectangular background, centered on a black field."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.19147822260856628,
+          "bbox": [
+            1292.21875,
+            657.6986083984375,
+            1934.8175048828125,
+            1018.20166015625
+          ],
+          "page": 9,
+          "content": "",
+          "summary": "The image shows a digital screen, likely a tablet or large smartphone, displaying a Japanese interface against a bright lime-green background framed by dark gray borders. The screen shows a white panel on the left with black text: \"所沢拠点\" (Tokorozawa Base/Location), the date \"2024/12/09\", and \"バース1 積込\" (Berth 1 Loading). The right side of the screen is blue and displays a large, partially visible QR code. A black smartphone is positioned in front of the screen, obscuring part of the QR code. The overall composition suggests a digital ticket, loading manifest, or check-in system for logistics or transportation."
+        },
+        {
+          "type": "text",
+          "confidence": 0.373457670211792,
+          "bbox": [
+            1340.023193359375,
+            1067.448486328125,
+            1888.9002685546875,
+            1228.2034912109375
+          ],
+          "page": 9,
+          "content": "作業開始時、終了時に作業端末にQRコードをかざす。",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.15986689925193787,
+          "bbox": [
+            508.54833984375,
+            1259.8533935546875,
+            735.4765014648438,
+            1523.156982421875
+          ],
+          "page": 9,
+          "content": "",
+          "summary": "The image shows a stylized white smartphone screen displaying a map application interface. Two location pins, labeled 'A' (teal) and 'B' (yellow), mark the start and end points of a winding gray route line. Below the route, the Japanese text \"バース1\" (Bāsu 1, meaning \"Birth 1\" or \"Bus 1\" depending on context, but likely \"Bus 1\" in a navigation context) is visible. The smartphone is set against a vibrant lime green background."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.19024330377578735,
+          "bbox": [
+            2528.729248046875,
+            1260.576171875,
+            2780.21484375,
+            1522.8245849609375
+          ],
+          "page": 9,
+          "content": "",
+          "summary": "The image shows a stylized illustration of a white smartphone with a black outline, set against a bright lime green background. The screen of the phone displays the text \"THANK YOU\" in large, dark gray, bold letters. A red, triangular flag or banner shape is positioned between the words \"THANK\" and \"YOU.\" The overall composition suggests a digital message of gratitude or confirmation, possibly related to a mobile application or online interaction."
+        },
+        {
+          "type": "text",
+          "confidence": 0.2813788056373596,
+          "bbox": [
+            340.9894714355469,
+            1577.1627197265625,
+            902.9076538085938,
+            1741.4498291015625
+          ],
+          "page": 9,
+          "content": "構内のバースまでのルートを動画やアニメーションでナビゲーション。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.10000055283308029,
+          "bbox": [
+            1469.867919921875,
+            1998.8724365234375,
+            1822.6702880859375,
+            2069.17724609375
+          ],
+          "page": 9,
+          "content": "荷降/積込",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.5541436672210693,
+          "bbox": [
+            3150.219482421875,
+            2148.904296875,
+            3221.996826171875,
+            2211.016357421875
+          ],
+          "page": 9,
+          "content": "9",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<p class=\"text\">バース管理システム処理フロー(出荷)\nCOLD NETWORK\n機器制御システム\n出荷トラック到着\n車両No取得\nQRコード取得\nゲート\n電光掲示板\n品川 300\nあ 12-34\nサービスサイト\n車両No\n照合NG\nオープン指示\n案内指示\n空バース有\n車両No照合\nゲート開閉指示\n早着・遅延\n待機場判定\nバース案内\nトラック\n入出荷情報\n空バース無\nバース状況確認\n空バース有\n予定車両No照合\nAPI連携\n空バース確認\n待機登録\n空バース\n再確認\nASRS\n出庫指示\nバース管理\n待機管理\nバース管理\nトラック\n入出荷情報\nバース管理システム\n照合NG\n案内指示\nNG\n待機場へ\n/○○バースへ\nドライバーアプリ\n10</p>",
+      "content_to_embed": "バース管理システム処理フロー(出荷)\nCOLD NETWORK\n機器制御システム\n出荷トラック到着\n車両No取得\nQRコード取得\nゲート\n電光掲示板\n品川 300\nあ 12-34\nサービスサイト\n車両No\n照合NG\nオープン指示\n案内指示\n空バース有\n車両No照合\nゲート開閉指示\n早着・遅延\n待機場判定\nバース案内\nトラック\n入出荷情報\n空バース無\nバース状況確認\n空バース有\n予定車両No照合\nAPI連携\n空バース確認\n待機登録\n空バース\n再確認\nASRS\n出庫指示\nバース管理\n待機管理\nバース管理\nトラック\n入出荷情報\nバース管理システム\n照合NG\n案内指示\nNG\n待機場へ\n/○○バースへ\nドライバーアプリ\n10",
+      "elements": [
+        {
+          "type": "text",
+          "confidence": 0.828873872756958,
+          "bbox": [
+            71.57556915283203,
+            80.11322021484375,
+            3209.48583984375,
+            2242.08740234375
+          ],
+          "page": 10,
+          "content": "バース管理システム処理フロー(出荷)\nCOLD NETWORK\n機器制御システム\n出荷トラック到着\n車両No取得\nQRコード取得\nゲート\n電光掲示板\n品川 300\nあ 12-34\nサービスサイト\n車両No\n照合NG\nオープン指示\n案内指示\n空バース有\n車両No照合\nゲート開閉指示\n早着・遅延\n待機場判定\nバース案内\nトラック\n入出荷情報\n空バース無\nバース状況確認\n空バース有\n予定車両No照合\nAPI連携\n空バース確認\n待機登録\n空バース\n再確認\nASRS\n出庫指示\nバース管理\n待機管理\nバース管理\nトラック\n入出荷情報\nバース管理システム\n照合NG\n案内指示\nNG\n待機場へ\n/○○バースへ\nドライバーアプリ\n10",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">バース管理システム-拠点切替時</h2>\n<h2 class=\"section-header\">1つの拠点のみユーザーが属している場合</h2>\n<p class=\"page-footer\">11</p>",
+      "content_to_embed": "バース管理システム-拠点切替時\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized \"X\" in the center, connecting the two words, is formed by a bright green, continuous line that also runs above and below the text, resembling a circuit or network path. The overall design suggests a technological or logistical network related to cold storage or temperature control.\n1つの拠点のみユーザーが属している場合\nThe image shows white Japanese text on a dark gray rectangular background, centered on a black field. The text reads \"ユーザー (倉庫作業者)\", which translates to \"User (Warehouse Worker)\". The top line, \"ユーザー\" (User), is in a larger font size than the parenthetical text below it. This appears to be a label or designation, likely indicating a user role or type within a system or application.\nThe image shows a stylized browser window displaying a login form. The title \"LOGIN\" is prominently centered at the top. Below the title are two input fields, likely placeholders, labeled in Japanese: the top field says \"ユーザー名\" (Yūzā-mei, meaning Username) and the bottom field says \"パスワード\" (Pasuwādo, meaning Password). The browser interface features typical elements like traffic light control buttons (red, yellow, green) and navigation icons (back, forward, refresh).\nThe image shows a rectangular button or label with a dark gray background and white Japanese Katakana characters that read \"ログイン\" (Rōguin), which translates to \"Login\" in English. The text is centered within the dark rectangle, which is set against a black background.\nThe image shows a stylized representation of a web browser window displaying a horizontal bar chart or Gantt chart, likely related to scheduling or resource allocation. The title reads \"所沢拠点 2024/12/09\" (Tokorozawa Base/Location 2024/12/09). The chart is divided into four columns labeled \"バース1\" (Bay 1), \"バース2\" (Bay 2), \"バース3\" (Bay 3), and \"バース4\" (Bay 4). Colored horizontal bars represent activities or time slots within these bays: Bay 1 has two red bars, Bay 2 has three teal/green bars, Bay 3 has three yellow bars, and Bay 4 has two blue bars. The chart visually depicts the current status or schedule for four different bays at the Tokorozawa location on December 9, 2024.\nThe image shows white Japanese text, reading \"ホーム画面\" (Hōmu Gamen), meaning \"Home Screen,\" set against a dark gray rectangular background, which is centered on a black field. The text is rendered in a bold, sans-serif style.\nThe image shows a horizontal banner with white Japanese text on a dark gray background, which is centered within a black frame. The text reads: \"複数拠点にユーザー(管理者)が属している場合\" (Fukusū kyoten ni yūzā (kanrisha) ga shokusiteiru baai), which translates to \"When a user (administrator) belongs to multiple locations/bases.\" This text appears to be a title or heading, likely from a presentation slide or a section header in a document, discussing a scenario involving user management across multiple sites.\nThe image shows a user interface screen with a dark background. On the left, there is an icon of a construction or warehouse worker wearing a yellow hard hat and overalls, set within a red circle. Below the icon, white Japanese text reads \"ユーザー (倉庫作業者)\" which translates to \"User (Warehouse Worker)\". On the right, there are three rectangular buttons with Japanese text, indicating different locations or bases: \"所沢拠点\" (Tokorozawa Base), \"堺拠点\" (Sakai Base), and \"流山拠点\" (Nagareyama Base). The overall design suggests a selection screen for a user (specifically a warehouse worker) to choose their operational base.\nThe image shows a stylized representation of a web browser window displaying a login screen. The browser frame is dark gray/blue with typical traffic light controls (red, yellow, green dots) and navigation arrows (back, forward, refresh). The main content area is white and centered, featuring the bold text \"LOGIN\" at the top. Below the title are two input fields, likely for credentials. The top field contains the Japanese text \"ユーザー名\" (Yūzā-mei, meaning \"Username\"), and the bottom field contains \"パスワード\" (Pasuwādo, meaning \"Password\"). The overall aesthetic is clean, modern, and minimalist, focusing on the user authentication interface.\nThe image shows a dark gray rectangular button or label with white Japanese Katakana characters that read \"ログイン\" (ro-gu-in), which translates to \"Login\" in English, set against a black background.\nThe image shows a stylized illustration of a web browser window displaying a dashboard or analytics report. The browser frame is dark gray and light blue, featuring standard traffic light controls (red, yellow, green dots) and navigation icons (back, forward, refresh). The main content area is white and features several elements related to data, settings, and growth: a large yellow gear icon symbolizing settings or configuration, several horizontal gray lines representing text or data lists, a legend with small colored squares (blue, yellow, red) next to more horizontal lines, and a prominent bar chart with an overlaid line graph. The bar chart uses four colors (red, yellow, green, blue) and the line graph shows an upward trend with an arrow, indicating positive growth or performance. The overall image conveys concepts of data analysis, system settings, and business growth within a digital interface context.\nThe image shows a stylized browser window displaying a simple web page with three buttons, each labeled with Japanese text. The browser interface features typical elements like traffic light controls (red, yellow, green dots) and navigation arrows (back, forward, refresh). The three buttons, from top to bottom, are labeled: **所沢拠点 (Tokorozawa Kyoten - Tokorozawa Base/Hub)**, **堺拠点 (Sakai Kyoten - Sakai Base/Hub)**, and **流山拠点 (Nagareyama Kyoten - Nagareyama Base/Hub)**. The overall aesthetic is clean and modern, suggesting a selection interface for different geographical locations or operational hubs.\nThe image shows four white Japanese characters, \"拠点選択\" (Kyoten Sentaku), meaning \"Base Selection\" or \"Point Selection,\" displayed prominently against a dark gray rectangular background, which is centered on a solid black field. The text is bold and highly legible.\n11",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.1709020882844925,
+          "bbox": [
+            147.77198791503906,
+            85.64350891113281,
+            2019.371337890625,
+            255.36752319335938
+          ],
+          "page": 11,
+          "content": "バース管理システム-拠点切替時",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8676095604896545,
+          "bbox": [
+            2547.66455078125,
+            107.05562591552734,
+            3209.818115234375,
+            241.8411102294922
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized \"X\" in the center, connecting the two words, is formed by a bright green, continuous line that also runs above and below the text, resembling a circuit or network path. The overall design suggests a technological or logistical network related to cold storage or temperature control."
+        },
+        {
+          "type": "section-header",
+          "confidence": 0.19196289777755737,
+          "bbox": [
+            310.5356140136719,
+            464.1917724609375,
+            1455.5513916015625,
+            532.5271606445312
+          ],
+          "page": 11,
+          "content": "1つの拠点のみユーザーが属している場合",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.6855507493019104,
+          "bbox": [
+            192.27481079101562,
+            999.101318359375,
+            461.728271484375,
+            1085.5499267578125
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows white Japanese text on a dark gray rectangular background, centered on a black field. The text reads \"ユーザー (倉庫作業者)\", which translates to \"User (Warehouse Worker)\". The top line, \"ユーザー\" (User), is in a larger font size than the parenthetical text below it. This appears to be a label or designation, likely indicating a user role or type within a system or application."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.15458907186985016,
+          "bbox": [
+            1121.815673828125,
+            663.6286010742188,
+            1583.6890869140625,
+            998.5191650390625
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a stylized browser window displaying a login form. The title \"LOGIN\" is prominently centered at the top. Below the title are two input fields, likely placeholders, labeled in Japanese: the top field says \"ユーザー名\" (Yūzā-mei, meaning Username) and the bottom field says \"パスワード\" (Pasuwādo, meaning Password). The browser interface features typical elements like traffic light control buttons (red, yellow, green) and navigation icons (back, forward, refresh)."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.11823014914989471,
+          "bbox": [
+            1208.2476806640625,
+            1075.62451171875,
+            1487.202880859375,
+            1148.8773193359375
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a rectangular button or label with a dark gray background and white Japanese Katakana characters that read \"ログイン\" (Rōguin), which translates to \"Login\" in English. The text is centered within the dark rectangle, which is set against a black background."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.1968553066253662,
+          "bbox": [
+            1858.227783203125,
+            664.5972290039062,
+            2318.674072265625,
+            1001.9860229492188
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a stylized representation of a web browser window displaying a horizontal bar chart or Gantt chart, likely related to scheduling or resource allocation. The title reads \"所沢拠点 2024/12/09\" (Tokorozawa Base/Location 2024/12/09). The chart is divided into four columns labeled \"バース1\" (Bay 1), \"バース2\" (Bay 2), \"バース3\" (Bay 3), and \"バース4\" (Bay 4). Colored horizontal bars represent activities or time slots within these bays: Bay 1 has two red bars, Bay 2 has three teal/green bars, Bay 3 has three yellow bars, and Bay 4 has two blue bars. The chart visually depicts the current status or schedule for four different bays at the Tokorozawa location on December 9, 2024."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.22941911220550537,
+          "bbox": [
+            1909.231689453125,
+            1080.593017578125,
+            2248.037841796875,
+            1140.8634033203125
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows white Japanese text, reading \"ホーム画面\" (Hōmu Gamen), meaning \"Home Screen,\" set against a dark gray rectangular background, which is centered on a black field. The text is rendered in a bold, sans-serif style."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.25006285309791565,
+          "bbox": [
+            303.75555419921875,
+            1348.8837890625,
+            1571.849365234375,
+            1414.629150390625
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a horizontal banner with white Japanese text on a dark gray background, which is centered within a black frame. The text reads: \"複数拠点にユーザー(管理者)が属している場合\" (Fukusū kyoten ni yūzā (kanrisha) ga shokusiteiru baai), which translates to \"When a user (administrator) belongs to multiple locations/bases.\" This text appears to be a title or heading, likely from a presentation slide or a section header in a document, discussing a scenario involving user management across multiple sites."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.3070831894874573,
+          "bbox": [
+            182.28506469726562,
+            1517.204345703125,
+            846.8272705078125,
+            2015.9764404296875
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a user interface screen with a dark background. On the left, there is an icon of a construction or warehouse worker wearing a yellow hard hat and overalls, set within a red circle. Below the icon, white Japanese text reads \"ユーザー (倉庫作業者)\" which translates to \"User (Warehouse Worker)\". On the right, there are three rectangular buttons with Japanese text, indicating different locations or bases: \"所沢拠点\" (Tokorozawa Base), \"堺拠点\" (Sakai Base), and \"流山拠点\" (Nagareyama Base). The overall design suggests a selection screen for a user (specifically a warehouse worker) to choose their operational base."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.16103509068489075,
+          "bbox": [
+            1121.8233642578125,
+            1553.2662353515625,
+            1584.411865234375,
+            1900.4461669921875
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a stylized representation of a web browser window displaying a login screen. The browser frame is dark gray/blue with typical traffic light controls (red, yellow, green dots) and navigation arrows (back, forward, refresh). The main content area is white and centered, featuring the bold text \"LOGIN\" at the top. Below the title are two input fields, likely for credentials. The top field contains the Japanese text \"ユーザー名\" (Yūzā-mei, meaning \"Username\"), and the bottom field contains \"パスワード\" (Pasuwādo, meaning \"Password\"). The overall aesthetic is clean, modern, and minimalist, focusing on the user authentication interface."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.14000728726387024,
+          "bbox": [
+            1213.9013671875,
+            1966.43701171875,
+            1492.81787109375,
+            2033.3980712890625
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a dark gray rectangular button or label with white Japanese Katakana characters that read \"ログイン\" (ro-gu-in), which translates to \"Login\" in English, set against a black background."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.20163823664188385,
+          "bbox": [
+            1865.857177734375,
+            1557.4559326171875,
+            2331.715576171875,
+            1907.130615234375
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a stylized illustration of a web browser window displaying a dashboard or analytics report. The browser frame is dark gray and light blue, featuring standard traffic light controls (red, yellow, green dots) and navigation icons (back, forward, refresh). The main content area is white and features several elements related to data, settings, and growth: a large yellow gear icon symbolizing settings or configuration, several horizontal gray lines representing text or data lists, a legend with small colored squares (blue, yellow, red) next to more horizontal lines, and a prominent bar chart with an overlaid line graph. The bar chart uses four colors (red, yellow, green, blue) and the line graph shows an upward trend with an arrow, indicating positive growth or performance. The overall image conveys concepts of data analysis, system settings, and business growth within a digital interface context."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.22671055793762207,
+          "bbox": [
+            2631.503173828125,
+            1562.5030517578125,
+            3089.710693359375,
+            1902.000244140625
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows a stylized browser window displaying a simple web page with three buttons, each labeled with Japanese text. The browser interface features typical elements like traffic light controls (red, yellow, green dots) and navigation arrows (back, forward, refresh). The three buttons, from top to bottom, are labeled: **所沢拠点 (Tokorozawa Kyoten - Tokorozawa Base/Hub)**, **堺拠点 (Sakai Kyoten - Sakai Base/Hub)**, and **流山拠点 (Nagareyama Kyoten - Nagareyama Base/Hub)**. The overall aesthetic is clean and modern, suggesting a selection interface for different geographical locations or operational hubs."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.1988726258277893,
+          "bbox": [
+            2717.499755859375,
+            1973.582763671875,
+            2994.150634765625,
+            2032.4595947265625
+          ],
+          "page": 11,
+          "content": "",
+          "summary": "The image shows four white Japanese characters, \"拠点選択\" (Kyoten Sentaku), meaning \"Base Selection\" or \"Point Selection,\" displayed prominently against a dark gray rectangular background, which is centered on a solid black field. The text is bold and highly legible."
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.1649770736694336,
+          "bbox": [
+            3114.515380859375,
+            2146.537353515625,
+            3222.891845703125,
+            2210.168701171875
+          ],
+          "page": 11,
+          "content": "11",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h1 class=\"title\">ドライバーアプリ</h1>\n<p class=\"page-footer\">12</p>",
+      "content_to_embed": "ドライバーアプリ\n12",
+      "elements": [
+        {
+          "type": "title",
+          "confidence": 0.21823155879974365,
+          "bbox": [
+            165.8857421875,
+            1105.6309814453125,
+            1495.09033203125,
+            1314.254150390625
+          ],
+          "page": 12,
+          "content": "ドライバーアプリ",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.6964659690856934,
+          "bbox": [
+            3122.625244140625,
+            2120.522216796875,
+            3206.17822265625,
+            2159.97509765625
+          ],
+          "page": 12,
+          "content": "12",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">ドライバーアプリ(新規登録機能)</h2>\n<p class=\"text\">STEP1</p>\n<h2 class=\"section-header\">STEP2</h2>\n<h2 class=\"section-header\">complete</h2>\n<p class=\"text\">アプリをダウンロード後、\nドライバーの電話番号、パスワ\nード、氏名、所属団体を登録い\nただく。</p>\n<p class=\"text\">車両Noを撮影もしくは入力し、\n車両Noとドライバーの紐づけ\nを行います。</p>\n<p class=\"text\">紐づけ完了後、アプリが利用で\nきる状態となり、初期画面が表\n示されます。</p>\n<p class=\"page-footer\">13</p>",
+      "content_to_embed": "ドライバーアプリ(新規登録機能)\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized, bright green line forms a continuous circuit-like design, starting above \"COLD,\" forming an intertwined 'X' between the two words, and continuing as a line below \"NETWORK.\" The green line visually connects the two parts of the text, emphasizing the \"X\" as a central element.\nSTEP1\nSTEP2\ncomplete\nThe image shows a stylized login screen interface. At the top, there is a circular profile picture featuring a male figure in a blue shirt holding a steering wheel, suggesting a driver or transportation theme. Below this, a light gray card contains two input fields. The first field, for a username or ID, has a blue person icon and the text \"12-34\". The second field, for a password, has a red padlock icon followed by four 'x' symbols, indicating masked input. The overall background is a dark gray/black color.\nThe image shows a stylized illustration featuring a Japanese vehicle license plate and a smartphone being held by a pair of hands. The license plate, which is white with green text, displays the characters \"品川 300\" (Shinagawa 300), a small grey circle, the hiragana character \"あ\" (a), and the number \"12-34\". A hand is holding a dark smartphone, and another hand is tapping the screen. The smartphone screen displays a smaller, cropped version of the license plate information: \"品川 300\", the grey circle, \"あ\", and \"12-34\". The overall color scheme is dark grey for the background, white for the hands and plate background, and green for the license plate text. This suggests a concept related to digital registration, verification, or mobile interaction with vehicle information.\nThe image shows a stylized icon of a clipboard holding a sheet of paper. The clipboard frame is dark gray, and the paper is white/light blue. A clip at the top is colored orange and red. Centered on the paper is a large, teal-colored circle containing a white checkmark (tick), signifying completion, approval, or success.\nアプリをダウンロード後、\nドライバーの電話番号、パスワ\nード、氏名、所属団体を登録い\nただく。\n車両Noを撮影もしくは入力し、\n車両Noとドライバーの紐づけ\nを行います。\n紐づけ完了後、アプリが利用で\nきる状態となり、初期画面が表\n示されます。\n13",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.24448348581790924,
+          "bbox": [
+            85.1266860961914,
+            98.63701629638672,
+            2011.5921630859375,
+            274.01141357421875
+          ],
+          "page": 13,
+          "content": "ドライバーアプリ(新規登録機能)",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8712917566299438,
+          "bbox": [
+            2547.37744140625,
+            107.20528411865234,
+            3209.94287109375,
+            241.81690979003906
+          ],
+          "page": 13,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized, bright green line forms a continuous circuit-like design, starting above \"COLD,\" forming an intertwined 'X' between the two words, and continuing as a line below \"NETWORK.\" The green line visually connects the two parts of the text, emphasizing the \"X\" as a central element."
+        },
+        {
+          "type": "text",
+          "confidence": 0.2399737536907196,
+          "bbox": [
+            420.2740478515625,
+            566.2559814453125,
+            741.3806762695312,
+            660.2701416015625
+          ],
+          "page": 13,
+          "content": "STEP1",
+          "summary": ""
+        },
+        {
+          "type": "section-header",
+          "confidence": 0.29896554350852966,
+          "bbox": [
+            1501.7049560546875,
+            566.31494140625,
+            1823.746337890625,
+            660.379638671875
+          ],
+          "page": 13,
+          "content": "STEP2",
+          "summary": ""
+        },
+        {
+          "type": "section-header",
+          "confidence": 0.3644281327724457,
+          "bbox": [
+            2469.68994140625,
+            574.2521362304688,
+            2917.25048828125,
+            660.109130859375
+          ],
+          "page": 13,
+          "content": "complete",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.6145752668380737,
+          "bbox": [
+            288.42333984375,
+            757.9088745117188,
+            884.6263427734375,
+            1311.2974853515625
+          ],
+          "page": 13,
+          "content": "",
+          "summary": "The image shows a stylized login screen interface. At the top, there is a circular profile picture featuring a male figure in a blue shirt holding a steering wheel, suggesting a driver or transportation theme. Below this, a light gray card contains two input fields. The first field, for a username or ID, has a blue person icon and the text \"12-34\". The second field, for a password, has a red padlock icon followed by four 'x' symbols, indicating masked input. The overall background is a dark gray/black color."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.6637384295463562,
+          "bbox": [
+            1329.3511962890625,
+            756.5198974609375,
+            1970.68359375,
+            1419.7698974609375
+          ],
+          "page": 13,
+          "content": "",
+          "summary": "The image shows a stylized illustration featuring a Japanese vehicle license plate and a smartphone being held by a pair of hands. The license plate, which is white with green text, displays the characters \"品川 300\" (Shinagawa 300), a small grey circle, the hiragana character \"あ\" (a), and the number \"12-34\". A hand is holding a dark smartphone, and another hand is tapping the screen. The smartphone screen displays a smaller, cropped version of the license plate information: \"品川 300\", the grey circle, \"あ\", and \"12-34\". The overall color scheme is dark grey for the background, white for the hands and plate background, and green for the license plate text. This suggests a concept related to digital registration, verification, or mobile interaction with vehicle information."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.43172258138656616,
+          "bbox": [
+            2526.157470703125,
+            811.239990234375,
+            2863.36181640625,
+            1210.51611328125
+          ],
+          "page": 13,
+          "content": "",
+          "summary": "The image shows a stylized icon of a clipboard holding a sheet of paper. The clipboard frame is dark gray, and the paper is white/light blue. A clip at the top is colored orange and red. Centered on the paper is a large, teal-colored circle containing a white checkmark (tick), signifying completion, approval, or success."
+        },
+        {
+          "type": "text",
+          "confidence": 0.8360277414321899,
+          "bbox": [
+            256.7575988769531,
+            1595.19970703125,
+            915.7529907226562,
+            1877.2276611328125
+          ],
+          "page": 13,
+          "content": "アプリをダウンロード後、\nドライバーの電話番号、パスワ\nード、氏名、所属団体を登録い\nただく。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.7426415085792542,
+          "bbox": [
+            1343.94921875,
+            1597.649169921875,
+            1988.9661865234375,
+            1797.1431884765625
+          ],
+          "page": 13,
+          "content": "車両Noを撮影もしくは入力し、\n車両Noとドライバーの紐づけ\nを行います。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.8098851442337036,
+          "bbox": [
+            2358.525146484375,
+            1595.533935546875,
+            3019.608154296875,
+            1796.21044921875
+          ],
+          "page": 13,
+          "content": "紐づけ完了後、アプリが利用で\nきる状態となり、初期画面が表\n示されます。",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.3286927044391632,
+          "bbox": [
+            3114.668701171875,
+            2152.2802734375,
+            3222.3466796875,
+            2208.85546875
+          ],
+          "page": 13,
+          "content": "13",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">ドライバーアプリ(登録後-通常機能)</h2>\n<h2 class=\"section-header\">接近通知</h2>\n<h2 class=\"section-header\">▶ QRコード表示 ◀ ▶ 構内ルート案内 ◀</h2>\n<p class=\"text\">トラックが倉庫拠点に接近\nした際に「車両No」を元に\nアプリ/SMSに予定バース通\n知を行います。</p>\n<p class=\"text\">アプリでQRコード(入出荷No)を表示し、入退場時またはは荷卸し/積込時に利用。</p>\n<p class=\"text\">構内のバースまでのルートを動画やアニメーションでナビゲーション。</p>\n<p class=\"text\">スマホで車両Noを撮影し、\n乗車トラックとドライバー\nの紐づけを変更する。</p>\n<p class=\"text\">※車両No>電話番号に自動通知</p>\n<p class=\"page-footer\">14</p>",
+      "content_to_embed": "ドライバーアプリ(登録後-通常機能)\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between \"COLD\" and \"NETWORK\" is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as a horizontal line above and below the text, connecting the words and emphasizing the \"network\" concept.\n接近通知\n▶ QRコード表示 ◀ ▶ 構内ルート案内 ◀\nThe image shows a horizontal rectangular button or banner with a dark gray background and black borders, set against a black background. The button features white Japanese text and the English abbreviation \"No\" in the center, flanked by bright, neon-green triangular arrows pointing outward (right arrow on the left, left arrow on the right). The text reads \"車両No変更\" (Sharyō No Henkō), which translates to \"Vehicle No. Change\" or \"Change Vehicle Number.\" The overall design suggests a navigational or action button, likely for changing a vehicle's identification number in a digital interface.\nThe image shows an illustration depicting a logistics or tracking system involving a warehouse, a semi-trailer truck, and communication technologies. A blue and white warehouse with stacked boxes and a pallet jack is visible on the left, highlighted by a yellow circle. On the right, a red and gray semi-trailer truck is shown, with a blue speech bubble above it containing the text \"SMS,\" indicating communication. Above the truck, a satellite labeled \"GPS\" is visible, suggesting global positioning and tracking. White curved lines emanate from the truck, symbolizing wireless communication or signal transmission, connecting the truck to the overall system. The background is a dark gray/black.\nThe image shows a smartphone screen displaying a large, black and white QR code centered on a white background. Below the QR code, the text \"入出荷No\" (Nyūshukka No, meaning \"Receiving/Shipping No.\") is visible in black Japanese characters and Roman letters. The phone itself is depicted in a dark gray casing with rounded corners, suggesting a modern smartphone design, possibly an iPhone due to the notch at the top and the home indicator bar at the bottom. The overall presentation suggests a digital pass or identification for logistics or inventory management.\nThe image shows a mobile phone screen displaying a map application interface. The screen is white and features a winding dark blue path connecting two location markers: a teal marker labeled \"A\" and a yellow marker labeled \"B\". Below the map route, there is Japanese text that reads \"バース1\" (Bāsu 1), which translates to \"Birth 1\" or \"Bus 1\" (likely \"Bus 1\" in this context). The phone screen is contained within a dark gray border, suggesting a smartphone mockup.\nThe image shows a graphic illustrating the process of scanning or inputting a Japanese license plate number using a smartphone application. A white Japanese license plate with green text is partially visible in the background, displaying \"品川 300\" (Shinagawa 300), a small gray circle, and the characters \"あ 12-34\". In the foreground, a hand holds a dark smartphone, and another hand is tapping the screen. The smartphone screen displays a digitized representation of the license plate information (\"品川 300\", \"あ 12-34\") within a highlighted box, suggesting successful recognition or data entry. The overall color scheme is dark gray/black for the background and white for the hands and license plate, with green text on the plate.\nトラックが倉庫拠点に接近\nした際に「車両No」を元に\nアプリ/SMSに予定バース通\n知を行います。\nアプリでQRコード(入出荷No)を表示し、入退場時またはは荷卸し/積込時に利用。\n構内のバースまでのルートを動画やアニメーションでナビゲーション。\nスマホで車両Noを撮影し、\n乗車トラックとドライバー\nの紐づけを変更する。\n※車両No>電話番号に自動通知\n14",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.2868322730064392,
+          "bbox": [
+            108.15234375,
+            100.21437072753906,
+            2187.85009765625,
+            268.2585144042969
+          ],
+          "page": 14,
+          "content": "ドライバーアプリ(登録後-通常機能)",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8698476552963257,
+          "bbox": [
+            2547.699951171875,
+            107.29684448242188,
+            3209.930419921875,
+            241.6272735595703
+          ],
+          "page": 14,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between \"COLD\" and \"NETWORK\" is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as a horizontal line above and below the text, connecting the words and emphasizing the \"network\" concept."
+        },
+        {
+          "type": "section-header",
+          "confidence": 0.3834646940231323,
+          "bbox": [
+            195.07562255859375,
+            549.27001953125,
+            665.9718017578125,
+            616.7998046875
+          ],
+          "page": 14,
+          "content": "接近通知",
+          "summary": ""
+        },
+        {
+          "type": "section-header",
+          "confidence": 0.19040502607822418,
+          "bbox": [
+            911.4882202148438,
+            548.8011474609375,
+            2358.755126953125,
+            626.6111450195312
+          ],
+          "page": 14,
+          "content": "▶ QRコード表示 ◀ ▶ 構内ルート案内 ◀",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.3727359473705292,
+          "bbox": [
+            2560.05517578125,
+            549.6766357421875,
+            3107.240234375,
+            620.2142333984375
+          ],
+          "page": 14,
+          "content": "",
+          "summary": "The image shows a horizontal rectangular button or banner with a dark gray background and black borders, set against a black background. The button features white Japanese text and the English abbreviation \"No\" in the center, flanked by bright, neon-green triangular arrows pointing outward (right arrow on the left, left arrow on the right). The text reads \"車両No変更\" (Sharyō No Henkō), which translates to \"Vehicle No. Change\" or \"Change Vehicle Number.\" The overall design suggests a navigational or action button, likely for changing a vehicle's identification number in a digital interface."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8195528984069824,
+          "bbox": [
+            83.4454574584961,
+            768.613037109375,
+            905.5737915039062,
+            1276.811279296875
+          ],
+          "page": 14,
+          "content": "",
+          "summary": "The image shows an illustration depicting a logistics or tracking system involving a warehouse, a semi-trailer truck, and communication technologies. A blue and white warehouse with stacked boxes and a pallet jack is visible on the left, highlighted by a yellow circle. On the right, a red and gray semi-trailer truck is shown, with a blue speech bubble above it containing the text \"SMS,\" indicating communication. Above the truck, a satellite labeled \"GPS\" is visible, suggesting global positioning and tracking. White curved lines emanate from the truck, symbolizing wireless communication or signal transmission, connecting the truck to the overall system. The background is a dark gray/black."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.7167542576789856,
+          "bbox": [
+            1082.59423828125,
+            774.3142700195312,
+            1385.2694091796875,
+            1221.724853515625
+          ],
+          "page": 14,
+          "content": "",
+          "summary": "The image shows a smartphone screen displaying a large, black and white QR code centered on a white background. Below the QR code, the text \"入出荷No\" (Nyūshukka No, meaning \"Receiving/Shipping No.\") is visible in black Japanese characters and Roman letters. The phone itself is depicted in a dark gray casing with rounded corners, suggesting a modern smartphone design, possibly an iPhone due to the notch at the top and the home indicator bar at the bottom. The overall presentation suggests a digital pass or identification for logistics or inventory management."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.7242037057876587,
+          "bbox": [
+            1904.2049560546875,
+            774.6016845703125,
+            2214.607177734375,
+            1221.6109619140625
+          ],
+          "page": 14,
+          "content": "",
+          "summary": "The image shows a mobile phone screen displaying a map application interface. The screen is white and features a winding dark blue path connecting two location markers: a teal marker labeled \"A\" and a yellow marker labeled \"B\". Below the map route, there is Japanese text that reads \"バース1\" (Bāsu 1), which translates to \"Birth 1\" or \"Bus 1\" (likely \"Bus 1\" in this context). The phone screen is contained within a dark gray border, suggesting a smartphone mockup."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.7926440238952637,
+          "bbox": [
+            2582.69384765625,
+            755.3043823242188,
+            3076.245361328125,
+            1226.9158935546875
+          ],
+          "page": 14,
+          "content": "",
+          "summary": "The image shows a graphic illustrating the process of scanning or inputting a Japanese license plate number using a smartphone application. A white Japanese license plate with green text is partially visible in the background, displaying \"品川 300\" (Shinagawa 300), a small gray circle, and the characters \"あ 12-34\". In the foreground, a hand holds a dark smartphone, and another hand is tapping the screen. The smartphone screen displays a digitized representation of the license plate information (\"品川 300\", \"あ 12-34\") within a highlighted box, suggesting successful recognition or data entry. The overall color scheme is dark gray/black for the background and white for the hands and license plate, with green text on the plate."
+        },
+        {
+          "type": "text",
+          "confidence": 0.7961628437042236,
+          "bbox": [
+            142.42074584960938,
+            1433.5667724609375,
+            819.1843872070312,
+            1754.367919921875
+          ],
+          "page": 14,
+          "content": "トラックが倉庫拠点に接近\nした際に「車両No」を元に\nアプリ/SMSに予定バース通\n知を行います。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.6679103374481201,
+          "bbox": [
+            922.4422607421875,
+            1431.6611328125,
+            1607.9501953125,
+            1665.3380126953125
+          ],
+          "page": 14,
+          "content": "アプリでQRコード(入出荷No)を表示し、入退場時またはは荷卸し/積込時に利用。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.5858448147773743,
+          "bbox": [
+            1714.8653564453125,
+            1432.3802490234375,
+            2359.71826171875,
+            1665.9302978515625
+          ],
+          "page": 14,
+          "content": "構内のバースまでのルートを動画やアニメーションでナビゲーション。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.7607738971710205,
+          "bbox": [
+            2488.02734375,
+            1435.5845947265625,
+            3131.51318359375,
+            1664.1943359375
+          ],
+          "page": 14,
+          "content": "スマホで車両Noを撮影し、\n乗車トラックとドライバー\nの紐づけを変更する。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.5149992108345032,
+          "bbox": [
+            145.455078125,
+            1799.339599609375,
+            804.2095947265625,
+            1841.3441162109375
+          ],
+          "page": 14,
+          "content": "※車両No>電話番号に自動通知",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.5514090657234192,
+          "bbox": [
+            3114.129638671875,
+            2148.03857421875,
+            3224.5205078125,
+            2211.12548828125
+          ],
+          "page": 14,
+          "content": "14",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">バース作業受付アプリ</h2>\n<p class=\"page-footer\">15</p>",
+      "content_to_embed": "バース作業受付アプリ\n15",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.2797812223434448,
+          "bbox": [
+            121.707763671875,
+            1110.05078125,
+            1824.7052001953125,
+            1310.5872802734375
+          ],
+          "page": 15,
+          "content": "バース作業受付アプリ",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.6882544159889221,
+          "bbox": [
+            3122.79248046875,
+            2120.400390625,
+            3205.591552734375,
+            2160.48974609375
+          ],
+          "page": 15,
+          "content": "15",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<p class=\"text\">作業開始時、タブレットに「QRコード」をかざし、作業を開始する。</p>\n<p class=\"text\">作業終了後、タブレットに「QRコード」をかざし、作業を終了する。</p>\n<p class=\"page-footer\">16</p>",
+      "content_to_embed": "The image shows white Japanese text on a dark gray background, centered within a black frame. The text reads: \"バース作業受付アプリ(庫内設置)\" (Bāsu sagyō uketsuke apuri (konai setchi)), which translates to \"Berth work reception app (installed in the warehouse)\". The text is large, bold, and highly legible, suggesting a title or label for an application or system used within a warehouse or logistics context.\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized \"X\" in the center, connecting the two words, is formed by a bright, neon green line that loops and extends horizontally above and below the text, resembling a circuit or network connection. The overall design suggests a technological or logistical service related to cold chain or data networking.\nThe image shows a digital screen, likely a tablet or monitor, displaying a Japanese interface for a check-in or verification process, with a black smartphone being held up to it, obscuring part of the screen. The screen's interface is divided into two main sections: a white panel on the left and a blue panel on the right. The white panel contains Japanese text and a date: \"所沢拠点\" (Tokorozawa Base/Location), \"2024/12/09\", and \"QRコードをかざしてください。\" (Please hold up the QR code.). The blue panel shows a white QR code icon within a scanning frame. The black smartphone is positioned over the right side of the screen, suggesting it is either displaying a QR code to be scanned by the screen's camera or is being used to scan a QR code displayed on the screen. The overall scene depicts a transaction or verification involving a QR code and two digital devices.\nThe image shows a digital screen, likely a tablet interface, displaying a confirmation prompt in Japanese. The screen has a light gray background with a white central dialog box.\n\nKey elements and text translation:\n1.  **Header/Location:** 所沢拠点 (Tokorozawa Kyoten) - Tokorozawa Base/Location.\n2.  **Date:** 2024/12/09.\n3.  **Question/Prompt:** バース1で積込作業を開始しますか？ (Bāsu 1 de tsumikomi sagyō o kaishi shimasu ka?) - \"Do you want to start the loading work at Berth 1?\"\n4.  **Confirmation Buttons:**\n    *   Green button (Left): はい (Hai) - Yes.\n    *   Red/Orange button (Right): いいえ (Iie) - No.\n\nThe overall context is a system prompt for logistics or warehouse operations, confirming the start of a loading task at a specific location (Tokorozawa) and bay (Berth 1) on the specified date.\nThe image shows three lines of white Japanese text on a dark gray background. The text reads: \"バース\" (Bāsu, meaning \"Birth\" or \"Bus,\" but likely \"Base\" or \"Verse\" in a technical/gaming context), \"ステータス\" (Sutētasu, meaning \"Status\"), and \"変更\" (Henkō, meaning \"Change\" or \"Modification\"). The overall meaning is likely \"Change Base/Status\" or \"Base Status Change.\"\n作業開始時、タブレットに「QRコード」をかざし、作業を開始する。\nThe image shows a digital screen, likely a tablet or monitor, displaying a Japanese interface for a QR code scanning process. The screen is divided into two main sections: the left side, which is white, displays text in Japanese reading \"所沢拠点\" (Tokorozawa Base/Location), the date \"2024/12/09\", and the instruction \"QRコードをかざしてください。\" (Please hold up the QR code.). The right side of the screen is bright blue and features a large QR code graphic within a scanning frame. A black smartphone is positioned in the foreground, partially obscuring the QR code on the screen, suggesting it is being used to scan the code displayed on the larger device. The overall scene depicts a transaction or check-in process using digital QR code technology.\nThe image shows a digital screen, likely on a tablet or mobile device, displaying a Japanese interface for a logistics or work management application. The screen is set against a dark background, suggesting a device frame.\n\nKey elements include:\n1.  **Location/Base:** The top text reads **所沢拠点 (Tokorozawa Kyoten)**, meaning \"Tokorozawa Base/Location.\"\n2.  **Date:** Below the location is the date **2024/12/09**.\n3.  **Question/Prompt:** The central text asks: **バース1で積込作業を終了しますか? (Bāsu 1 de tsumikomi sagyō o shūryō shimasu ka?)**, which translates to \"Do you want to finish the loading work at Berth 1?\"\n4.  **Action Buttons:** Two buttons are provided for response:\n    *   A teal/green button on the left labeled **はい (Hai)**, meaning \"Yes.\"\n    *   A coral/red button on the right labeled **いいえ (Iie)**, meaning \"No.\"\n\nThe overall design is clean and functional, focused on confirming the completion of a specific task (loading) at a specific location (Berth 1) on a given date.\nThe image shows white Japanese text (Kanji and Katakana) on a dark gray background. The text is arranged in three lines:\n\n1.  **バース (Bāsu)** - Meaning \"Birth\" or \"Bus\" (often used for \"Base\" or \"Bus\" in loanwords).\n2.  **ステータス (Sutētasu)** - Meaning \"Status.\"\n3.  **変更 (Henkō)** - Meaning \"Change\" or \"Modification.\"\n\nThe overall meaning is likely **\"Base Status Change\"** or **\"Status Change\"** (referring to a base/birth status). The text is large, clear, and centered.\n作業終了後、タブレットに「QRコード」をかざし、作業を終了する。\n16",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.4906874895095825,
+          "bbox": [
+            152.25718688964844,
+            95.21598052978516,
+            1976.3475341796875,
+            257.1186218261719
+          ],
+          "page": 16,
+          "content": "",
+          "summary": "The image shows white Japanese text on a dark gray background, centered within a black frame. The text reads: \"バース作業受付アプリ(庫内設置)\" (Bāsu sagyō uketsuke apuri (konai setchi)), which translates to \"Berth work reception app (installed in the warehouse)\". The text is large, bold, and highly legible, suggesting a title or label for an application or system used within a warehouse or logistics context."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8681501150131226,
+          "bbox": [
+            2547.580078125,
+            107.08515930175781,
+            3210.03466796875,
+            242.15127563476562
+          ],
+          "page": 16,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized \"X\" in the center, connecting the two words, is formed by a bright, neon green line that loops and extends horizontally above and below the text, resembling a circuit or network connection. The overall design suggests a technological or logistical service related to cold chain or data networking."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.28861021995544434,
+          "bbox": [
+            315.86785888671875,
+            610.8409423828125,
+            959.0317993164062,
+            1083.868896484375
+          ],
+          "page": 16,
+          "content": "",
+          "summary": "The image shows a digital screen, likely a tablet or monitor, displaying a Japanese interface for a check-in or verification process, with a black smartphone being held up to it, obscuring part of the screen. The screen's interface is divided into two main sections: a white panel on the left and a blue panel on the right. The white panel contains Japanese text and a date: \"所沢拠点\" (Tokorozawa Base/Location), \"2024/12/09\", and \"QRコードをかざしてください。\" (Please hold up the QR code.). The blue panel shows a white QR code icon within a scanning frame. The black smartphone is positioned over the right side of the screen, suggesting it is either displaying a QR code to be scanned by the screen's camera or is being used to scan a QR code displayed on the screen. The overall scene depicts a transaction or verification involving a QR code and two digital devices."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.5378405451774597,
+          "bbox": [
+            1417.1912841796875,
+            608.4293823242188,
+            2025.0924072265625,
+            1020.0602416992188
+          ],
+          "page": 16,
+          "content": "",
+          "summary": "The image shows a digital screen, likely a tablet interface, displaying a confirmation prompt in Japanese. The screen has a light gray background with a white central dialog box.\n\nKey elements and text translation:\n1.  **Header/Location:** 所沢拠点 (Tokorozawa Kyoten) - Tokorozawa Base/Location.\n2.  **Date:** 2024/12/09.\n3.  **Question/Prompt:** バース1で積込作業を開始しますか？ (Bāsu 1 de tsumikomi sagyō o kaishi shimasu ka?) - \"Do you want to start the loading work at Berth 1?\"\n4.  **Confirmation Buttons:**\n    *   Green button (Left): はい (Hai) - Yes.\n    *   Red/Orange button (Right): いいえ (Iie) - No.\n\nThe overall context is a system prompt for logistics or warehouse operations, confirming the start of a loading task at a specific location (Tokorozawa) and bay (Berth 1) on the specified date."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.3130572736263275,
+          "bbox": [
+            2507.048583984375,
+            661.4368286132812,
+            2892.383544921875,
+            970.7068481445312
+          ],
+          "page": 16,
+          "content": "",
+          "summary": "The image shows three lines of white Japanese text on a dark gray background. The text reads: \"バース\" (Bāsu, meaning \"Birth\" or \"Bus,\" but likely \"Base\" or \"Verse\" in a technical/gaming context), \"ステータス\" (Sutētasu, meaning \"Status\"), and \"変更\" (Henkō, meaning \"Change\" or \"Modification\"). The overall meaning is likely \"Change Base/Status\" or \"Base Status Change.\""
+        },
+        {
+          "type": "text",
+          "confidence": 0.31649163365364075,
+          "bbox": [
+            456.85357666015625,
+            1138.7666015625,
+            2050.9649658203125,
+            1194.6925048828125
+          ],
+          "page": 16,
+          "content": "作業開始時、タブレットに「QRコード」をかざし、作業を開始する。",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.3374451994895935,
+          "bbox": [
+            314.9871826171875,
+            1392.6937255859375,
+            959.2970581054688,
+            1863.4298095703125
+          ],
+          "page": 16,
+          "content": "",
+          "summary": "The image shows a digital screen, likely a tablet or monitor, displaying a Japanese interface for a QR code scanning process. The screen is divided into two main sections: the left side, which is white, displays text in Japanese reading \"所沢拠点\" (Tokorozawa Base/Location), the date \"2024/12/09\", and the instruction \"QRコードをかざしてください。\" (Please hold up the QR code.). The right side of the screen is bright blue and features a large QR code graphic within a scanning frame. A black smartphone is positioned in the foreground, partially obscuring the QR code on the screen, suggesting it is being used to scan the code displayed on the larger device. The overall scene depicts a transaction or check-in process using digital QR code technology."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.5903671383857727,
+          "bbox": [
+            1416.7916259765625,
+            1389.91064453125,
+            2025.0318603515625,
+            1802.8760986328125
+          ],
+          "page": 16,
+          "content": "",
+          "summary": "The image shows a digital screen, likely on a tablet or mobile device, displaying a Japanese interface for a logistics or work management application. The screen is set against a dark background, suggesting a device frame.\n\nKey elements include:\n1.  **Location/Base:** The top text reads **所沢拠点 (Tokorozawa Kyoten)**, meaning \"Tokorozawa Base/Location.\"\n2.  **Date:** Below the location is the date **2024/12/09**.\n3.  **Question/Prompt:** The central text asks: **バース1で積込作業を終了しますか? (Bāsu 1 de tsumikomi sagyō o shūryō shimasu ka?)**, which translates to \"Do you want to finish the loading work at Berth 1?\"\n4.  **Action Buttons:** Two buttons are provided for response:\n    *   A teal/green button on the left labeled **はい (Hai)**, meaning \"Yes.\"\n    *   A coral/red button on the right labeled **いいえ (Iie)**, meaning \"No.\"\n\nThe overall design is clean and functional, focused on confirming the completion of a specific task (loading) at a specific location (Berth 1) on a given date."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.4058911204338074,
+          "bbox": [
+            2506.53125,
+            1424.889892578125,
+            2892.184326171875,
+            1736.5631103515625
+          ],
+          "page": 16,
+          "content": "",
+          "summary": "The image shows white Japanese text (Kanji and Katakana) on a dark gray background. The text is arranged in three lines:\n\n1.  **バース (Bāsu)** - Meaning \"Birth\" or \"Bus\" (often used for \"Base\" or \"Bus\" in loanwords).\n2.  **ステータス (Sutētasu)** - Meaning \"Status.\"\n3.  **変更 (Henkō)** - Meaning \"Change\" or \"Modification.\"\n\nThe overall meaning is likely **\"Base Status Change\"** or **\"Status Change\"** (referring to a base/birth status). The text is large, clear, and centered."
+        },
+        {
+          "type": "text",
+          "confidence": 0.3420145809650421,
+          "bbox": [
+            457.25433349609375,
+            1947.288818359375,
+            2049.787353515625,
+            2002.97509765625
+          ],
+          "page": 16,
+          "content": "作業終了後、タブレットに「QRコード」をかざし、作業を終了する。",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.1622990518808365,
+          "bbox": [
+            3114.62255859375,
+            2147.051513671875,
+            3223.020751953125,
+            2210.126220703125
+          ],
+          "page": 16,
+          "content": "16",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">想定機能一覧</h2>\n<p class=\"page-footer\">17</p>",
+      "content_to_embed": "想定機能一覧\nThe image shows an abstract design featuring thick, olive-green lines on a dark slate-gray background. The lines form a complex, intersecting pattern, including two parallel diagonal lines running from the upper left, a large 'V' shape in the upper right, and a U-shaped curve in the lower left, all suggesting a stylized map, infrastructure, or geometric logo.\n17",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.5306068062782288,
+          "bbox": [
+            128.19984436035156,
+            1113.24462890625,
+            1180.2569580078125,
+            1274.1839599609375
+          ],
+          "page": 17,
+          "content": "想定機能一覧",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.1602388322353363,
+          "bbox": [
+            1890.3670654296875,
+            108.79350280761719,
+            3248,
+            2005.513427734375
+          ],
+          "page": 17,
+          "content": "",
+          "summary": "The image shows an abstract design featuring thick, olive-green lines on a dark slate-gray background. The lines form a complex, intersecting pattern, including two parallel diagonal lines running from the upper left, a large 'V' shape in the upper right, and a U-shaped curve in the lower left, all suggesting a stylized map, infrastructure, or geometric logo."
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.6944597363471985,
+          "bbox": [
+            3123.013427734375,
+            2119.955322265625,
+            3206.0986328125,
+            2159.891357421875
+          ],
+          "page": 17,
+          "content": "17",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<table>  <thead>    <tr>      <th>機能</th>      <th>利用者</th>      <th></th>      <th>システム</th>      <th>媒体</th>    </tr>  </thead>  <tbody>    <tr>      <td>配送登録</td>      <td>荷主</td>      <td>荷主配送指示</td>      <td>SS</td>      <td>web</td>    </tr>    <tr>      <td>配送受領</td>      <td>運送会社・配車担当</td>      <td>指示合意(運送会社側)</td>      <td>SS</td>      <td>web</td>    </tr>    <tr>      <td>運送会社登録</td>      <td>運送会社</td>      <td>運送会社情報</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(管理者)</td>      <td>プロパー社員(X-NETWORK)</td>      <td>システム管理者</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(運送業者)</td>      <td>運送会社</td>      <td>運送会社、ドライバー登録</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(倉庫作業者)</td>      <td>倉庫作業者</td>      <td>倉庫担当者登録</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td rowspan=\"3\">バース予約</td>      <td>運送会社・配車担当</td>      <td>バース予約</td>      <td>SS</td>      <td>API</td>    </tr>    <tr>      <td>運送会社・配車担当</td>      <td>バース予約</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>運送会社・配車担当<br>ドライバー</td>      <td>バース予約確定メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">バース予約変更</td>      <td>運送会社・配車担当</td>      <td>バース予約変更</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>ドライバー</td>      <td>バース予約変更</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>運送会社・配車担当<br>ドライバー</td>      <td>バース予約変更メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>呼出し</td>      <td>ドライバー</td>      <td>周辺接近時に予約バース情報</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>呼出し</td>      <td>ドライバー</td>      <td>予定時間呼出し</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">入構・ゲート開閉</td>      <td>システム</td>      <td>車番カメラ、QRコードをゲート前にてスキャン</td>      <td>周辺機器システム</td>      <td>スマホ</td>    </tr>    <tr>      <td>システム</td>      <td>スキャン内容を元に照合</td>      <td>バース管理</td>      <td>API</td>    </tr>    <tr>      <td>システム</td>      <td>照合結果に問わずゲートを開く</td>      <td>周辺機器システム</td>      <td>API</td>    </tr>  </tbody></table>\n<p class=\"page-footer\">18</p>",
+      "content_to_embed": "The image shows the Japanese text \"機能一覧\" (Kinō Ichiran) in bold white characters against a dark gray background. The text translates to \"Function List\" or \"Feature List.\"\nThe image shows the logo for \"COLD X NETWORK\" featuring white, stylized, sans-serif text on a dark gray background. The word \"COLD\" is on the left, and \"NETWORK\" is on the right. The letter \"X\" is replaced by a bright green, stylized graphic element that resembles a circuit or network connection, connecting the two words and extending above and below the baseline of the text. This green line also forms a partial border or underline for the entire logo.\n<table>  <thead>    <tr>      <th>機能</th>      <th>利用者</th>      <th></th>      <th>システム</th>      <th>媒体</th>    </tr>  </thead>  <tbody>    <tr>      <td>配送登録</td>      <td>荷主</td>      <td>荷主配送指示</td>      <td>SS</td>      <td>web</td>    </tr>    <tr>      <td>配送受領</td>      <td>運送会社・配車担当</td>      <td>指示合意(運送会社側)</td>      <td>SS</td>      <td>web</td>    </tr>    <tr>      <td>運送会社登録</td>      <td>運送会社</td>      <td>運送会社情報</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(管理者)</td>      <td>プロパー社員(X-NETWORK)</td>      <td>システム管理者</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(運送業者)</td>      <td>運送会社</td>      <td>運送会社、ドライバー登録</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(倉庫作業者)</td>      <td>倉庫作業者</td>      <td>倉庫担当者登録</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td rowspan=\"3\">バース予約</td>      <td>運送会社・配車担当</td>      <td>バース予約</td>      <td>SS</td>      <td>API</td>    </tr>    <tr>      <td>運送会社・配車担当</td>      <td>バース予約</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>運送会社・配車担当<br>ドライバー</td>      <td>バース予約確定メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">バース予約変更</td>      <td>運送会社・配車担当</td>      <td>バース予約変更</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>ドライバー</td>      <td>バース予約変更</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>運送会社・配車担当<br>ドライバー</td>      <td>バース予約変更メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>呼出し</td>      <td>ドライバー</td>      <td>周辺接近時に予約バース情報</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>呼出し</td>      <td>ドライバー</td>      <td>予定時間呼出し</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">入構・ゲート開閉</td>      <td>システム</td>      <td>車番カメラ、QRコードをゲート前にてスキャン</td>      <td>周辺機器システム</td>      <td>スマホ</td>    </tr>    <tr>      <td>システム</td>      <td>スキャン内容を元に照合</td>      <td>バース管理</td>      <td>API</td>    </tr>    <tr>      <td>システム</td>      <td>照合結果に問わずゲートを開く</td>      <td>周辺機器システム</td>      <td>API</td>    </tr>  </tbody></table>\n18",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.8870014548301697,
+          "bbox": [
+            182.2799072265625,
+            107.98609924316406,
+            699.5911254882812,
+            219.16517639160156
+          ],
+          "page": 18,
+          "content": "",
+          "summary": "The image shows the Japanese text \"機能一覧\" (Kinō Ichiran) in bold white characters against a dark gray background. The text translates to \"Function List\" or \"Feature List.\""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8445513844490051,
+          "bbox": [
+            2548.6494140625,
+            107.51119995117188,
+            3207.551513671875,
+            236.41639709472656
+          ],
+          "page": 18,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" featuring white, stylized, sans-serif text on a dark gray background. The word \"COLD\" is on the left, and \"NETWORK\" is on the right. The letter \"X\" is replaced by a bright green, stylized graphic element that resembles a circuit or network connection, connecting the two words and extending above and below the baseline of the text. This green line also forms a partial border or underline for the entire logo."
+        },
+        {
+          "type": "table",
+          "confidence": 0.732690155506134,
+          "bbox": [
+            82.12470245361328,
+            301.517822265625,
+            3159.49462890625,
+            2077.49951171875
+          ],
+          "page": 18,
+          "content": "<table>  <thead>    <tr>      <th>機能</th>      <th>利用者</th>      <th></th>      <th>システム</th>      <th>媒体</th>    </tr>  </thead>  <tbody>    <tr>      <td>配送登録</td>      <td>荷主</td>      <td>荷主配送指示</td>      <td>SS</td>      <td>web</td>    </tr>    <tr>      <td>配送受領</td>      <td>運送会社・配車担当</td>      <td>指示合意(運送会社側)</td>      <td>SS</td>      <td>web</td>    </tr>    <tr>      <td>運送会社登録</td>      <td>運送会社</td>      <td>運送会社情報</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(管理者)</td>      <td>プロパー社員(X-NETWORK)</td>      <td>システム管理者</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(運送業者)</td>      <td>運送会社</td>      <td>運送会社、ドライバー登録</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ユーザー登録(倉庫作業者)</td>      <td>倉庫作業者</td>      <td>倉庫担当者登録</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td rowspan=\"3\">バース予約</td>      <td>運送会社・配車担当</td>      <td>バース予約</td>      <td>SS</td>      <td>API</td>    </tr>    <tr>      <td>運送会社・配車担当</td>      <td>バース予約</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>運送会社・配車担当<br>ドライバー</td>      <td>バース予約確定メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">バース予約変更</td>      <td>運送会社・配車担当</td>      <td>バース予約変更</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>ドライバー</td>      <td>バース予約変更</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>運送会社・配車担当<br>ドライバー</td>      <td>バース予約変更メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>web/スマホ</td>    </tr>    <tr>      <td>呼出し</td>      <td>ドライバー</td>      <td>周辺接近時に予約バース情報</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>呼出し</td>      <td>ドライバー</td>      <td>予定時間呼出し</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">入構・ゲート開閉</td>      <td>システム</td>      <td>車番カメラ、QRコードをゲート前にてスキャン</td>      <td>周辺機器システム</td>      <td>スマホ</td>    </tr>    <tr>      <td>システム</td>      <td>スキャン内容を元に照合</td>      <td>バース管理</td>      <td>API</td>    </tr>    <tr>      <td>システム</td>      <td>照合結果に問わずゲートを開く</td>      <td>周辺機器システム</td>      <td>API</td>    </tr>  </tbody></table>",
+          "summary": "This image is a table, likely detailing the functions, users, processes, systems, and media involved in a logistics or transportation management system, possibly related to berth/dock scheduling (given the repeated use of \"バース\" - *bāsu*, meaning \"berth\" or \"dock\").\n\nHere is a summary of the table's structure and contents:\n\n## Table Structure\n\nThe table has five columns with the following headers (from left to right):\n\n1. **機能 (Kinō - Function):** Describes the specific action or feature.\n2. **利用者 (Riyōsha - User):** Specifies the type of user performing the function.\n3. **システム (Shisutemu - System):** Specifies the system or process involved in the function.\n4. **媒体 (Baitai - Media):** Specifies the interface or medium used (e.g., web, smartphone, API).\n\n## Summary of Contents (Key Functions and Processes)\n\nThe table outlines various functions related to delivery, user management, berth reservation, calling/paging, and gate control.\n\n### 1. Delivery and Registration Functions\n\n| Function | User | System/Process | Media |\n|---|---|---|---|\n| **配送登録 (Delivery Registration)** | 荷主 (Shipper) | 荷主配送指示 (Shipper Delivery Instruction) | SS, web |\n| **配送受領 (Delivery Acceptance)** | 運送会社・配車担当 (Transport Company/Dispatch Staff) | 指示合意 (運送会社側) (Instruction Agreement - Transport Company Side) | SS, web |\n| **運送会社登録 (Transport Company Registration)** | 運送会社 (Transport Company) | 運送会社情報 (Transport Company Information) | バース管理 (Berth Management), web |\n\n### 2. User Registration Functions\n\n| Function | User | System/Process | Media |\n|---|---|---|---|\n| **ユーザー登録(管理者) (User Registration - Administrator)** | プロパー社員(X-NETWORK) (Proper Staff - X-NETWORK) | システム管理者 (System Administrator) | バース管理 (Berth Management), web |\n| **ユーザー登録(運送業者) (User Registration - Carrier)** | 運送会社 (Transport Company) | 運送会社、ドライバー登録 (Transport Company, Driver Registration) | バース管理 (Berth Management), web |\n| **ユーザー登録(倉庫作業者) (User Registration - Warehouse Worker)** | 倉庫作業者 (Warehouse Worker) | 倉庫担当者登録 (Warehouse Staff Registration) | バース管理 (Berth Management), web |\n\n### 3. Berth Reservation (バース予約) Functions\n\nThese functions detail the process of reserving and confirming berths:\n\n| Function | User | System/Process | Media |\n|---|---|---|---|\n| **バース予約 (Berth Reservation)** | 運送会社・配車担当 (Transport Company/Dispatch Staff) | バース予約 (Berth Reservation) | SS, API |\n| **バース予約 (Berth Reservation)** | 運送会社・配車担当 (Transport Company/Dispatch Staff) | バース予約 (Berth Reservation) | バース管理 (Berth Management), web |\n| **バース予約 (Berth Reservation)** | 運送会社・配車担当, ドライバー (Transport Company/Dispatch Staff, Driver) | バース予約確定メール、SMS、アプリ通知 (Berth Reservation Confirmation Email, SMS, App Notification) | バース管理 (Berth Management), web/スマホ (web/Smartphone) |\n\n### 4. Berth Reservation Change (バース予約変更) Functions\n\n| Function | User | System/Process | Media |\n|---|---|---|---|\n| **バース予約変更 (Berth Reservation Change)** | 運送会社・配車担当 (Transport Company/Dispatch Staff) | バース予約変更 (Berth Reservation Change) | バース管理 (Berth Management), web/スマホ |\n| **バース予約変更 (Berth Reservation Change)** | ドライバー (Driver) | バース予約変更 (Berth Reservation Change) | バース管理 (Berth Management), web/スマホ |\n| **バース予約変更 (Berth Reservation Change)** | 運送会社・配車担当, ドライバー (Transport Company/Dispatch Staff, Driver) | バース予約変更メール、SMS、アプリ通知 (Berth Reservation Change Email, SMS, App Notification) | バース管理 (Berth Management), web/スマホ |\n\n### 5. Calling/Paging (呼出し) Functions\n\n| Function | User | System/Process | Media |\n|---|---|---|---|\n| **呼出し (Calling/Paging)** | ドライバー (Driver) | 周辺接近時に予約バース情報 (Reserved Berth Information upon nearby approach) | バース管理 (Berth Management), スマホ (Smartphone) |\n| **呼出し (Calling/Paging)** | ドライバー (Driver) | 予定時間呼出し (Call/Page at Scheduled Time) | バース管理 (Berth Management), スマホ (Smartphone) |\n\n### 6. Entry and Gate Control (入構・ゲート開閉) Functions\n\nThese functions describe the automated process of entering the facility and opening the gate:\n\n| Function | User | System/Process | Media |\n|---|---|---|---|\n| **入構・ゲート開閉 (Entry/Gate Opening & Closing)** | システム (System) | 車番カメラ、QRコードをゲート前にてスキャン (License Plate Camera, QR Code Scan in front of the gate) | 周辺機器システム (Peripheral Device System), スマホ (Smartphone) |\n| **入構・ゲート開閉 (Entry/Gate Opening & Closing)** | システム (System) | スキャン内容を元に照合 (Verification based on scan content) | バース管理 (Berth Management), API |\n| **入構・ゲート開閉 (Entry/Gate Opening & Closing)** | システム (System) | 照合結果に問わずゲートを開く (Open gate regardless of verification result) | 周辺機器システム (Peripheral Device System), API |\n\n## Key Takeaways\n\n* **System Focus:** The core system is **バース管理 (Berth Management)**, which handles reservations, changes, and verification.\n* **Users:** Key users include **荷主 (Shippers)**, **運送会社 (Transport Companies)**, **配車担当 (Dispatch Staff)**, **ドライバー (Drivers)**, and various **システム (System)** roles.\n* **Media:** The system utilizes a mix of interfaces: **web** (for management and registration), **スマホ (Smartphone)** (for drivers and notifications), and **API** (for system-to-system communication, especially for initial reservation and gate verification).\n* **Automation:** The gate control process involves automated steps using cameras, QR codes, and system verification (API calls)."
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.4962657392024994,
+          "bbox": [
+            3115.185791015625,
+            2148.318115234375,
+            3221.884765625,
+            2208.07861328125
+          ],
+          "page": 18,
+          "content": "18",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<table>  <thead>    <tr>      <th>機能</th>      <th>利用者</th>      <th>システム</th>      <th>媒体</th>    </tr>  </thead>  <tbody>    <tr>      <td rowspan=\"4\">バース案内指示</td>      <td rowspan=\"3\">ドライバー</td>      <td>案内指示メール、SMS、アプリ通知</td>      <td rowspan=\"3\">スマホ</td>    </tr>    <tr>      <td>正常時：バース/待機場所通知</td>    </tr>    <tr>      <td>異常時：事務所前案内</td>    </tr>    <tr>      <td>システム</td>      <td>電光掲示板に移動先の案内指示を行う</td>      <td>周辺機器システム</td>      <td>API</td>    </tr>    <tr>      <td>構内ルート案内</td>      <td>ドライバー</td>      <td>構内地図、アニメーションまたは動画による案内入荷/出荷バース位置、トイレ、電話</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>バース受付(作業開始)</td>      <td>ドライバー</td>      <td>倉庫タブレットにQRコードをかざし作業開始</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">作業進捗確認</td>      <td rowspan=\"3\">ドライバー</td>      <td>作業予定終了時間事前メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>アプリから「順調」「延長+延長時間」を選択</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>※アプリ登録していない場合、倉庫作業員に声かけ</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>作業遅延バース変更(自動)</td>      <td>システム</td>      <td>アプリで「延長」が選択された場合、システムより同バースの後続予定を自動振替</td>      <td>バース管理</td>      <td>システム</td>    </tr>    <tr>      <td>作業遅延バース変更(自動)</td>      <td>倉庫作業者</td>      <td>作業が遅延している場合、割当たっている後続予定を変更</td>      <td>バース管理</td>      <td>web/タブレット</td>    </tr>    <tr>      <td>バース受付(作業終了)</td>      <td>ドライバー</td>      <td>倉庫タブレットにQRコードをかざし作業終了</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>バース受付(倉庫設備)</td>      <td>ドライバー</td>      <td>バース作業ステータス管理用タブレット</td>      <td>バース管理</td>      <td>タブレット</td>    </tr>    <tr>      <td>ダッシュボード(拠点)</td>      <td>倉庫作業者</td>      <td>待機台数リスト、トラック別待機時間、作業遅延バース、予定消化率、残件数</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>バース管理画面</td>      <td>倉庫作業者</td>      <td>バース予約情報(縦：Googleカレンダー)/バース予約情報(横：ガントチャート)</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ダッシュボード(管理)</td>      <td>プロパー社員(X-NETWORK)</td>      <td>拠点別待機数、待機時間サマリー、残件数(当日)</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>拠点選択</td>      <td>プロパー社員(X-NETWORK)</td>      <td>ダッシュボード(管理)より詳細を参照したい場合、各拠点情報にアクセスできる。</td>      <td>バース管理</td>      <td>web</td>    </tr>  </tbody></table>",
+      "content_to_embed": "The image shows white Japanese text on a dark gray background, centered within a black frame. The text reads \"機能一覧\" (Kinō ichiran), which translates to \"Function List\" or \"Feature List.\" The characters are rendered in a bold, sans-serif typeface.\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The text \"COLD\" and \"NETWORK\" is rendered in white, sans-serif capital letters. The letter \"X\" between the two words is stylized as a bright green, continuous line forming a knot or intersection, which also extends as a circuit-like line above and below the text, connecting the words and framing the entire logo. The overall aesthetic suggests technology, connectivity, or logistics.\n<table>  <thead>    <tr>      <th>機能</th>      <th>利用者</th>      <th>システム</th>      <th>媒体</th>    </tr>  </thead>  <tbody>    <tr>      <td rowspan=\"4\">バース案内指示</td>      <td rowspan=\"3\">ドライバー</td>      <td>案内指示メール、SMS、アプリ通知</td>      <td rowspan=\"3\">スマホ</td>    </tr>    <tr>      <td>正常時：バース/待機場所通知</td>    </tr>    <tr>      <td>異常時：事務所前案内</td>    </tr>    <tr>      <td>システム</td>      <td>電光掲示板に移動先の案内指示を行う</td>      <td>周辺機器システム</td>      <td>API</td>    </tr>    <tr>      <td>構内ルート案内</td>      <td>ドライバー</td>      <td>構内地図、アニメーションまたは動画による案内入荷/出荷バース位置、トイレ、電話</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>バース受付(作業開始)</td>      <td>ドライバー</td>      <td>倉庫タブレットにQRコードをかざし作業開始</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">作業進捗確認</td>      <td rowspan=\"3\">ドライバー</td>      <td>作業予定終了時間事前メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>アプリから「順調」「延長+延長時間」を選択</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>※アプリ登録していない場合、倉庫作業員に声かけ</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>作業遅延バース変更(自動)</td>      <td>システム</td>      <td>アプリで「延長」が選択された場合、システムより同バースの後続予定を自動振替</td>      <td>バース管理</td>      <td>システム</td>    </tr>    <tr>      <td>作業遅延バース変更(自動)</td>      <td>倉庫作業者</td>      <td>作業が遅延している場合、割当たっている後続予定を変更</td>      <td>バース管理</td>      <td>web/タブレット</td>    </tr>    <tr>      <td>バース受付(作業終了)</td>      <td>ドライバー</td>      <td>倉庫タブレットにQRコードをかざし作業終了</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>バース受付(倉庫設備)</td>      <td>ドライバー</td>      <td>バース作業ステータス管理用タブレット</td>      <td>バース管理</td>      <td>タブレット</td>    </tr>    <tr>      <td>ダッシュボード(拠点)</td>      <td>倉庫作業者</td>      <td>待機台数リスト、トラック別待機時間、作業遅延バース、予定消化率、残件数</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>バース管理画面</td>      <td>倉庫作業者</td>      <td>バース予約情報(縦：Googleカレンダー)/バース予約情報(横：ガントチャート)</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ダッシュボード(管理)</td>      <td>プロパー社員(X-NETWORK)</td>      <td>拠点別待機数、待機時間サマリー、残件数(当日)</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>拠点選択</td>      <td>プロパー社員(X-NETWORK)</td>      <td>ダッシュボード(管理)より詳細を参照したい場合、各拠点情報にアクセスできる。</td>      <td>バース管理</td>      <td>web</td>    </tr>  </tbody></table>",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.8677676320075989,
+          "bbox": [
+            182.30715942382812,
+            108.20557403564453,
+            699.4176025390625,
+            218.89527893066406
+          ],
+          "page": 19,
+          "content": "",
+          "summary": "The image shows white Japanese text on a dark gray background, centered within a black frame. The text reads \"機能一覧\" (Kinō ichiran), which translates to \"Function List\" or \"Feature List.\" The characters are rendered in a bold, sans-serif typeface."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8135077357292175,
+          "bbox": [
+            2548.730712890625,
+            107.55738830566406,
+            3207.50927734375,
+            238.74075317382812
+          ],
+          "page": 19,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The text \"COLD\" and \"NETWORK\" is rendered in white, sans-serif capital letters. The letter \"X\" between the two words is stylized as a bright green, continuous line forming a knot or intersection, which also extends as a circuit-like line above and below the text, connecting the words and framing the entire logo. The overall aesthetic suggests technology, connectivity, or logistics."
+        },
+        {
+          "type": "table",
+          "confidence": 0.5512022972106934,
+          "bbox": [
+            82.89478302001953,
+            295.6844177246094,
+            3159.1376953125,
+            2223.822265625
+          ],
+          "page": 19,
+          "content": "<table>  <thead>    <tr>      <th>機能</th>      <th>利用者</th>      <th>システム</th>      <th>媒体</th>    </tr>  </thead>  <tbody>    <tr>      <td rowspan=\"4\">バース案内指示</td>      <td rowspan=\"3\">ドライバー</td>      <td>案内指示メール、SMS、アプリ通知</td>      <td rowspan=\"3\">スマホ</td>    </tr>    <tr>      <td>正常時：バース/待機場所通知</td>    </tr>    <tr>      <td>異常時：事務所前案内</td>    </tr>    <tr>      <td>システム</td>      <td>電光掲示板に移動先の案内指示を行う</td>      <td>周辺機器システム</td>      <td>API</td>    </tr>    <tr>      <td>構内ルート案内</td>      <td>ドライバー</td>      <td>構内地図、アニメーションまたは動画による案内入荷/出荷バース位置、トイレ、電話</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>バース受付(作業開始)</td>      <td>ドライバー</td>      <td>倉庫タブレットにQRコードをかざし作業開始</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td rowspan=\"3\">作業進捗確認</td>      <td rowspan=\"3\">ドライバー</td>      <td>作業予定終了時間事前メール、SMS、アプリ通知</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>アプリから「順調」「延長+延長時間」を選択</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>※アプリ登録していない場合、倉庫作業員に声かけ</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>作業遅延バース変更(自動)</td>      <td>システム</td>      <td>アプリで「延長」が選択された場合、システムより同バースの後続予定を自動振替</td>      <td>バース管理</td>      <td>システム</td>    </tr>    <tr>      <td>作業遅延バース変更(自動)</td>      <td>倉庫作業者</td>      <td>作業が遅延している場合、割当たっている後続予定を変更</td>      <td>バース管理</td>      <td>web/タブレット</td>    </tr>    <tr>      <td>バース受付(作業終了)</td>      <td>ドライバー</td>      <td>倉庫タブレットにQRコードをかざし作業終了</td>      <td>バース管理</td>      <td>スマホ</td>    </tr>    <tr>      <td>バース受付(倉庫設備)</td>      <td>ドライバー</td>      <td>バース作業ステータス管理用タブレット</td>      <td>バース管理</td>      <td>タブレット</td>    </tr>    <tr>      <td>ダッシュボード(拠点)</td>      <td>倉庫作業者</td>      <td>待機台数リスト、トラック別待機時間、作業遅延バース、予定消化率、残件数</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>バース管理画面</td>      <td>倉庫作業者</td>      <td>バース予約情報(縦：Googleカレンダー)/バース予約情報(横：ガントチャート)</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>ダッシュボード(管理)</td>      <td>プロパー社員(X-NETWORK)</td>      <td>拠点別待機数、待機時間サマリー、残件数(当日)</td>      <td>バース管理</td>      <td>web</td>    </tr>    <tr>      <td>拠点選択</td>      <td>プロパー社員(X-NETWORK)</td>      <td>ダッシュボード(管理)より詳細を参照したい場合、各拠点情報にアクセスできる。</td>      <td>バース管理</td>      <td>web</td>    </tr>  </tbody></table>",
+          "summary": "This table appears to be a functional specification or feature matrix for a system related to managing **truck berths/docks (バース, \"berth\" or \"dock\")** at a logistics facility, likely a warehouse or distribution center.\n\nThe table is structured with four main columns:\n\n1.  **機能 (Function):** The specific action or feature provided by the system.\n2.  **利用者 (User):** The type of user who utilizes this function (e.g., ドライバー - Driver, システム - System, 倉庫作業者 - Warehouse Worker, プロパー社員(X-NETWORK) - Regular Employee (X-NETWORK)).\n3.  **システム (System):** A description of the system behavior or the information provided.\n4.  **媒体 (Medium):** The device or interface used to access or perform the function (e.g., スマホ - Smartphone, API, web, web/タブレット - web/tablet, システム - System).\n\n## Summary of Contents\n\nThe functions listed cover the entire lifecycle of a truck's visit, from arrival and guidance to work completion and management oversight.\n\n### 1. Driver Functions (ドライバー)\n\nThese functions primarily use a **Smartphone (スマホ)** and interact with the **Berth Management System (バース管理)**:\n\n*   **Berth Guidance (バース案内指示):**\n    *   Receives guidance via email, SMS, or app notification.\n    *   Normal: Notifies the berth/waiting location.\n    *   Abnormal: Guides to the office.\n    *   *Note:* Also includes guidance via surrounding devices (電光掲示板 - electronic display board) if the vehicle number or QR code is missing (using API).\n*   **In-Facility Route Guidance (構内ルート案内):** Provides guidance via in-facility maps, animations, or videos, including the location of berths, restrooms, and phones.\n*   **Berth Acceptance (Work Start) (バース受付(作業開始)):** Starts work by scanning a QR code with a warehouse tablet.\n*   **Work Progress Confirmation (作業進捗確認):** Receives notifications (email, SMS, app) about the scheduled work completion time.\n*   **Work Progress Confirmation (Delay Request):** Drivers can select \"Order\" (順調) or \"Delay + Delay Time\" (延長+延長時間) via the app. If not registered via the app, they speak to a warehouse worker.\n*   **Berth Acceptance (Work End) (バース受付(作業終了)):** Ends work by scanning a QR code.\n*   **Berth Acceptance (Warehouse Equipment) (バース受付(倉庫設備)):** Uses a tablet for berth status management.\n\n### 2. System Functions (システム)\n\nThese are automated processes handled by the system itself:\n\n*   **Automatic Berth Change due to Work Delay (作業遅延バース変更(自動)):** If \"Delay\" (延長) is selected via the app, the system automatically reassigns the subsequent scheduled berth for the same truck.\n\n### 3. Warehouse Worker Functions (倉庫作業者)\n\nThese functions use **web/tablet** interfaces and focus on operational management:\n\n*   **Automatic Berth Change due to Work Delay (作業遅延バース変更(自動)):** If work is delayed, the system changes the subsequent schedule assigned to the berth. (Medium: web/tablet)\n*   **Dashboard (Hub/Base) (ダッシュボード(拠点)):** Displays waiting truck lists, waiting time per truck, delayed berths, scheduled completion rate, and remaining tasks. (Medium: web)\n*   **Berth Management Screen (バース管理画面):** Displays berth reservation information (vertical: Google Calendar style) and berth reservation information (horizontal: Gantt chart style). (Medium: web)\n\n### 4. Regular Employee (X-NETWORK) Functions (プロパー社員(X-NETWORK))\n\nThese functions are for high-level management and oversight, using a **web** interface:\n\n*   **Dashboard (Management) (ダッシュボード(管理)):** Displays waiting truck counts per hub, waiting time summary, and remaining tasks (for the day). (Medium: web)\n*   **Hub Selection (拠点選択):** Allows access to detailed information from the Management Dashboard for each hub. (Medium: web)\n\n## Conclusion\n\nThe table outlines a comprehensive digital system designed to optimize logistics operations by providing real-time guidance to drivers, automating schedule adjustments based on delays, and offering detailed operational dashboards for warehouse staff and management. The system utilizes a mix of smartphones, tablets, and web interfaces tailored to the specific needs of each user group."
+        }
+      ]
+    },
+    {
+      "content": "<h1 class=\"title\">予算/スケジュール/体制</h1>\n<p class=\"page-footer\">20</p>",
+      "content_to_embed": "予算/スケジュール/体制\n20",
+      "elements": [
+        {
+          "type": "title",
+          "confidence": 0.27647051215171814,
+          "bbox": [
+            133.0196990966797,
+            1114.1019287109375,
+            2261.527587890625,
+            1302.027587890625
+          ],
+          "page": 20,
+          "content": "予算/スケジュール/体制",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.7366647124290466,
+          "bbox": [
+            3122.978271484375,
+            2121.296875,
+            3204.77294921875,
+            2159.8056640625
+          ],
+          "page": 20,
+          "content": "20",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">スケジュールイメージ</h2>\n<h1 class=\"title\">バース管理システム 周辺機器制御システム</h1>\n<p class=\"page-footer\">21</p>",
+      "content_to_embed": "スケジュールイメージ\nThe image shows a logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between the two words is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as a line above \"COLD\" and below \"NETWORK,\" suggesting connectivity or a network structure.\nThe image shows a Gantt chart illustrating a project timeline from March (3月) to December (12月), detailing various phases of software and hardware development. Key phases include: **Requirements Definition** (要件定義) and **UI/UX Design** (UI/UX デザイン) in March/April; **Basic Design** (基本設計) from April to May; **Detailed Design** (詳細設計) from May to June; **Development/Unit Test** (開発/単体テスト) spanning June to September. Within the development phase, there are parallel tracks for **Software Design/Development** (ソフト設計/開発) and **Hardware Design/Development** (ハード設計/開発) from August to September. Subsequent phases include **Equipment Installation** (機器設置) and **Integration Test** (結合テスト) in October, followed by **Overall Test** (総合テスト) in November, and **User Test** (ユーザーテスト) in November/December. A red annotation points to the transition between Basic Design and Detailed Design, stating: **\"We will re-estimate the man-hours again at the end of the basic design.\"** (基本設計終了時点で再度工数の見積を致します。). The chart uses a dark background with bright green, yellow, and red bars to represent the tasks.\nバース管理システム 周辺機器制御システム\n21",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.4026605486869812,
+          "bbox": [
+            178.98190307617188,
+            84.51860809326172,
+            1399.2913818359375,
+            236.21621704101562
+          ],
+          "page": 21,
+          "content": "スケジュールイメージ",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8585252165794373,
+          "bbox": [
+            2547.5771484375,
+            106.98062896728516,
+            3209.9736328125,
+            241.0867919921875
+          ],
+          "page": 21,
+          "content": "",
+          "summary": "The image shows a logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between the two words is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as a line above \"COLD\" and below \"NETWORK,\" suggesting connectivity or a network structure."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.35698938369750977,
+          "bbox": [
+            139.0492706298828,
+            419.46319580078125,
+            3161.74560546875,
+            2016.4620361328125
+          ],
+          "page": 21,
+          "content": "",
+          "summary": "The image shows a Gantt chart illustrating a project timeline from March (3月) to December (12月), detailing various phases of software and hardware development. Key phases include: **Requirements Definition** (要件定義) and **UI/UX Design** (UI/UX デザイン) in March/April; **Basic Design** (基本設計) from April to May; **Detailed Design** (詳細設計) from May to June; **Development/Unit Test** (開発/単体テスト) spanning June to September. Within the development phase, there are parallel tracks for **Software Design/Development** (ソフト設計/開発) and **Hardware Design/Development** (ハード設計/開発) from August to September. Subsequent phases include **Equipment Installation** (機器設置) and **Integration Test** (結合テスト) in October, followed by **Overall Test** (総合テスト) in November, and **User Test** (ユーザーテスト) in November/December. A red annotation points to the transition between Basic Design and Detailed Design, stating: **\"We will re-estimate the man-hours again at the end of the basic design.\"** (基本設計終了時点で再度工数の見積を致します。). The chart uses a dark background with bright green, yellow, and red bars to represent the tasks."
+        },
+        {
+          "type": "title",
+          "confidence": 0.18789328634738922,
+          "bbox": [
+            1229.248291015625,
+            2116.89892578125,
+            2780.05859375,
+            2182.96923828125
+          ],
+          "page": 21,
+          "content": "バース管理システム 周辺機器制御システム",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.3899224102497101,
+          "bbox": [
+            3115.130615234375,
+            2143.75439453125,
+            3222.583740234375,
+            2211.8427734375
+          ],
+          "page": 21,
+          "content": "21",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<table>  <tr>    <td rowspan=\"4\">上流工程</td>    <td>要件定義</td>    <td>468 万</td>    <td rowspan=\"4\">1,423 万</td>  </tr>  <tr>    <td>UI/UX設計</td>    <td>450 万</td>  </tr>  <tr>    <td>基本設計</td>    <td>180 万</td>  </tr>  <tr>    <td>詳細設計</td>    <td>325 万</td>  </tr>  <tr>    <td rowspan=\"5\">下流工程</td>    <td>開発/単体テスト</td>    <td>1,850 万</td>    <td rowspan=\"5\">2,770 万</td>  </tr>  <tr>    <td>AWS環境構築<br>(ステージング・本番)</td>    <td>200 万</td>  </tr>  <tr>    <td>結合テスト</td>    <td>306 万</td>  </tr>  <tr>    <td>システムテスト</td>    <td>254 万</td>  </tr>  <tr>    <td>ユーザーテストサポート</td>    <td>160 万</td>  </tr>  <tr>    <td rowspan=\"2\">その他</td>    <td>運用マニュアル、<br>ストア申請</td>    <td>100 万</td>    <td rowspan=\"2\">652 万</td>  </tr>  <tr>    <td>管理工数<br>(報告会、各工程の質疑応答等)</td>    <td>552 万</td>  </tr></table>\n<h2 class=\"section-header\">4,845 万</h2>\n<p class=\"text\">※保守費用別</p>\n<p class=\"text\">※旅費交通費別</p>\n<p class=\"text\">開発納品後、バース管理システム(※周\n辺機器制御システムの一部を除く)の全\nての権利は、X-NETWORK株式会社に\n帰属します。また、同システムを使用し\nてX-NETWORK社が外販を行う場合、\n開発会社(当社)に改修等を依頼すること\nを前提といたします。</p>\n<p class=\"page-footer\">22</p>",
+      "content_to_embed": "The image shows a horizontal banner with white Japanese text on a dark gray background, which is centered within a black frame. The text reads: **概算開発金額・バース管理システム** (Gaisan Kaihatsu Kingaku - Bāsu Kanri Shisutemu), which translates to **Estimated Development Cost - Berth Management System**. The text is bold and highly legible.\nThe image shows a logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between the two words is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as a horizontal line above \"COLD\" and below \"NETWORK,\" suggesting connectivity or a network structure.\n<table>  <tr>    <td rowspan=\"4\">上流工程</td>    <td>要件定義</td>    <td>468 万</td>    <td rowspan=\"4\">1,423 万</td>  </tr>  <tr>    <td>UI/UX設計</td>    <td>450 万</td>  </tr>  <tr>    <td>基本設計</td>    <td>180 万</td>  </tr>  <tr>    <td>詳細設計</td>    <td>325 万</td>  </tr>  <tr>    <td rowspan=\"5\">下流工程</td>    <td>開発/単体テスト</td>    <td>1,850 万</td>    <td rowspan=\"5\">2,770 万</td>  </tr>  <tr>    <td>AWS環境構築<br>(ステージング・本番)</td>    <td>200 万</td>  </tr>  <tr>    <td>結合テスト</td>    <td>306 万</td>  </tr>  <tr>    <td>システムテスト</td>    <td>254 万</td>  </tr>  <tr>    <td>ユーザーテストサポート</td>    <td>160 万</td>  </tr>  <tr>    <td rowspan=\"2\">その他</td>    <td>運用マニュアル、<br>ストア申請</td>    <td>100 万</td>    <td rowspan=\"2\">652 万</td>  </tr>  <tr>    <td>管理工数<br>(報告会、各工程の質疑応答等)</td>    <td>552 万</td>  </tr></table>\nThe image shows the Japanese text \"概算開発合計\" (Gaisan Kaihatsu Goukei) in white, bold, sans-serif font against a dark slate gray rectangular background, which is centered on a black canvas. The text translates to \"Estimated Development Total\" or \"Rough Estimate Development Total.\"\n4,845 万\n※保守費用別\n※旅費交通費別\n開発納品後、バース管理システム(※周\n辺機器制御システムの一部を除く)の全\nての権利は、X-NETWORK株式会社に\n帰属します。また、同システムを使用し\nてX-NETWORK社が外販を行う場合、\n開発会社(当社)に改修等を依頼すること\nを前提といたします。\n22",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.6669123768806458,
+          "bbox": [
+            182.48037719726562,
+            96.01315307617188,
+            2108.625732421875,
+            210.9451446533203
+          ],
+          "page": 22,
+          "content": "",
+          "summary": "The image shows a horizontal banner with white Japanese text on a dark gray background, which is centered within a black frame. The text reads: **概算開発金額・バース管理システム** (Gaisan Kaihatsu Kingaku - Bāsu Kanri Shisutemu), which translates to **Estimated Development Cost - Berth Management System**. The text is bold and highly legible."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8738234639167786,
+          "bbox": [
+            2547.672119140625,
+            107.26647186279297,
+            3209.71435546875,
+            241.4385528564453
+          ],
+          "page": 22,
+          "content": "",
+          "summary": "The image shows a logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. The \"X\" between the two words is stylized as a bright green, continuous line forming a knot or circuit-like pattern, which also extends as a horizontal line above \"COLD\" and below \"NETWORK,\" suggesting connectivity or a network structure."
+        },
+        {
+          "type": "table",
+          "confidence": 0.7769619226455688,
+          "bbox": [
+            147.83340454101562,
+            359.6943054199219,
+            2117.939208984375,
+            2138.956298828125
+          ],
+          "page": 22,
+          "content": "<table>  <tr>    <td rowspan=\"4\">上流工程</td>    <td>要件定義</td>    <td>468 万</td>    <td rowspan=\"4\">1,423 万</td>  </tr>  <tr>    <td>UI/UX設計</td>    <td>450 万</td>  </tr>  <tr>    <td>基本設計</td>    <td>180 万</td>  </tr>  <tr>    <td>詳細設計</td>    <td>325 万</td>  </tr>  <tr>    <td rowspan=\"5\">下流工程</td>    <td>開発/単体テスト</td>    <td>1,850 万</td>    <td rowspan=\"5\">2,770 万</td>  </tr>  <tr>    <td>AWS環境構築<br>(ステージング・本番)</td>    <td>200 万</td>  </tr>  <tr>    <td>結合テスト</td>    <td>306 万</td>  </tr>  <tr>    <td>システムテスト</td>    <td>254 万</td>  </tr>  <tr>    <td>ユーザーテストサポート</td>    <td>160 万</td>  </tr>  <tr>    <td rowspan=\"2\">その他</td>    <td>運用マニュアル、<br>ストア申請</td>    <td>100 万</td>    <td rowspan=\"2\">652 万</td>  </tr>  <tr>    <td>管理工数<br>(報告会、各工程の質疑応答等)</td>    <td>552 万</td>  </tr></table>",
+          "summary": "This image displays a table outlining the estimated costs (likely in man-hours or monetary units, indicated by \"万\" - ten thousand) for different phases of a software development project. The project is broken down into three main categories: **上流工程 (Upstream Process)**, **下流工程 (Downstream Process)**, and **その他 (Other)**.\n\nThe costs are presented in two columns: individual task costs and subtotals for each main category.\n\nHere is a summary of the table's contents and structure:\n\n---\n\n### Table Structure and Content\n\nThe table is divided into three main sections, each with a subtotal:\n\n#### 1. 上流工程 (Upstream Process)\n\nThis section covers the initial planning and design phases.\n\n| Task (Japanese) | Task (English Translation) | Cost (万) | Subtotal (万) |\n| :--- | :--- | :--- | :--- |\n| 要件定義 | Requirements Definition | 468 | **1,423** |\n| UI/UX設計 | UI/UX Design | 450 | |\n| 基本設計 | Basic Design | 180 | |\n| 詳細設計 | Detailed Design | 325 | |\n\n*   **Subtotal for Upstream Process:** 1,423 万\n\n#### 2. 下流工程 (Downstream Process)\n\nThis section covers the implementation, testing, and infrastructure setup phases.\n\n| Task (Japanese) | Task (English Translation) | Cost (万) | Subtotal (万) |\n| :--- | :--- | :--- | :--- |\n| 開発/単体テスト | Development / Unit Testing | 1,850 | **2,770** |\n| AWS環境構築 (ステージング・本番) | AWS Environment Setup (Staging & Production) | 200 | |\n| 結合テスト | Integration Testing | 306 | |\n| システムテスト | System Testing | 254 | |\n| ユーザーテストサポート | User Test Support | 160 | |\n\n*   **Subtotal for Downstream Process:** 2,770 万\n\n#### 3. その他 (Other)\n\nThis section covers documentation, application submission, and general management overhead.\n\n| Task (Japanese) | Task (English Translation) | Cost (万) | Subtotal (万) |\n| :--- | :--- | :--- | :--- |\n| 運用マニュアル、ストア申請 | Operation Manual, Store Application | 100 | **652** |\n| 管理工数 (報告会、各工程の質疑応答等) | Management Man-hours (Reporting meetings, Q&A for each process, etc.) | 552 | |\n\n*   **Subtotal for Other:** 652 万\n\n---\n\n### Key Observations\n\n1.  **Cost Unit:** The costs are consistently measured in \"万\" (ten thousand).\n2.  **Highest Cost Phase:** The **Downstream Process (2,770 万)** is the most expensive phase, primarily driven by **Development / Unit Testing (1,850 万)**.\n3.  **Lowest Cost Phase:** The **Other (652 万)** phase is the least expensive.\n4.  **Total Cost (Implied):** The total estimated cost for the entire project would be the sum of the three subtotals: $1,423 + 2,770 + 652 = 4,845$ 万."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.7976600527763367,
+          "bbox": [
+            2383.2900390625,
+            673.7625122070312,
+            3032.017578125,
+            771.4194946289062
+          ],
+          "page": 22,
+          "content": "",
+          "summary": "The image shows the Japanese text \"概算開発合計\" (Gaisan Kaihatsu Goukei) in white, bold, sans-serif font against a dark slate gray rectangular background, which is centered on a black canvas. The text translates to \"Estimated Development Total\" or \"Rough Estimate Development Total.\""
+        },
+        {
+          "type": "section-header",
+          "confidence": 0.19608783721923828,
+          "bbox": [
+            2458.756103515625,
+            874.2299194335938,
+            3031.845458984375,
+            1019.3865356445312
+          ],
+          "page": 22,
+          "content": "4,845 万",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.22418418526649475,
+          "bbox": [
+            2683.627685546875,
+            1052.4847412109375,
+            2971.905517578125,
+            1093.0135498046875
+          ],
+          "page": 22,
+          "content": "※保守費用別",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.17045660316944122,
+          "bbox": [
+            2682.27294921875,
+            1127.8238525390625,
+            3012.72021484375,
+            1165.046142578125
+          ],
+          "page": 22,
+          "content": "※旅費交通費別",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.9298155307769775,
+          "bbox": [
+            2365.58203125,
+            1301.335693359375,
+            3085.04541015625,
+            1743.572265625
+          ],
+          "page": 22,
+          "content": "開発納品後、バース管理システム(※周\n辺機器制御システムの一部を除く)の全\nての権利は、X-NETWORK株式会社に\n帰属します。また、同システムを使用し\nてX-NETWORK社が外販を行う場合、\n開発会社(当社)に改修等を依頼すること\nを前提といたします。",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.6148127913475037,
+          "bbox": [
+            3114.67578125,
+            2148.0009765625,
+            3222.9130859375,
+            2209.73974609375
+          ],
+          "page": 22,
+          "content": "22",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<table>  <thead>    <tr>      <td colspan=\"2\"></td>      <th colspan=\"2\">1拠点目</th>      <th colspan=\"2\">2拠点目</th>    </tr>  </thead>  <tbody>    <tr>      <th rowspan=\"4\">開発費</th>      <td>制御ボックス(ソフトウェア)</td>      <td>210 万</td>      <td rowspan=\"4\">563.5 万</td>      <td></td>      <td rowspan=\"4\">184 万</td>    </tr>    <tr>      <td>制御ボックス(ハードウェア)</td>      <td>170 万</td>      <td>50 万</td>    </tr>    <tr>      <td>現地作業</td>      <td>110 万</td>      <td>110 万</td>    </tr>    <tr>      <td>管理</td>      <td>73.5 万</td>      <td>24 万</td>    </tr>    <tr>      <th rowspan=\"7\">機材費</th>      <td>車番取得AIカメラ ×2台</td>      <td>80 万</td>      <td rowspan=\"7\">511 万</td>      <td>80 万</td>      <td rowspan=\"7\">611 万</td>    </tr>    <tr>      <td>ゲート ×2台</td>      <td>250 万</td>      <td>250 万</td>    </tr>    <tr>      <td>QRコード読み取り機器 ×2台</td>      <td>10 万</td>      <td>10 万</td>    </tr>    <tr>      <td>電光掲示板</td>      <td>150 万</td>      <td>150 万</td>    </tr>    <tr>      <td>LTEルーター</td>      <td>4 万</td>      <td>4 万</td>    </tr>    <tr>      <td>制御ボックス</td>      <td>17 万</td>      <td>17 万</td>    </tr>    <tr>      <td>ライセンス費用(2拠点目)</td>      <td></td>      <td>100 万</td>    </tr>    <tr>      <th>LTE SIM</th>      <td>LTE SIM (1ヶ月)</td>      <td>600 円</td>      <td></td>      <td>600 円</td>      <td></td>    </tr>  </tbody></table>\n<p class=\"text\">1,074.5 万</p>\n<p class=\"text\">※保守費用別</p>\n<p class=\"text\">※旅費交通費別</p>\n<p class=\"text\">設置作業は環境確認後に別途お見\n積りさせていただく前提です。</p>\n<p class=\"page-footer\">23</p>",
+      "content_to_embed": "The image shows a horizontal banner with white Japanese text on a dark gray background. The text reads: **概算開発金額・周辺機器制御システム** (Gaisan Kaihatsu Kingaku - Shūhen Kiki Seigyo Shisutemu), which translates to \"Estimated Development Cost - Peripheral Device Control System.\" The text is bold and highly legible.\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized, bright green line forms a circuit-like design, incorporating an 'X' shape between \"COLD\" and \"NETWORK,\" and extending as an underline beneath both words. The green line appears to connect the two words, emphasizing the \"network\" concept.\n<table>  <thead>    <tr>      <td colspan=\"2\"></td>      <th colspan=\"2\">1拠点目</th>      <th colspan=\"2\">2拠点目</th>    </tr>  </thead>  <tbody>    <tr>      <th rowspan=\"4\">開発費</th>      <td>制御ボックス(ソフトウェア)</td>      <td>210 万</td>      <td rowspan=\"4\">563.5 万</td>      <td></td>      <td rowspan=\"4\">184 万</td>    </tr>    <tr>      <td>制御ボックス(ハードウェア)</td>      <td>170 万</td>      <td>50 万</td>    </tr>    <tr>      <td>現地作業</td>      <td>110 万</td>      <td>110 万</td>    </tr>    <tr>      <td>管理</td>      <td>73.5 万</td>      <td>24 万</td>    </tr>    <tr>      <th rowspan=\"7\">機材費</th>      <td>車番取得AIカメラ ×2台</td>      <td>80 万</td>      <td rowspan=\"7\">511 万</td>      <td>80 万</td>      <td rowspan=\"7\">611 万</td>    </tr>    <tr>      <td>ゲート ×2台</td>      <td>250 万</td>      <td>250 万</td>    </tr>    <tr>      <td>QRコード読み取り機器 ×2台</td>      <td>10 万</td>      <td>10 万</td>    </tr>    <tr>      <td>電光掲示板</td>      <td>150 万</td>      <td>150 万</td>    </tr>    <tr>      <td>LTEルーター</td>      <td>4 万</td>      <td>4 万</td>    </tr>    <tr>      <td>制御ボックス</td>      <td>17 万</td>      <td>17 万</td>    </tr>    <tr>      <td>ライセンス費用(2拠点目)</td>      <td></td>      <td>100 万</td>    </tr>    <tr>      <th>LTE SIM</th>      <td>LTE SIM (1ヶ月)</td>      <td>600 円</td>      <td></td>      <td>600 円</td>      <td></td>    </tr>  </tbody></table>\nThe image shows white Japanese text on a dark gray background, which is centered within a black frame. The text reads: \"概算合計(1拠点目)\" (Gaisan gōkei (1 kyoten-me)), which translates to \"Estimated Total (1st Base/Location)\".\n1,074.5 万\n※保守費用別\n※旅費交通費別\n設置作業は環境確認後に別途お見\n積りさせていただく前提です。\n23",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.5136227011680603,
+          "bbox": [
+            180.81211853027344,
+            93.86603546142578,
+            2223.991943359375,
+            213.1720733642578
+          ],
+          "page": 23,
+          "content": "",
+          "summary": "The image shows a horizontal banner with white Japanese text on a dark gray background. The text reads: **概算開発金額・周辺機器制御システム** (Gaisan Kaihatsu Kingaku - Shūhen Kiki Seigyo Shisutemu), which translates to \"Estimated Development Cost - Peripheral Device Control System.\" The text is bold and highly legible."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8559809923171997,
+          "bbox": [
+            2547.40380859375,
+            107.12830352783203,
+            3209.61279296875,
+            241.79966735839844
+          ],
+          "page": 23,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized, bright green line forms a circuit-like design, incorporating an 'X' shape between \"COLD\" and \"NETWORK,\" and extending as an underline beneath both words. The green line appears to connect the two words, emphasizing the \"network\" concept."
+        },
+        {
+          "type": "table",
+          "confidence": 0.7526018619537354,
+          "bbox": [
+            50.80298614501953,
+            318.7388610839844,
+            2435.35888671875,
+            2100.8779296875
+          ],
+          "page": 23,
+          "content": "<table>  <thead>    <tr>      <td colspan=\"2\"></td>      <th colspan=\"2\">1拠点目</th>      <th colspan=\"2\">2拠点目</th>    </tr>  </thead>  <tbody>    <tr>      <th rowspan=\"4\">開発費</th>      <td>制御ボックス(ソフトウェア)</td>      <td>210 万</td>      <td rowspan=\"4\">563.5 万</td>      <td></td>      <td rowspan=\"4\">184 万</td>    </tr>    <tr>      <td>制御ボックス(ハードウェア)</td>      <td>170 万</td>      <td>50 万</td>    </tr>    <tr>      <td>現地作業</td>      <td>110 万</td>      <td>110 万</td>    </tr>    <tr>      <td>管理</td>      <td>73.5 万</td>      <td>24 万</td>    </tr>    <tr>      <th rowspan=\"7\">機材費</th>      <td>車番取得AIカメラ ×2台</td>      <td>80 万</td>      <td rowspan=\"7\">511 万</td>      <td>80 万</td>      <td rowspan=\"7\">611 万</td>    </tr>    <tr>      <td>ゲート ×2台</td>      <td>250 万</td>      <td>250 万</td>    </tr>    <tr>      <td>QRコード読み取り機器 ×2台</td>      <td>10 万</td>      <td>10 万</td>    </tr>    <tr>      <td>電光掲示板</td>      <td>150 万</td>      <td>150 万</td>    </tr>    <tr>      <td>LTEルーター</td>      <td>4 万</td>      <td>4 万</td>    </tr>    <tr>      <td>制御ボックス</td>      <td>17 万</td>      <td>17 万</td>    </tr>    <tr>      <td>ライセンス費用(2拠点目)</td>      <td></td>      <td>100 万</td>    </tr>    <tr>      <th>LTE SIM</th>      <td>LTE SIM (1ヶ月)</td>      <td>600 円</td>      <td></td>      <td>600 円</td>      <td></td>    </tr>  </tbody></table>",
+          "summary": "This image presents a cost breakdown table, likely for a project involving two different locations or phases (\"1拠点目\" and \"2拠点目\"). The costs are categorized into three main sections: **開発費 (Development Costs)**, **機材費 (Equipment Costs)**, and **LTE SIM**. The currency used is primarily **万円 (ten thousand yen)**, with the LTE SIM cost in **円 (yen)**.\n\nHere is a detailed summary of the table's structure and contents:\n\n## Table Structure\n\nThe table is divided into four columns:\n1. **Category/Item Name (Leftmost Column):** Lists the general cost category and specific items.\n2. **Item Details (Second Column):** Provides specific descriptions for the items within the categories.\n3. **1拠点目 (First Location/Phase) Costs:** Lists the costs associated with the first location/phase.\n4. **2拠点目 (Second Location/Phase) Costs:** Lists the costs associated with the second location/phase.\n\n## Content Breakdown\n\n### 1. 開発費 (Development Costs)\n\n| Item Details | 1拠点目 (First Location) | 2拠点目 (Second Location) | Total (1拠点目) | Total (2拠点目) |\n| :--- | :--- | :--- | :--- | :--- |\n| 制御ボックス (ソフトウェア) (Control Box - Software) | 210 万円 | - | **563.5 万円** | **184 万円** |\n| 制御ボックス (ハードウェア) (Control Box - Hardware) | 170 万円 | 50 万円 | | |\n| 現地作業 (On-site Work) | 110 万円 | 110 万円 | | |\n| 管理 (Management) | 73.5 万円 | 24 万円 | | |\n\n*The totals for Development Costs are 563.5 万円 for the first location and 184 万円 for the second location.*\n\n### 2. 機材費 (Equipment Costs)\n\n| Item Details | 1拠点目 (First Location) | 2拠点目 (Second Location) | Total (1拠点目) | Total (2拠点目) |\n| :--- | :--- | :--- | :--- | :--- |\n| 車番取得AIカメラ ×2台 (License Plate Recognition AI Camera x 2 units) | 80 万円 | 80 万円 | **511 万円** | **611 万円** |\n| ゲート ×2台 (Gate x 2 units) | 250 万円 | 250 万円 | | |\n| QRコード読み取り機器 ×2台 (QR Code Reader x 2 units) | 10 万円 | 10 万円 | | |\n| 電光掲示板 (Electronic Display Board) | 150 万円 | 150 万円 | | |\n| LTEルーター (LTE Router) | 4 万円 | 4 万円 | | |\n| 制御ボックス (Control Box) | 17 万円 | 17 万円 | | |\n| ライセンス費用 (2拠点目) (License Fee - 2nd Location) | - | 100 万円 | | |\n\n*The totals for Equipment Costs are 511 万円 for the first location and 611 万円 for the second location.*\n*(Note: The \"License Fee - 2nd Location\" item appears under the Equipment Costs section, but its cost is only listed in the 2拠点目 column, and the 1拠点目 column has a total that does not include this item.)*\n\n### 3. LTE SIM\n\n| Item Details | 1拠点目 (First Location) | 2拠点目 (Second Location) |\n| :--- | :--- | :--- |\n| LTE SIM (1ヶ月) (LTE SIM - 1 month) | 600 円 | 600 円 |\n\n## Summary of Totals (Excluding LTE SIM)\n\n| Category | 1拠点目 (First Location) | 2拠点目 (Second Location) |\n| :--- | :--- | :--- |\n| 開発費 (Development Costs) | 563.5 万円 | 184 万円 |\n| 機材費 (Equipment Costs) | 511 万円 | 611 万円 |\n| **Subtotal (Development + Equipment)** | **1074.5 万円** | **795 万円** |\n\nThe table clearly shows that the initial development costs are significantly higher for the first location, while the equipment costs are comparable, with the second location having a higher total equipment cost due to the inclusion of a 100 万円 license fee."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.2168564349412918,
+          "bbox": [
+            2496.37109375,
+            686.2232666015625,
+            3176.1787109375,
+            769.6187133789062
+          ],
+          "page": 23,
+          "content": "",
+          "summary": "The image shows white Japanese text on a dark gray background, which is centered within a black frame. The text reads: \"概算合計(1拠点目)\" (Gaisan gōkei (1 kyoten-me)), which translates to \"Estimated Total (1st Base/Location)\"."
+        },
+        {
+          "type": "text",
+          "confidence": 0.20222604274749756,
+          "bbox": [
+            2490.452880859375,
+            848.4135131835938,
+            3173.885498046875,
+            1006.4840087890625
+          ],
+          "page": 23,
+          "content": "1,074.5 万",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.2672770321369171,
+          "bbox": [
+            2683.75634765625,
+            1036.800048828125,
+            2972.31884765625,
+            1080.214599609375
+          ],
+          "page": 23,
+          "content": "※保守費用別",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.20815284550189972,
+          "bbox": [
+            2682.049560546875,
+            1113.3948974609375,
+            3011.9853515625,
+            1153.8714599609375
+          ],
+          "page": 23,
+          "content": "※旅費交通費別",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.7047072052955627,
+          "bbox": [
+            2518.037841796875,
+            1248.82763671875,
+            3123.742919921875,
+            1355.4462890625
+          ],
+          "page": 23,
+          "content": "設置作業は環境確認後に別途お見\n積りさせていただく前提です。",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.1738475114107132,
+          "bbox": [
+            3115.2587890625,
+            2148.31640625,
+            3222.3916015625,
+            2210.39453125
+          ],
+          "page": 23,
+          "content": "23",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<h2 class=\"section-header\">チーム構成と役割</h2>\n<p class=\"caption\">PM:高木</p>\n<p class=\"text\">2008年、インフォセンスに入社。YKK AP、ビッ\nクカメラ、HAVIなどの多様なWMS開発案件にお\nいて、PG、SE、PL、PMとして従事しました。\n2018年にスタートアップ企業へ転職し、取締役\nに抜擢。物流システム事業部を立ち上げ、事業を\n推進しました。その後、事業部ごとプラスオート\nメーション(三井物産)に吸収され、同社の初期\nメンバーおよびシステム開発責任者として、\nWES「+Hub」の開発に尽力。外部パートナー\nを含む最大32名のチームを管理しました。</p>\n<p class=\"text\">FIGグループでは、物流システムPKGやIoTサービスの受託開発を行っています。\nまた、今後は車番読み取りサービスの取り扱いも予定しており、今回の機器制御システム開発に\n適任だと考えています。</p>\n<p class=\"text\">モノフル「トラック簿」の\nUI/UXを担っていた方に依頼\n予定。プラスオートメーショ\nンの+Hubの基礎デザインに\nも貢献したフリーランスの\nUI/UXデザイナー</p>\n<p class=\"text\">案件規模次第では高木のサポ\nート役のSEを1-2名アサ\nイン予定。</p>\n<p class=\"text\">クラウドシステムを通じてロボットへの指示連携が可能なプラスオートメーションのWES「+Hub」を開発している会社をアサイン予定です。</p>\n<p class=\"page-footer\">24</p>",
+      "content_to_embed": "チーム構成と役割\nThe image shows the logo for \"COLD X NETWORK\" in white, sans-serif capital letters against a dark gray background. The \"X\" is stylized as a bright green, continuous line that forms a knot-like shape, connecting the words \"COLD\" and \"NETWORK.\" This green line also extends above the \"COLD\" and below the \"NETWORK,\" suggesting a circuit or network connection.\nThe image shows a headshot of an East Asian man with dark, slightly messy hair, wearing a light gray or off-white collared shirt with buttons visible at the neck. He is looking directly at the camera with a neutral expression against a plain, light gray background. The image is framed with black borders on the sides and a neon green line at the bottom, suggesting it might be a screenshot or part of a larger interface.\nPM:高木\n2008年、インフォセンスに入社。YKK AP、ビッ\nクカメラ、HAVIなどの多様なWMS開発案件にお\nいて、PG、SE、PL、PMとして従事しました。\n2018年にスタートアップ企業へ転職し、取締役\nに抜擢。物流システム事業部を立ち上げ、事業を\n推進しました。その後、事業部ごとプラスオート\nメーション(三井物産)に吸収され、同社の初期\nメンバーおよびシステム開発責任者として、\nWES「+Hub」の開発に尽力。外部パートナー\nを含む最大32名のチームを管理しました。\nThe image shows Japanese text displayed in a large, dark font against a light gray or white background, contained within a rounded rectangular element. The text reads \"機器制御システム\" (Kiki Seigyo System) on the top line and \"チーム\" (Team) on the bottom line, translating to \"Device Control System Team.\" The overall presentation suggests a title or label, possibly for a group or project.\nThe image shows Japanese text displayed in black font on a light gray, rounded rectangular background, which is centered against a dark gray and black background. The text reads \"バース管理システム チーム\" (Bāsu Kanri Shisutemu Chīmu), which translates to \"Base Management System Team.\" The text is split across two lines, with \"バース管理システム\" on the top line and \"チーム\" on the bottom line.\nThe image shows the logo for \"PRIMECAST,\" featuring a stylized, abstract figure composed of three colored elements on a white background within a rounded square frame. The figure consists of a green, curved shape forming the upper body and arms, an orange, curved shape forming the lower body or legs, and a small, solid yellow/orange circle representing the head. Below the graphic, the word \"PRIMECAST\" is written in black, sans-serif capital letters. The overall design suggests movement, energy, or a human figure in action.\nThe image shows a rectangular button or input field with rounded corners, featuring a bright neon green border around a white interior. The interior contains Japanese text in a dark gray font, which reads \"開発ベンダー\" (Kaihatsu Bendā), meaning \"Development Vendor.\" The button is set against a dark, almost black background.\nFIGグループでは、物流システムPKGやIoTサービスの受託開発を行っています。\nまた、今後は車番読み取りサービスの取り扱いも予定しており、今回の機器制御システム開発に\n適任だと考えています。\nモノフル「トラック簿」の\nUI/UXを担っていた方に依頼\n予定。プラスオートメーショ\nンの+Hubの基礎デザインに\nも貢献したフリーランスの\nUI/UXデザイナー\n案件規模次第では高木のサポ\nート役のSEを1-2名アサ\nイン予定。\nクラウドシステムを通じてロボットへの指示連携が可能なプラスオートメーションのWES「+Hub」を開発している会社をアサイン予定です。\n24",
+      "elements": [
+        {
+          "type": "section-header",
+          "confidence": 0.24393656849861145,
+          "bbox": [
+            179.85877990722656,
+            89.32083892822266,
+            1156.4671630859375,
+            233.87379455566406
+          ],
+          "page": 24,
+          "content": "チーム構成と役割",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8231985569000244,
+          "bbox": [
+            2548.108154296875,
+            107.3044662475586,
+            3209.156494140625,
+            240.84898376464844
+          ],
+          "page": 24,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" in white, sans-serif capital letters against a dark gray background. The \"X\" is stylized as a bright green, continuous line that forms a knot-like shape, connecting the words \"COLD\" and \"NETWORK.\" This green line also extends above the \"COLD\" and below the \"NETWORK,\" suggesting a circuit or network connection."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.846589982509613,
+          "bbox": [
+            1141.1524658203125,
+            404.5042419433594,
+            1531.3182373046875,
+            808.6117553710938
+          ],
+          "page": 24,
+          "content": "",
+          "summary": "The image shows a headshot of an East Asian man with dark, slightly messy hair, wearing a light gray or off-white collared shirt with buttons visible at the neck. He is looking directly at the camera with a neutral expression against a plain, light gray background. The image is framed with black borders on the sides and a neon green line at the bottom, suggesting it might be a screenshot or part of a larger interface."
+        },
+        {
+          "type": "caption",
+          "confidence": 0.3210657238960266,
+          "bbox": [
+            1183.236083984375,
+            842.0371704101562,
+            1489.8619384765625,
+            903.1771850585938
+          ],
+          "page": 24,
+          "content": "PM:高木",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.9324991106987,
+          "bbox": [
+            1634.352294921875,
+            297.04290771484375,
+            2506.85302734375,
+            938.656982421875
+          ],
+          "page": 24,
+          "content": "2008年、インフォセンスに入社。YKK AP、ビッ\nクカメラ、HAVIなどの多様なWMS開発案件にお\nいて、PG、SE、PL、PMとして従事しました。\n2018年にスタートアップ企業へ転職し、取締役\nに抜擢。物流システム事業部を立ち上げ、事業を\n推進しました。その後、事業部ごとプラスオート\nメーション(三井物産)に吸収され、同社の初期\nメンバーおよびシステム開発責任者として、\nWES「+Hub」の開発に尽力。外部パートナー\nを含む最大32名のチームを管理しました。",
+          "summary": ""
+        },
+        {
+          "type": "picture",
+          "confidence": 0.4467843770980835,
+          "bbox": [
+            359.4169616699219,
+            1150.0035400390625,
+            838.84716796875,
+            1267.4354248046875
+          ],
+          "page": 24,
+          "content": "",
+          "summary": "The image shows Japanese text displayed in a large, dark font against a light gray or white background, contained within a rounded rectangular element. The text reads \"機器制御システム\" (Kiki Seigyo System) on the top line and \"チーム\" (Team) on the bottom line, translating to \"Device Control System Team.\" The overall presentation suggests a title or label, possibly for a group or project."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.3552494943141937,
+          "bbox": [
+            1800.2225341796875,
+            1149.8634033203125,
+            2363.1103515625,
+            1283.693115234375
+          ],
+          "page": 24,
+          "content": "",
+          "summary": "The image shows Japanese text displayed in black font on a light gray, rounded rectangular background, which is centered against a dark gray and black background. The text reads \"バース管理システム チーム\" (Bāsu Kanri Shisutemu Chīmu), which translates to \"Base Management System Team.\" The text is split across two lines, with \"バース管理システム\" on the top line and \"チーム\" on the bottom line."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.3766465187072754,
+          "bbox": [
+            353.98907470703125,
+            1292.572021484375,
+            846.7503051757812,
+            1606.11474609375
+          ],
+          "page": 24,
+          "content": "",
+          "summary": "The image shows the logo for \"PRIMECAST,\" featuring a stylized, abstract figure composed of three colored elements on a white background within a rounded square frame. The figure consists of a green, curved shape forming the upper body and arms, an orange, curved shape forming the lower body or legs, and a small, solid yellow/orange circle representing the head. Below the graphic, the word \"PRIMECAST\" is written in black, sans-serif capital letters. The overall design suggests movement, energy, or a human figure in action."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.19680887460708618,
+          "bbox": [
+            2420.359619140625,
+            1448.6644287109375,
+            2948.745849609375,
+            1588.8897705078125
+          ],
+          "page": 24,
+          "content": "",
+          "summary": "The image shows a rectangular button or input field with rounded corners, featuring a bright neon green border around a white interior. The interior contains Japanese text in a dark gray font, which reads \"開発ベンダー\" (Kaihatsu Bendā), meaning \"Development Vendor.\" The button is set against a dark, almost black background."
+        },
+        {
+          "type": "text",
+          "confidence": 0.562414288520813,
+          "bbox": [
+            311.611572265625,
+            1683.1824951171875,
+            883.6295166015625,
+            2130.79150390625
+          ],
+          "page": 24,
+          "content": "FIGグループでは、物流システムPKGやIoTサービスの受託開発を行っています。\nまた、今後は車番読み取りサービスの取り扱いも予定しており、今回の機器制御システム開発に\n適任だと考えています。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.8744510412216187,
+          "bbox": [
+            1219.4591064453125,
+            1685.606689453125,
+            1750.584228515625,
+            2065.888916015625
+          ],
+          "page": 24,
+          "content": "モノフル「トラック簿」の\nUI/UXを担っていた方に依頼\n予定。プラスオートメーショ\nンの+Hubの基礎デザインに\nも貢献したフリーランスの\nUI/UXデザイナー",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.6731100082397461,
+          "bbox": [
+            1834.9931640625,
+            1686.3544921875,
+            2369.214111328125,
+            1859.3348388671875
+          ],
+          "page": 24,
+          "content": "案件規模次第では高木のサポ\nート役のSEを1-2名アサ\nイン予定。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.8443402051925659,
+          "bbox": [
+            2450.7939453125,
+            1686.6322021484375,
+            2986.056640625,
+            1992.7137451171875
+          ],
+          "page": 24,
+          "content": "クラウドシステムを通じてロボットへの指示連携が可能なプラスオートメーションのWES「+Hub」を開発している会社をアサイン予定です。",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.2133193165063858,
+          "bbox": [
+            3115.06005859375,
+            2146.705810546875,
+            3223.670166015625,
+            2209.13818359375
+          ],
+          "page": 24,
+          "content": "24",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "content": "<p class=\"text\">一部の車番カメラ認識ロジックおよびライセン\nス提供を除き、それ以外のすべての成果物の所\n有権はX-NETWOR社に帰属します。\n\n1拠点目は準委任契約、2拠点目からは請負契約\nを想定しています。</p>\n<p class=\"text\">バース管理システムの開発チームは、「要件定\n義」から「納品」までを対象とした準委任契約\nに基づき、X-NETWOR様と契約しています。\nプロジェクト内で発生した開発物や納品物の所\n有権は、すべてX-NETWOR様に帰属します。</p>\n<p class=\"text\">※ただし、クラウド環境 (AWS、Azure、GCP) は除きます。</p>\n<p class=\"page-footer\">25</p>",
+      "content_to_embed": "The image shows four large, white Japanese characters (Kanji) set against a dark gray background, which is framed by black borders. The characters read from left to right as 契約体系 (Keiyaku Taikei), which translates to \"Contract System\" or \"Contract Structure.\" The typography is bold and modern.\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized \"X\" in the center, connecting the two words, is formed by a bright, neon green line that loops and extends horizontally beneath the text, resembling a circuit or network path. The green line also forms a partial border or underline for the entire logo.\nThe image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The text \"COLD\" and \"NETWORK\" is in white, bold, rounded sans-serif font. The letter \"X\" between \"COLD\" and \"NETWORK\" is stylized as a bright lime green, continuous line forming an 'X' shape, which also extends as a circuit-like line underneath the words, connecting the elements and suggesting a network or infrastructure theme.\nThe image shows four white Chinese characters, 「直接契約」 (zhíjiē qìyuē), meaning \"direct contract,\" displayed against a dark gray rectangular background, which is centered on a solid black field.\nThe image shows the Japanese text \"直接契約\" (Chokusetsu Keiyaku), meaning \"Direct Contract,\" rendered in white, stylized characters against a dark gray rectangular background, which is set against a solid black field.\nThe image shows Japanese text in a dark gray font on a pale yellow, rounded rectangular background, which is set against a black background. The text reads \"機器制御システム チーム\" (Kiki Seigyo Shisutemu Chīmu), which translates to \"Equipment Control System Team.\" The text is split into two lines, with \"機器制御システム\" on the top line and \"チーム\" on the bottom line.\nThe image shows Japanese text displayed in black on a light gray rectangular background with rounded corners, set against a black frame. The text is arranged in two lines: the first line reads \"バース管理システム\" (Bāsu Kanri Shisutemu), and the second line reads \"チーム\" (Chīmu). This translates to \"Base Management System Team.\"\n一部の車番カメラ認識ロジックおよびライセン\nス提供を除き、それ以外のすべての成果物の所\n有権はX-NETWOR社に帰属します。\n\n1拠点目は準委任契約、2拠点目からは請負契約\nを想定しています。\nバース管理システムの開発チームは、「要件定\n義」から「納品」までを対象とした準委任契約\nに基づき、X-NETWOR様と契約しています。\nプロジェクト内で発生した開発物や納品物の所\n有権は、すべてX-NETWOR様に帰属します。\n※ただし、クラウド環境 (AWS、Azure、GCP) は除きます。\n25",
+      "elements": [
+        {
+          "type": "picture",
+          "confidence": 0.7401066422462463,
+          "bbox": [
+            184.17129516601562,
+            105.585693359375,
+            701.9942016601562,
+            225.1259307861328
+          ],
+          "page": 25,
+          "content": "",
+          "summary": "The image shows four large, white Japanese characters (Kanji) set against a dark gray background, which is framed by black borders. The characters read from left to right as 契約体系 (Keiyaku Taikei), which translates to \"Contract System\" or \"Contract Structure.\" The typography is bold and modern."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8848035335540771,
+          "bbox": [
+            2547.759521484375,
+            107.08224487304688,
+            3209.760498046875,
+            241.7718963623047
+          ],
+          "page": 25,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The word \"COLD\" and \"NETWORK\" are in white, sans-serif capital letters. A stylized \"X\" in the center, connecting the two words, is formed by a bright, neon green line that loops and extends horizontally beneath the text, resembling a circuit or network path. The green line also forms a partial border or underline for the entire logo."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.8079511523246765,
+          "bbox": [
+            1205.4837646484375,
+            555.6063842773438,
+            2031.1292724609375,
+            720.8776245117188
+          ],
+          "page": 25,
+          "content": "",
+          "summary": "The image shows the logo for \"COLD X NETWORK\" set against a dark gray background. The text \"COLD\" and \"NETWORK\" is in white, bold, rounded sans-serif font. The letter \"X\" between \"COLD\" and \"NETWORK\" is stylized as a bright lime green, continuous line forming an 'X' shape, which also extends as a circuit-like line underneath the words, connecting the elements and suggesting a network or infrastructure theme."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.7206667065620422,
+          "bbox": [
+            979.3181762695312,
+            802.0891723632812,
+            1202.6982421875,
+            846.5806884765625
+          ],
+          "page": 25,
+          "content": "",
+          "summary": "The image shows four white Chinese characters, 「直接契約」 (zhíjiē qìyuē), meaning \"direct contract,\" displayed against a dark gray rectangular background, which is centered on a solid black field."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.7332254648208618,
+          "bbox": [
+            2058.6591796875,
+            802.1142578125,
+            2282.58203125,
+            847.24072265625
+          ],
+          "page": 25,
+          "content": "",
+          "summary": "The image shows the Japanese text \"直接契約\" (Chokusetsu Keiyaku), meaning \"Direct Contract,\" rendered in white, stylized characters against a dark gray rectangular background, which is set against a solid black field."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.522636890411377,
+          "bbox": [
+            668.3172607421875,
+            1010.92919921875,
+            1161.0374755859375,
+            1144.9210205078125
+          ],
+          "page": 25,
+          "content": "",
+          "summary": "The image shows Japanese text in a dark gray font on a pale yellow, rounded rectangular background, which is set against a black background. The text reads \"機器制御システム チーム\" (Kiki Seigyo Shisutemu Chīmu), which translates to \"Equipment Control System Team.\" The text is split into two lines, with \"機器制御システム\" on the top line and \"チーム\" on the bottom line."
+        },
+        {
+          "type": "picture",
+          "confidence": 0.7009360790252686,
+          "bbox": [
+            2053.498046875,
+            1010.790283203125,
+            2619.97412109375,
+            1144.8414306640625
+          ],
+          "page": 25,
+          "content": "",
+          "summary": "The image shows Japanese text displayed in black on a light gray rectangular background with rounded corners, set against a black frame. The text is arranged in two lines: the first line reads \"バース管理システム\" (Bāsu Kanri Shisutemu), and the second line reads \"チーム\" (Chīmu). This translates to \"Base Management System Team.\""
+        },
+        {
+          "type": "text",
+          "confidence": 0.5052649974822998,
+          "bbox": [
+            422.6097412109375,
+            1294.000732421875,
+            1404.4676513671875,
+            1654.903076171875
+          ],
+          "page": 25,
+          "content": "一部の車番カメラ認識ロジックおよびライセン\nス提供を除き、それ以外のすべての成果物の所\n有権はX-NETWOR社に帰属します。\n\n1拠点目は準委任契約、2拠点目からは請負契約\nを想定しています。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.8020178079605103,
+          "bbox": [
+            1844.6422119140625,
+            1293.71533203125,
+            2814.692626953125,
+            1657.357177734375
+          ],
+          "page": 25,
+          "content": "バース管理システムの開発チームは、「要件定\n義」から「納品」までを対象とした準委任契約\nに基づき、X-NETWOR様と契約しています。\nプロジェクト内で発生した開発物や納品物の所\n有権は、すべてX-NETWOR様に帰属します。",
+          "summary": ""
+        },
+        {
+          "type": "text",
+          "confidence": 0.8722396492958069,
+          "bbox": [
+            1846.38818359375,
+            1767.607666015625,
+            2696.57373046875,
+            1891.9293212890625
+          ],
+          "page": 25,
+          "content": "※ただし、クラウド環境 (AWS、Azure、GCP) は除きます。",
+          "summary": ""
+        },
+        {
+          "type": "page-footer",
+          "confidence": 0.4098835587501526,
+          "bbox": [
+            3114.832763671875,
+            2146.189208984375,
+            3221.96337890625,
+            2209.16259765625
+          ],
+          "page": 25,
+          "content": "25",
+          "summary": ""
+        }
+      ]
+    }
+  ],
+  "page_sizes": [
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ],
+    [
+      3250,
+      2250
+    ]
+  ]
+}

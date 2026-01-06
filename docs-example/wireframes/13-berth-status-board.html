@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berth Status Board - Berth Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #1976d2;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header-left .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .current-time {
+            font-size: 54px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .current-date {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .zones-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .zone-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .zone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .zone-title {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .zone-stats {
+            display: flex;
+            gap: 30px;
+            font-size: 18px;
+        }
+
+        .zone-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .berths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .berth-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 280px;
+        }
+
+        .berth-card.available {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .berth-card.occupied {
+            border-color: #2196f3;
+            background: rgba(33, 150, 243, 0.1);
+        }
+
+        .berth-card.maintenance {
+            border-color: #ff9800;
+            background: rgba(255, 152, 0, 0.1);
+        }
+
+        .berth-card.completing {
+            border-color: #9c27b0;
+            background: rgba(156, 39, 176, 0.1);
+        }
+
+        .berth-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .berth-name {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .status-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.available {
+            background: #4caf50;
+            box-shadow: 0 0 20px #4caf50;
+        }
+
+        .status-indicator.occupied {
+            background: #2196f3;
+            box-shadow: 0 0 20px #2196f3;
+        }
+
+        .status-indicator.maintenance {
+            background: #ff9800;
+            box-shadow: 0 0 20px #ff9800;
+        }
+
+        .status-indicator.completing {
+            background: #9c27b0;
+            box-shadow: 0 0 20px #9c27b0;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .berth-status {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .status-available {
+            color: #4caf50;
+        }
+
+        .status-occupied {
+            color: #2196f3;
+        }
+
+        .status-maintenance {
+            color: #ff9800;
+        }
+
+        .status-completing {
+            color: #9c27b0;
+        }
+
+        .berth-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+
+        .info-label {
+            opacity: 0.7;
+        }
+
+        .info-value {
+            font-weight: 700;
+        }
+
+        .timer {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+
+        .timer.warning {
+            color: #ff9800;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% {
+                opacity: 1;
+            }
+            25%, 75% {
+                opacity: 0.5;
+            }
+        }
+
+        .empty-berth {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            opacity: 0.5;
+        }
+
+        .empty-berth .icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .legend-color {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 1400px) {
+            .berths-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-right {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .zone-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .berths-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Index</a>
+
+        <div class="header">
+            <div class="header-left">
+                <h1>🅿️ Berth Status Board</h1>
+                <p class="subtitle">Tokyo Distribution Center - Real-Time Status</p>
+            </div>
+            <div class="header-right">
+                <div class="current-time" id="currentTime">10:15:32</div>
+                <div class="current-date">Monday, November 25, 2025</div>
+            </div>
+        </div>
+
+        <div class="zones-container">
+            <!-- Zone A -->
+            <div class="zone-section">
+                <div class="zone-header">
+                    <div class="zone-title">🅰️ Zone A - Inbound</div>
+                    <div class="zone-stats">
+                        <div class="zone-stat">
+                            <span style="color: #4caf50;">●</span>
+                            <span><strong>3</strong> Available</span>
+                        </div>
+                        <div class="zone-stat">
+                            <span style="color: #2196f3;">●</span>
+                            <span><strong>4</strong> Occupied</span>
+                        </div>
+                        <div class="zone-stat">
+                            <span style="color: #ff9800;">●</span>
+                            <span><strong>1</strong> Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="berths-grid">
+                    <!-- Occupied Berth -->
+                    <div class="berth-card occupied">
+                        <div class="berth-header">
+                            <div class="berth-name">A-01</div>
+                            <div class="status-indicator occupied"></div>
+                        </div>
+                        <div class="berth-status status-occupied">🔄 Work In Progress</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Vehicle:</span>
+                                <span class="info-value">Tokyo 300 あ 12-34</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Driver:</span>
+                                <span class="info-value">Yamada Taro</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Cargo:</span>
+                                <span class="info-value">12 Pallets</span>
+                            </div>
+                            <div class="timer">18:45</div>
+                            <div class="info-row">
+                                <span class="info-label">Started:</span>
+                                <span class="info-value">09:56 AM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Berth -->
+                    <div class="berth-card available">
+                        <div class="berth-header">
+                            <div class="berth-name">A-02</div>
+                            <div class="status-indicator available"></div>
+                        </div>
+                        <div class="berth-status status-available">✓ Available</div>
+                        <div class="empty-berth">
+                            <div class="icon">🅿️</div>
+                            <div>Ready for assignment</div>
+                        </div>
+                    </div>
+
+                    <!-- Occupied Berth -->
+                    <div class="berth-card occupied">
+                        <div class="berth-header">
+                            <div class="berth-name">A-03</div>
+                            <div class="status-indicator occupied"></div>
+                        </div>
+                        <div class="berth-status status-occupied">🔄 Work In Progress</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Vehicle:</span>
+                                <span class="info-value">Yokohama 500 か 67-89</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Driver:</span>
+                                <span class="info-value">Sato Hanako</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Cargo:</span>
+                                <span class="info-value">8 Pallets</span>
+                            </div>
+                            <div class="timer">12:20</div>
+                            <div class="info-row">
+                                <span class="info-label">Started:</span>
+                                <span class="info-value">10:03 AM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completing Berth -->
+                    <div class="berth-card completing">
+                        <div class="berth-header">
+                            <div class="berth-name">A-04</div>
+                            <div class="status-indicator completing"></div>
+                        </div>
+                        <div class="berth-status status-completing">✅ Completing</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Vehicle:</span>
+                                <span class="info-value">Osaka 300 さ 11-22</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Driver:</span>
+                                <span class="info-value">Tanaka Ichiro</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Cargo:</span>
+                                <span class="info-value">15 Pallets</span>
+                            </div>
+                            <div class="timer">28:15</div>
+                            <div class="info-row">
+                                <span class="info-label">Final checks in progress</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Maintenance -->
+                    <div class="berth-card maintenance">
+                        <div class="berth-header">
+                            <div class="berth-name">A-05</div>
+                            <div class="status-indicator maintenance"></div>
+                        </div>
+                        <div class="berth-status status-maintenance">⚙️ Maintenance</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Reason:</span>
+                                <span class="info-value">Equipment repair</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Technician:</span>
+                                <span class="info-value">M. Watanabe</span>
+                            </div>
+                            <div class="timer">01:15:00</div>
+                            <div class="info-row">
+                                <span class="info-label">Est. available:</span>
+                                <span class="info-value">11:30 AM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Berths -->
+                    <div class="berth-card available">
+                        <div class="berth-header">
+                            <div class="berth-name">A-06</div>
+                            <div class="status-indicator available"></div>
+                        </div>
+                        <div class="berth-status status-available">✓ Available</div>
+                        <div class="empty-berth">
+                            <div class="icon">🅿️</div>
+                            <div>Ready for assignment</div>
+                        </div>
+                    </div>
+
+                    <div class="berth-card available">
+                        <div class="berth-header">
+                            <div class="berth-name">A-07</div>
+                            <div class="status-indicator available"></div>
+                        </div>
+                        <div class="berth-status status-available">✓ Available</div>
+                        <div class="empty-berth">
+                            <div class="icon">🅿️</div>
+                            <div>Ready for assignment</div>
+                        </div>
+                    </div>
+
+                    <!-- Occupied -->
+                    <div class="berth-card occupied">
+                        <div class="berth-header">
+                            <div class="berth-name">A-08</div>
+                            <div class="status-indicator occupied"></div>
+                        </div>
+                        <div class="berth-status status-occupied">🔄 Work In Progress</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Vehicle:</span>
+                                <span class="info-value">Saitama 400 た 33-44</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Driver:</span>
+                                <span class="info-value">Suzuki Kenji</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Cargo:</span>
+                                <span class="info-value">20 Pallets</span>
+                            </div>
+                            <div class="timer warning">35:40</div>
+                            <div class="info-row">
+                                <span class="info-label">⚠️ Exceeding est. time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone B -->
+            <div class="zone-section">
+                <div class="zone-header">
+                    <div class="zone-title">🅱️ Zone B - Outbound</div>
+                    <div class="zone-stats">
+                        <div class="zone-stat">
+                            <span style="color: #4caf50;">●</span>
+                            <span><strong>4</strong> Available</span>
+                        </div>
+                        <div class="zone-stat">
+                            <span style="color: #2196f3;">●</span>
+                            <span><strong>4</strong> Occupied</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="berths-grid">
+                    <!-- Mix of occupied and available berths for Zone B -->
+                    <div class="berth-card occupied">
+                        <div class="berth-header">
+                            <div class="berth-name">B-10</div>
+                            <div class="status-indicator occupied"></div>
+                        </div>
+                        <div class="berth-status status-occupied">🔄 Loading</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Vehicle:</span>
+                                <span class="info-value">Nagoya 500 な 55-66</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Driver:</span>
+                                <span class="info-value">Watanabe Yuki</span>
+                            </div>
+                            <div class="timer">22:10</div>
+                        </div>
+                    </div>
+
+                    <div class="berth-card available">
+                        <div class="berth-header">
+                            <div class="berth-name">B-11</div>
+                            <div class="status-indicator available"></div>
+                        </div>
+                        <div class="berth-status status-available">✓ Available</div>
+                        <div class="empty-berth">
+                            <div class="icon">🅿️</div>
+                            <div>Ready for assignment</div>
+                        </div>
+                    </div>
+
+                    <div class="berth-card occupied">
+                        <div class="berth-header">
+                            <div class="berth-name">B-12</div>
+                            <div class="status-indicator occupied"></div>
+                        </div>
+                        <div class="berth-status status-occupied">🔄 Loading</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Vehicle:</span>
+                                <span class="info-value">Chiba 300 は 77-88</span>
+                            </div>
+                            <div class="timer">15:30</div>
+                        </div>
+                    </div>
+
+                    <div class="berth-card available">
+                        <div class="berth-header">
+                            <div class="berth-name">B-13</div>
+                            <div class="status-indicator available"></div>
+                        </div>
+                        <div class="berth-status status-available">✓ Available</div>
+                        <div class="empty-berth">
+                            <div class="icon">🅿️</div>
+                            <div>Ready for assignment</div>
+                        </div>
+                    </div>
+
+                    <div class="berth-card occupied">
+                        <div class="berth-header">
+                            <div class="berth-name">B-14</div>
+                            <div class="status-indicator occupied"></div>
+                        </div>
+                        <div class="berth-status status-occupied">🔄 Loading</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Vehicle:</span>
+                                <span class="info-value">Kyoto 400 ま 99-00</span>
+                            </div>
+                            <div class="timer">19:45</div>
+                        </div>
+                    </div>
+
+                    <div class="berth-card available">
+                        <div class="berth-header">
+                            <div class="berth-name">B-15</div>
+                            <div class="status-indicator available"></div>
+                        </div>
+                        <div class="berth-status status-available">✓ Available</div>
+                        <div class="empty-berth">
+                            <div class="icon">🅿️</div>
+                            <div>Ready for assignment</div>
+                        </div>
+                    </div>
+
+                    <div class="berth-card available">
+                        <div class="berth-header">
+                            <div class="berth-name">B-16</div>
+                            <div class="status-indicator available"></div>
+                        </div>
+                        <div class="berth-status status-available">✓ Available</div>
+                        <div class="empty-berth">
+                            <div class="icon">🅿️</div>
+                            <div>Ready for assignment</div>
+                        </div>
+                    </div>
+
+                    <div class="berth-card occupied">
+                        <div class="berth-header">
+                            <div class="berth-name">B-17</div>
+                            <div class="status-indicator occupied"></div>
+                        </div>
+                        <div class="berth-status status-occupied">🔄 Loading</div>
+                        <div class="berth-content">
+                            <div class="info-row">
+                                <span class="info-label">Vehicle:</span>
+                                <span class="info-value">Kanagawa 500 や 12-34</span>
+                            </div>
+                            <div class="timer">08:20</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #4caf50;"></div>
+                <span>Available</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #2196f3;"></div>
+                <span>Occupied</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #9c27b0;"></div>
+                <span>Completing</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ff9800;"></div>
+                <span>Maintenance</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+            document.getElementById('currentTime').textContent = timeStr;
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Update all timers
+        function updateTimers() {
+            document.querySelectorAll('.timer').forEach(timer => {
+                const parts = timer.textContent.split(':');
+                let minutes = parseInt(parts[0]);
+                let seconds = parseInt(parts[1]);
+
+                seconds++;
+                if (seconds >= 60) {
+                    seconds = 0;
+                    minutes++;
+                }
+
+                timer.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                // Add warning class if exceeding 30 minutes
+                if (minutes >= 30) {
+                    timer.classList.add('warning');
+                }
+            });
+        }
+
+        setInterval(updateTimers, 1000);
+
+        // Auto-refresh data every 10 seconds
+        setInterval(() => {
+            console.log('Auto-refreshing berth status...');
+            // In real app: Would fetch latest status from API
+        }, 10000);
+    </script>
+</body>
+</html>

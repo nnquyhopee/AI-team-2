@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargo Tracking Status - Berth Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #1976d2;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1a1a1a;
+        }
+
+        .search-box {
+            position: relative;
+            width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #1976d2;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 18px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .filter-group select {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1976d2;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cargo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .cargo-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cargo-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .cargo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background: #fafafa;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .cargo-id {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-staged {
+            background: #fff9c4;
+            color: #f57f17;
+        }
+
+        .status-loading {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status-ready {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-delayed {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .cargo-body {
+            padding: 25px;
+        }
+
+        .cargo-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .timeline {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .timeline-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .timeline-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot-completed {
+            background: #4caf50;
+        }
+
+        .dot-current {
+            background: #2196f3;
+            animation: pulse 2s infinite;
+        }
+
+        .dot-pending {
+            background: #e0e0e0;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(33, 150, 243, 0);
+            }
+        }
+
+        .timeline-text {
+            flex: 1;
+        }
+
+        .timeline-time {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .cargo-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #1976d2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1565c0;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+        }
+
+        @media (max-width: 1200px) {
+            .cargo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .filters {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cargo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cargo-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Index</a>
+
+        <div class="header">
+            <div class="header-top">
+                <h1>📦 Cargo Tracking Status</h1>
+                <div class="search-box">
+                    <input type="text" placeholder="Search by cargo ID, vehicle, or WMS order...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Warehouse:</label>
+                    <select>
+                        <option selected>All Warehouses</option>
+                        <option>Tokyo DC</option>
+                        <option>Osaka Hub</option>
+                        <option>Nagoya Center</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select>
+                        <option selected>All Status</option>
+                        <option>Staged</option>
+                        <option>Loading</option>
+                        <option>Ready</option>
+                        <option>Delayed</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Type:</label>
+                    <select>
+                        <option selected>All Types</option>
+                        <option>Inbound</option>
+                        <option>Outbound</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Priority:</label>
+                    <select>
+                        <option selected>All Priority</option>
+                        <option>High</option>
+                        <option>Normal</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="number">28</div>
+                <div class="label">Total Active</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">12</div>
+                <div class="label">Staged</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">8</div>
+                <div class="label">Loading</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">6</div>
+                <div class="label">Ready</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">2</div>
+                <div class="label">Delayed</div>
+            </div>
+        </div>
+
+        <div class="cargo-grid">
+            <!-- Ready Cargo -->
+            <div class="cargo-card">
+                <div class="cargo-header">
+                    <div class="cargo-id">CARGO-2025-001234</div>
+                    <span class="status-badge status-ready">✓ Ready for Pickup</span>
+                </div>
+                <div class="cargo-body">
+                    <div class="cargo-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Type</span>
+                            <span class="detail-value">📦 Inbound</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Vehicle</span>
+                            <span class="detail-value">Tokyo 300 あ 12-34</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Warehouse</span>
+                            <span class="detail-value">Tokyo DC</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Berth A-01</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quantity</span>
+                            <span class="detail-value">12 Pallets</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">WMS Order</span>
+                            <span class="detail-value">WMS-98765</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-title">📍 Tracking Timeline</div>
+                        <div class="timeline-items">
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Truck arrived at gate</div>
+                                <div class="timeline-time">09:00 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Assigned to Berth A-01</div>
+                                <div class="timeline-time">09:05 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Unloading started</div>
+                                <div class="timeline-time">09:15 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Unloading completed</div>
+                                <div class="timeline-time">09:42 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Cargo staged at A-12</div>
+                                <div class="timeline-time">09:50 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-current"></div>
+                                <div class="timeline-text"><strong>Ready for pickup</strong></div>
+                                <div class="timeline-time">10:00 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cargo-actions">
+                        <button class="btn btn-primary" onclick="viewDetails('CARGO-2025-001234')">👁️ View Details</button>
+                        <button class="btn btn-secondary" onclick="notifyWMS('CARGO-2025-001234')">📤 Notify WMS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Cargo -->
+            <div class="cargo-card">
+                <div class="cargo-header">
+                    <div class="cargo-id">CARGO-2025-001240</div>
+                    <span class="status-badge status-loading">🔄 Loading In Progress</span>
+                </div>
+                <div class="cargo-body">
+                    <div class="cargo-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Type</span>
+                            <span class="detail-value">📤 Outbound</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Vehicle</span>
+                            <span class="detail-value">Chiba 300 は 77-88</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Warehouse</span>
+                            <span class="detail-value">Tokyo DC</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Berth B-11</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quantity</span>
+                            <span class="detail-value">10 Pallets</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Progress</span>
+                            <span class="detail-value">6/10 loaded (60%)</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-title">📍 Tracking Timeline</div>
+                        <div class="timeline-items">
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">WMS order received</div>
+                                <div class="timeline-time">08:30 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Cargo staged at B-12</div>
+                                <div class="timeline-time">09:00 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Truck arrived</div>
+                                <div class="timeline-time">09:45 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-current"></div>
+                                <div class="timeline-text"><strong>Loading in progress (60%)</strong></div>
+                                <div class="timeline-time">10:05 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-pending"></div>
+                                <div class="timeline-text">Loading complete</div>
+                                <div class="timeline-time">Est. 10:25 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cargo-actions">
+                        <button class="btn btn-primary" onclick="viewDetails('CARGO-2025-001240')">👁️ View Details</button>
+                        <button class="btn btn-secondary" onclick="updateProgress('CARGO-2025-001240')">📝 Update</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staged Cargo -->
+            <div class="cargo-card">
+                <div class="cargo-header">
+                    <div class="cargo-id">CARGO-2025-001242</div>
+                    <span class="status-badge status-staged">⏳ Staged - Awaiting Truck</span>
+                </div>
+                <div class="cargo-body">
+                    <div class="cargo-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Type</span>
+                            <span class="detail-value">📤 Outbound</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Vehicle</span>
+                            <span class="detail-value">Yokohama 500 か 67-89</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Warehouse</span>
+                            <span class="detail-value">Tokyo DC</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Staging Zone C-05</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quantity</span>
+                            <span class="detail-value">8 Pallets</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Wait Time</span>
+                            <span class="detail-value">25 minutes</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-title">📍 Tracking Timeline</div>
+                        <div class="timeline-items">
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">WMS order received</div>
+                                <div class="timeline-time">09:00 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Picking completed</div>
+                                <div class="timeline-time">09:20 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-current"></div>
+                                <div class="timeline-text"><strong>Staged at C-05</strong></div>
+                                <div class="timeline-time">09:40 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-pending"></div>
+                                <div class="timeline-text">Truck arrival</div>
+                                <div class="timeline-time">Est. 11:00 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cargo-actions">
+                        <button class="btn btn-primary" onclick="viewDetails('CARGO-2025-001242')">👁️ View Details</button>
+                        <button class="btn btn-secondary" onclick="trackTruck('CARGO-2025-001242')">🚛 Track Truck</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delayed Cargo -->
+            <div class="cargo-card">
+                <div class="cargo-header">
+                    <div class="cargo-id">CARGO-2025-001235</div>
+                    <span class="status-badge status-delayed">⚠️ Delayed</span>
+                </div>
+                <div class="cargo-body">
+                    <div class="cargo-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Type</span>
+                            <span class="detail-value">📤 Outbound</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Vehicle</span>
+                            <span class="detail-value">Saitama 400 た 33-44</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Warehouse</span>
+                            <span class="detail-value">Tokyo DC</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Issue</span>
+                            <span class="detail-value" style="color: #f44336;">Cargo not staged</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Scheduled</span>
+                            <span class="detail-value">09:30 AM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Delay</span>
+                            <span class="detail-value" style="color: #f44336;">35 minutes</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-title">📍 Tracking Timeline</div>
+                        <div class="timeline-items">
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">WMS order received</div>
+                                <div class="timeline-time">08:00 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-completed"></div>
+                                <div class="timeline-text">Truck arrived (early)</div>
+                                <div class="timeline-time">09:30 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-current"></div>
+                                <div class="timeline-text" style="color: #f44336;"><strong>⚠️ Cargo not staged - WMS delay</strong></div>
+                                <div class="timeline-time">10:05 AM</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot dot-pending"></div>
+                                <div class="timeline-text">Estimated staging time</div>
+                                <div class="timeline-time">Est. 10:30 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cargo-actions">
+                        <button class="btn btn-primary" onclick="viewDetails('CARGO-2025-001235')">👁️ View Details</button>
+                        <button class="btn btn-secondary" onclick="escalateIssue('CARGO-2025-001235')" style="background: #f44336; color: white; border: none;">⚠️ Escalate</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewDetails(cargoId) {
+            alert(`📄 Viewing full details for ${cargoId}\n\nIn real app: Would show modal with complete cargo history, documents, and photos.`);
+        }
+
+        function notifyWMS(cargoId) {
+            if (confirm(`Notify WMS that cargo ${cargoId} is ready for pickup?`)) {
+                alert(`✅ WMS notified!\n\nIn real app: Would send webhook to WMS system with cargo location and status.`);
+            }
+        }
+
+        function updateProgress(cargoId) {
+            const progress = prompt(`Update progress for ${cargoId}:\n\nEnter number of pallets loaded:`);
+            if (progress) {
+                alert(`✅ Progress updated: ${progress} pallets loaded\n\nIn real app: Would update database and show real-time progress.`);
+            }
+        }
+
+        function trackTruck(cargoId) {
+            alert(`🚛 Tracking truck for ${cargoId}\n\nIn real app: Would show GPS location and ETA.`);
+        }
+
+        function escalateIssue(cargoId) {
+            const reason = prompt(`Escalate issue for ${cargoId}:\n\nEnter escalation reason:`);
+            if (reason) {
+                alert(`⚠️ Issue escalated to warehouse manager!\n\nReason: ${reason}\n\nIn real app: Would notify manager and flag for priority resolution.`);
+            }
+        }
+    </script>
+</body>
+</html>

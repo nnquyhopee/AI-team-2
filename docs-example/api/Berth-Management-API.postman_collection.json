@@ -1,0 +1,2299 @@
+{
+	"info": {
+		"_postman_id": "berth-management-api",
+		"name": "Berth Management API",
+		"description": "API collection for Berth Management System\n\n## Auto-Authentication\nThis collection includes automatic token management:\n- Auto-login on first request if no token exists\n- Auto-refresh when token expires\n- Token stored in environment variables\n\n## Setup\n1. Set `login_email` and `login_password` in environment\n2. Default: admin@tokyo-logistics.jp / Password123",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// ============================================",
+					"// AUTO-LOGIN & TOKEN REFRESH PRE-REQUEST SCRIPT",
+					"// ============================================",
+					"",
+					"const baseUrl = pm.collectionVariables.get('base_url') || 'http://localhost:3000';",
+					"const loginEmail = pm.collectionVariables.get('login_email') || 'admin@tokyo-logistics.jp';",
+					"const loginPassword = pm.collectionVariables.get('login_password') || 'Password123';",
+					"",
+					"// Skip auth for public endpoints",
+					"const currentUrl = pm.request.url.toString();",
+					"const publicEndpoints = ['/health', '/auth/login', '/auth/register', '/auth/refresh-token'];",
+					"const isPublicEndpoint = publicEndpoints.some(ep => currentUrl.includes(ep));",
+					"",
+					"if (isPublicEndpoint) {",
+					"    console.log('📌 Public endpoint - skipping auto-auth');",
+					"    return;",
+					"}",
+					"",
+					"// Check if token exists and is valid",
+					"const accessToken = pm.collectionVariables.get('access_token');",
+					"const tokenExpiry = pm.collectionVariables.get('token_expiry');",
+					"const refreshToken = pm.collectionVariables.get('refresh_token');",
+					"const now = Date.now();",
+					"",
+					"// Token is valid if exists and not expired (with 30s buffer)",
+					"const isTokenValid = accessToken && tokenExpiry && (parseInt(tokenExpiry) - 30000) > now;",
+					"",
+					"if (isTokenValid) {",
+					"    console.log('✅ Token valid, expires in ' + Math.round((parseInt(tokenExpiry) - now) / 1000) + 's');",
+					"    return;",
+					"}",
+					"",
+					"// Try refresh token first if available",
+					"if (refreshToken && accessToken) {",
+					"    console.log('🔄 Token expired, attempting refresh...');",
+					"    ",
+					"    pm.sendRequest({",
+					"        url: baseUrl + '/auth/refresh-token',",
+					"        method: 'POST',",
+					"        header: {",
+					"            'Content-Type': 'application/json'",
+					"        },",
+					"        body: {",
+					"            mode: 'raw',",
+					"            raw: JSON.stringify({ refresh_token: refreshToken })",
+					"        }",
+					"    }, function (err, response) {",
+					"        if (err || response.code !== 200) {",
+					"            console.log('⚠️ Refresh failed, will login again');",
+					"            doLogin();",
+					"        } else {",
+					"            const data = response.json();",
+					"            saveTokens(data);",
+					"            console.log('✅ Token refreshed successfully');",
+					"        }",
+					"    });",
+					"    return;",
+					"}",
+					"",
+					"// No valid token or refresh token - do fresh login",
+					"console.log('🔐 No valid token, performing auto-login...');",
+					"doLogin();",
+					"",
+					"function doLogin() {",
+					"    pm.sendRequest({",
+					"        url: baseUrl + '/auth/login',",
+					"        method: 'POST',",
+					"        header: {",
+					"            'Content-Type': 'application/json'",
+					"        },",
+					"        body: {",
+					"            mode: 'raw',",
+					"            raw: JSON.stringify({",
+					"                email: loginEmail,",
+					"                password: loginPassword",
+					"            })",
+					"        }",
+					"    }, function (err, response) {",
+					"        if (err) {",
+					"            console.error('❌ Login request failed:', err);",
+					"            return;",
+					"        }",
+					"        if (response.code !== 200) {",
+					"            console.error('❌ Login failed:', response.code, response.status);",
+					"            return;",
+					"        }",
+					"        const data = response.json();",
+					"        saveTokens(data);",
+					"        console.log('✅ Auto-login successful for:', loginEmail);",
+					"    });",
+					"}",
+					"",
+					"function saveTokens(data) {",
+					"    if (data.access_token) {",
+					"        pm.collectionVariables.set('access_token', data.access_token);",
+					"        ",
+					"        // Decode JWT to get expiry (JWT format: header.payload.signature)",
+					"        try {",
+					"            const payload = JSON.parse(atob(data.access_token.split('.')[1]));",
+					"            const expiryMs = payload.exp * 1000; // Convert to milliseconds",
+					"            pm.collectionVariables.set('token_expiry', expiryMs.toString());",
+					"            console.log('📅 Token expires at:', new Date(expiryMs).toLocaleString());",
+					"        } catch (e) {",
+					"            // Fallback: assume 15 min expiry",
+					"            const expiryMs = Date.now() + (15 * 60 * 1000);",
+					"            pm.collectionVariables.set('token_expiry', expiryMs.toString());",
+					"        }",
+					"    }",
+					"    if (data.refresh_token) {",
+					"        pm.collectionVariables.set('refresh_token', data.refresh_token);",
+					"    }",
+					"    if (data.user) {",
+					"        pm.collectionVariables.set('current_user_id', data.user.id);",
+					"        pm.collectionVariables.set('current_org_id', data.user.org_id || '');",
+					"        if (data.user.warehouse_ids && data.user.warehouse_ids.length > 0) {",
+					"            pm.collectionVariables.set('warehouse_id', data.user.warehouse_ids[0]);",
+					"        }",
+					"    }",
+					"}"
+				]
+			}
+		}
+	],
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check API health status"
+					},
+					"response": []
+				},
+				{
+					"name": "Root",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Root endpoint - API status"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    if (jsonData.access_token) {",
+									"        pm.collectionVariables.set('access_token', jsonData.access_token);",
+									"        if (jsonData.refresh_token) {",
+									"            pm.collectionVariables.set('refresh_token', jsonData.refresh_token);",
+									"        }",
+									"        // Set expiry",
+									"        try {",
+									"            const payload = JSON.parse(atob(jsonData.access_token.split('.')[1]));",
+									"            pm.collectionVariables.set('token_expiry', (payload.exp * 1000).toString());",
+									"        } catch (e) {",
+									"            pm.collectionVariables.set('token_expiry', (Date.now() + 900000).toString());",
+									"        }",
+									"        console.log('✅ Registered and tokens saved');",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"Password123\",\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"phone\": \"+84123456789\",\n  \"role\": \"driver\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user. Password must be at least 8 characters with uppercase, lowercase, and number.\n\nAvailable roles: super_admin, org_admin, warehouse_manager, staff, transport_admin, driver, shipper"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    ",
+									"    // Save access token",
+									"    if (jsonData.access_token) {",
+									"        pm.collectionVariables.set('access_token', jsonData.access_token);",
+									"        ",
+									"        // Decode JWT to get expiry",
+									"        try {",
+									"            const payload = JSON.parse(atob(jsonData.access_token.split('.')[1]));",
+									"            const expiryMs = payload.exp * 1000;",
+									"            pm.collectionVariables.set('token_expiry', expiryMs.toString());",
+									"            console.log('📅 Token expires:', new Date(expiryMs).toLocaleString());",
+									"        } catch (e) {",
+									"            // Fallback: 15 min expiry",
+									"            pm.collectionVariables.set('token_expiry', (Date.now() + 900000).toString());",
+									"        }",
+									"    }",
+									"    ",
+									"    // Save refresh token",
+									"    if (jsonData.refresh_token) {",
+									"        pm.collectionVariables.set('refresh_token', jsonData.refresh_token);",
+									"    }",
+									"    ",
+									"    // Save user info",
+									"    if (jsonData.user) {",
+									"        pm.collectionVariables.set('current_user_id', jsonData.user.id);",
+									"        pm.collectionVariables.set('current_org_id', jsonData.user.org_id || '');",
+									"        if (jsonData.user.warehouse_ids && jsonData.user.warehouse_ids.length > 0) {",
+									"            pm.collectionVariables.set('warehouse_id', jsonData.user.warehouse_ids[0]);",
+									"        }",
+									"        console.log('👤 Logged in as:', jsonData.user.email, '| Role:', jsonData.user.role);",
+									"    }",
+									"    ",
+									"    console.log('✅ Login successful - tokens saved');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{login_email}}\",\n  \"password\": \"{{login_password}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login with email and password. Returns access token and sets refresh token.\n\nTokens are automatically saved for subsequent requests."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Me",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						},
+						"description": "Get current authenticated user information. Requires Bearer token."
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    if (jsonData.access_token) {",
+									"        pm.collectionVariables.set('access_token', jsonData.access_token);",
+									"        try {",
+									"            const payload = JSON.parse(atob(jsonData.access_token.split('.')[1]));",
+									"            pm.collectionVariables.set('token_expiry', (payload.exp * 1000).toString());",
+									"        } catch (e) {",
+									"            pm.collectionVariables.set('token_expiry', (Date.now() + 900000).toString());",
+									"        }",
+									"        console.log('✅ Token refreshed');",
+									"    }",
+									"    if (jsonData.refresh_token) {",
+									"        pm.collectionVariables.set('refresh_token', jsonData.refresh_token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/refresh-token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"refresh-token"
+							]
+						},
+						"description": "Refresh access token using refresh_token."
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200 || pm.response.code === 201) {",
+									"    // Clear all tokens",
+									"    pm.collectionVariables.set('access_token', '');",
+									"    pm.collectionVariables.set('refresh_token', '');",
+									"    pm.collectionVariables.set('token_expiry', '');",
+									"    console.log('✅ Logged out - tokens cleared');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						},
+						"description": "Logout and clear all tokens."
+					},
+					"response": []
+				},
+				{
+					"name": "Clear Tokens (Utility)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Clear all auth tokens - useful for testing fresh login",
+									"pm.collectionVariables.set('access_token', '');",
+									"pm.collectionVariables.set('refresh_token', '');",
+									"pm.collectionVariables.set('token_expiry', '');",
+									"console.log('🧹 All tokens cleared');"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Utility request to clear all stored tokens. Useful for testing fresh login flow."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reservations",
+			"item": [
+				{
+					"name": "Generate Reservation Number",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"warehouseId\": \"{{warehouse_id}}\",\n  \"scheduledDate\": \"2025-12-30\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations/generate-number",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"generate-number"
+							]
+						},
+						"description": "Generate unique reservation number. Format: RES-YYYYMMDD-XXXX. Requires 'reservation:create' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Reservation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"warehouseId\": \"{{warehouse_id}}\",\n  \"scheduledDate\": \"2025-12-30\",\n  \"scheduledStartTime\": \"09:00\",\n  \"scheduledEndTime\": \"10:00\",\n  \"temperatureZone\": \"ambient\",\n  \"isEmergency\": false,\n  \"berthId\": \"{{berth_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations/validate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"validate"
+							]
+						},
+						"description": "Validate reservation against warehouse settings. Checks: time format, duration, lead time, advance booking, same-day, working hours, weekend, peak slots, temperature zone, berth availability. Requires 'reservation:create' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Conflict",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"warehouseId\": \"{{warehouse_id}}\",\n  \"scheduledDate\": \"2025-12-30\",\n  \"scheduledStartTime\": \"09:00\",\n  \"scheduledEndTime\": \"10:00\",\n  \"berthId\": \"{{berth_id}}\",\n  \"excludeReservationId\": null\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations/validate-conflict",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"validate-conflict"
+							]
+						},
+						"description": "Check if time slot conflicts with existing reservations. Use excludeReservationId when updating existing reservation. Requires 'reservation:create' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Check Emergency Slot",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"warehouseId\": \"{{warehouse_id}}\",\n  \"scheduledDate\": \"2025-12-30\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations/check-emergency-slot",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"check-emergency-slot"
+							]
+						},
+						"description": "Check if emergency slots are available for warehouse on date. Returns available: true/false. Requires 'reservation:create' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Daily Availability",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reservations/availability/daily?warehouseId={{warehouse_id}}&date=2025-12-30",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"availability",
+								"daily"
+							],
+							"query": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouse_id}}",
+									"description": "Warehouse UUID (required)"
+								},
+								{
+									"key": "date",
+									"value": "2025-12-30",
+									"description": "Date in YYYY-MM-DD format (required)"
+								},
+								{
+									"key": "temperatureZone",
+									"value": "ambient",
+									"description": "Filter by zone: ambient, chilled, frozen",
+									"disabled": true
+								},
+								{
+									"key": "berthId",
+									"value": "{{berth_id}}",
+									"description": "Filter by specific berth UUID",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get berth availability for a single day. Returns time slots per berth with availability status. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Availability Range",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reservations/availability/range?warehouseId={{warehouse_id}}&startDate=2025-12-30&endDate=2025-12-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"availability",
+								"range"
+							],
+							"query": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouse_id}}",
+									"description": "Warehouse UUID (required)"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-12-30",
+									"description": "Start date YYYY-MM-DD (required)"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-31",
+									"description": "End date YYYY-MM-DD (required)"
+								},
+								{
+									"key": "temperatureZone",
+									"value": "ambient",
+									"description": "Filter by zone: ambient, chilled, frozen",
+									"disabled": true
+								},
+								{
+									"key": "berthId",
+									"value": "{{berth_id}}",
+									"description": "Filter by specific berth UUID",
+									"disabled": true
+								},
+								{
+									"key": "includeBlocked",
+									"value": "false",
+									"description": "Include blocked/maintenance berths",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get berth availability for a date range. Returns daily availability with time slots for each berth. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Daily Schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reservations/schedule/daily?warehouseId={{warehouse_id}}&date=2025-12-30",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"schedule",
+								"daily"
+							],
+							"query": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouse_id}}",
+									"description": "Warehouse UUID (required)"
+								},
+								{
+									"key": "date",
+									"value": "2025-12-30",
+									"description": "Date in YYYY-MM-DD format (required)"
+								},
+								{
+									"key": "temperatureZone",
+									"value": "ambient",
+									"description": "Filter by zone: ambient, chilled, frozen",
+									"disabled": true
+								},
+								{
+									"key": "berthId",
+									"value": "{{berth_id}}",
+									"description": "Filter by specific berth UUID",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get daily schedule with all reservations mapped to berths. Shows reservation details including status, vehicle, driver info. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Weekly Schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reservations/schedule/weekly?warehouseId={{warehouse_id}}&startDate=2025-12-30",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"schedule",
+								"weekly"
+							],
+							"query": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouse_id}}",
+									"description": "Warehouse UUID (required)"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-12-30",
+									"description": "Week start date YYYY-MM-DD (required)"
+								},
+								{
+									"key": "weeks",
+									"value": "1",
+									"description": "Number of weeks (1-4, default: 1)",
+									"disabled": true
+								},
+								{
+									"key": "temperatureZone",
+									"value": "ambient",
+									"description": "Filter by zone: ambient, chilled, frozen",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get weekly schedule with reservations for 1-4 weeks. Includes summary with total reservations, average per day, peak day. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Check Slot Availability",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reservations/availability/check?warehouseId={{warehouse_id}}&date=2025-12-30&startTime=09:00&endTime=10:00",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"availability",
+								"check"
+							],
+							"query": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouse_id}}",
+									"description": "Warehouse UUID (required)"
+								},
+								{
+									"key": "date",
+									"value": "2025-12-30",
+									"description": "Date in YYYY-MM-DD format (required)"
+								},
+								{
+									"key": "startTime",
+									"value": "09:00",
+									"description": "Start time HH:MM (required)"
+								},
+								{
+									"key": "endTime",
+									"value": "10:00",
+									"description": "End time HH:MM (required)"
+								},
+								{
+									"key": "berthId",
+									"value": "{{berth_id}}",
+									"description": "Check specific berth (optional)",
+									"disabled": true
+								},
+								{
+									"key": "temperatureZone",
+									"value": "ambient",
+									"description": "Filter alternatives by zone",
+									"disabled": true
+								},
+								{
+									"key": "excludeReservationId",
+									"value": "",
+									"description": "Exclude reservation when editing",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Check if a specific time slot is available. Returns conflicts and alternative slots if unavailable. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Reservation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    if (jsonData && jsonData.id) {",
+									"        pm.collectionVariables.set('reservation_id', jsonData.id);",
+									"        console.log('✅ Reservation created:', jsonData.reservation_number, '| ID:', jsonData.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"scheduled_date\": \"2025-12-30\",\n  \"scheduled_start_time\": \"09:00\",\n  \"scheduled_end_time\": \"10:00\",\n  \"reservation_type\": \"inbound\",\n  \"berth_id\": \"{{berth_id}}\",\n  \"driver_id\": \"a0aa0001-a0aa-4a0a-a0aa-a0aaaaaaaaa1\",\n  \"transport_company_id\": \"ffff0001-ffff-4fff-afff-ffffffffffff\",\n  \"vehicle_plate\": \"品川 300 あ 1234\",\n  \"vehicle_type\": \"truck\",\n  \"temperature_zone\": \"ambient\",\n  \"cargo_type\": \"Electronics\",\n  \"cargo_quantity\": 500,\n  \"cargo_unit\": \"boxes\",\n  \"cargo_weight_kg\": 2500,\n  \"priority\": \"normal\",\n  \"is_emergency\": false,\n  \"notes\": \"Handle with care\",\n  \"handling_notes\": \"Fragile items - use forklift\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations"
+							]
+						},
+						"description": "Create a new reservation. Automatically generates reservation number and validates against warehouse settings. Returns created reservation with status 'pending'. Requires 'reservation:create' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "List Reservations",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reservations?warehouse_id={{warehouse_id}}&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations"
+							],
+							"query": [
+								{
+									"key": "warehouse_id",
+									"value": "{{warehouse_id}}",
+									"description": "Filter by warehouse UUID",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number (default: 1)"
+								},
+								{
+									"key": "limit",
+									"value": "20",
+									"description": "Items per page (default: 20, max: 100)"
+								},
+								{
+									"key": "sortBy",
+									"value": "scheduled_date",
+									"description": "Sort field: scheduled_date, created_at, status",
+									"disabled": true
+								},
+								{
+									"key": "sortOrder",
+									"value": "desc",
+									"description": "Sort order: asc, desc",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "Filter by status: pending, confirmed, cancelled, etc.",
+									"disabled": true
+								},
+								{
+									"key": "scheduled_date_from",
+									"value": "2025-12-30",
+									"description": "Filter from date (YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "scheduled_date_to",
+									"value": "2025-12-31",
+									"description": "Filter to date (YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "driver_id",
+									"value": "",
+									"description": "Filter by driver UUID",
+									"disabled": true
+								},
+								{
+									"key": "vehicle_plate",
+									"value": "",
+									"description": "Filter by vehicle plate",
+									"disabled": true
+								},
+								{
+									"key": "reservation_type",
+									"value": "inbound",
+									"description": "Filter by type: inbound, outbound",
+									"disabled": true
+								},
+								{
+									"key": "is_emergency",
+									"value": "false",
+									"description": "Filter emergency reservations",
+									"disabled": true
+								}
+							]
+						},
+						"description": "List reservations with filtering and pagination. Role-based filtering applies (Drivers see only their own, etc.). Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reservation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reservations/{{reservation_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"{{reservation_id}}"
+							]
+						},
+						"description": "Get reservation by ID with full details. Access control applies (Drivers can only see their own, etc.). Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Reservation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"scheduled_start_time\": \"10:00\",\n  \"scheduled_end_time\": \"11:00\",\n  \"berth_id\": \"{{berth_id}}\",\n  \"vehicle_plate\": \"品川 300 あ 1234\",\n  \"cargo_quantity\": 600,\n  \"notes\": \"Updated notes\",\n  \"handling_notes\": \"Updated handling instructions\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations/{{reservation_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"{{reservation_id}}"
+							]
+						},
+						"description": "Update reservation details. Only pending or confirmed reservations can be updated. Re-validates if time/berth changed. Requires 'reservation:update' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Reservation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reservations/{{reservation_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"{{reservation_id}}"
+							]
+						},
+						"description": "Delete reservation (soft delete - sets status to cancelled). Only pending reservations can be deleted. Requires 'reservation:update' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Reservation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    if (jsonData && jsonData.reservation_number) {",
+									"        console.log('✅ Reservation confirmed:', jsonData.reservation_number, '| Status:', jsonData.status);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"berth_id\": \"{{berth_id}}\",\n  \"internal_notes\": \"Priority shipment - confirmed by manager\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations/{{reservation_id}}/confirm",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"{{reservation_id}}",
+								"confirm"
+							]
+						},
+						"description": "Confirm reservation (pending → confirmed). Re-validates reservation and checks conflicts. Can optionally assign berth. Requires 'reservation:confirm' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Reservation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    if (jsonData && jsonData.reservation_number) {",
+									"        console.log('✅ Reservation cancelled:', jsonData.reservation_number, '| Status:', jsonData.status);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"Vehicle breakdown - cannot make scheduled time\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations/{{reservation_id}}/cancel",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"{{reservation_id}}",
+								"cancel"
+							]
+						},
+						"description": "Cancel reservation (pending/confirmed → cancelled). For confirmed reservations, must be at least 2 hours before scheduled time. Requires 'reservation:cancel' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Verify QR Code",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    if (jsonData.valid) {",
+									"        console.log('✅ QR code is valid');",
+									"    } else {",
+									"        console.log('❌ QR code verification failed:', jsonData.message);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"qrData\": {\n    \"reservationId\": \"{{reservation_id}}\",\n    \"reservationNumber\": \"WH01-20250115-0001\",\n    \"warehouseId\": \"{{warehouse_id}}\",\n    \"scheduledDate\": \"2025-01-15T00:00:00.000Z\",\n    \"generatedAt\": 1736841600000,\n    \"verificationToken\": \"abc123def456...\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/reservations/verify-qr",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reservations",
+								"verify-qr"
+							]
+						},
+						"description": "Verify QR code data integrity using HMAC signature validation. Validates that QR code data has not been tampered with. Returns valid: true/false and message.\n\n**How to get QR data:**\n1. Confirm a reservation (QR code is generated automatically)\n2. Get reservation by ID - response includes 'qr_code' field (base64 image)\n3. Decode QR code image to get JSON data\n4. Use the JSON data in this request\n\n**Security:** Uses HMAC-SHA256 with constant-time comparison to prevent timing attacks. Requires 'reservation:read' permission."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Schedule",
+			"item": [
+				{
+					"name": "Get Calendar View",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/schedule/calendar?warehouseId={{warehouse_id}}&startDate=2025-12-27&endDate=2026-01-03",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"schedule",
+								"calendar"
+							],
+							"query": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouse_id}}",
+									"description": "Warehouse ID (required)"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-12-27",
+									"description": "Start date YYYY-MM-DD (required)"
+								},
+								{
+									"key": "endDate",
+									"value": "2026-01-03",
+									"description": "End date YYYY-MM-DD (required)"
+								},
+								{
+									"key": "temperatureZone",
+									"value": "ambient",
+									"description": "Filter by temperature zone (optional)",
+									"disabled": true
+								},
+								{
+									"key": "berthId",
+									"value": "{{berth_id}}",
+									"description": "Filter by specific berth (optional)",
+									"disabled": true
+								},
+								{
+									"key": "includeBlocked",
+									"value": "true",
+									"description": "Include blocked berths (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get calendar view with date range filtering. Returns availability info grouped by date/berth. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Daily Schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/schedule/daily?warehouseId={{warehouse_id}}&date=2025-12-27",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"schedule",
+								"daily"
+							],
+							"query": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouse_id}}",
+									"description": "Warehouse ID (required)"
+								},
+								{
+									"key": "date",
+									"value": "2025-12-27",
+									"description": "Date YYYY-MM-DD (required)"
+								},
+								{
+									"key": "temperatureZone",
+									"value": "ambient",
+									"description": "Filter by temperature zone (optional)",
+									"disabled": true
+								},
+								{
+									"key": "berthId",
+									"value": "{{berth_id}}",
+									"description": "Filter by specific berth (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get daily schedule with reservations and berth availability. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Weekly Schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/schedule/weekly?warehouseId={{warehouse_id}}&startDate=2025-12-27&weeks=2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"schedule",
+								"weekly"
+							],
+							"query": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouse_id}}",
+									"description": "Warehouse ID (required)"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-12-27",
+									"description": "Start date YYYY-MM-DD (required)"
+								},
+								{
+									"key": "weeks",
+									"value": "2",
+									"description": "Number of weeks 1-4 (optional, default: 1)"
+								},
+								{
+									"key": "temperatureZone",
+									"value": "ambient",
+									"description": "Filter by temperature zone (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get weekly schedule with reservations and summary statistics. Requires 'reservation:read' permission."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Approvals",
+			"item": [
+				{
+					"name": "Create Approval Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reservation_id\": \"{{reservation_id}}\",\n  \"request_type\": \"reschedule\",\n  \"reason\": \"Driver unavailable - need to reschedule\",\n  \"requested_scheduled_date\": \"2025-12-28\",\n  \"requested_scheduled_start_time\": \"10:00:00\",\n  \"requested_scheduled_end_time\": \"11:30:00\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/approvals",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"approvals"
+							]
+						},
+						"description": "Create approval request for reservation changes. Types: reschedule, cancellation, berth_change, priority_change. Requires 'reservation:update' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Approval Requests",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/approvals?status=pending&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"approvals"
+							],
+							"query": [
+								{
+									"key": "reservation_id",
+									"value": "{{reservation_id}}",
+									"description": "Filter by reservation (optional)",
+									"disabled": true
+								},
+								{
+									"key": "request_type",
+									"value": "reschedule",
+									"description": "Filter by type: reschedule, cancellation, berth_change, priority_change (optional)",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "Filter by status: pending, approved, rejected, expired (optional)"
+								},
+								{
+									"key": "warehouse_id",
+									"value": "{{warehouse_id}}",
+									"description": "Filter by warehouse (optional)",
+									"disabled": true
+								},
+								{
+									"key": "requested_from",
+									"value": "2025-12-27",
+									"description": "Date range start YYYY-MM-DD (optional)",
+									"disabled": true
+								},
+								{
+									"key": "requested_to",
+									"value": "2025-12-31",
+									"description": "Date range end YYYY-MM-DD (optional)",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number (default: 1)"
+								},
+								{
+									"key": "limit",
+									"value": "20",
+									"description": "Items per page (default: 20)"
+								}
+							]
+						},
+						"description": "Get approval requests with filtering. Returns paginated list. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Approval Request by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/approvals/{{approval_request_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"approvals",
+								"{{approval_request_id}}"
+							]
+						},
+						"description": "Get single approval request by ID. Requires 'reservation:read' permission."
+					},
+					"response": []
+				},
+				{
+					"name": "Approve Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"resolution_notes\": \"Approved - Valid reason provided\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/approvals/{{approval_request_id}}/approve",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"approvals",
+								"{{approval_request_id}}",
+								"approve"
+							]
+						},
+						"description": "Approve approval request and apply changes to reservation. Requires 'reservation:confirm' permission (warehouse managers)."
+					},
+					"response": []
+				},
+				{
+					"name": "Reject Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"resolution_notes\": \"Rejected - Insufficient reason\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/approvals/{{approval_request_id}}/reject",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"approvals",
+								"{{approval_request_id}}",
+								"reject"
+							]
+						},
+						"description": "Reject approval request. Requires 'reservation:confirm' permission (warehouse managers)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Create User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    if (jsonData && jsonData.id) {",
+									"        pm.collectionVariables.set('user_id', jsonData.id);",
+									"        console.log('✅ User created:', jsonData.email, '| ID:', jsonData.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"staff3@tokyo-logistics.jp\",\n  \"password\": \"Password123\",\n  \"first_name\": \"Yumi\",\n  \"last_name\": \"Tanaka\",\n  \"phone\": \"+81-90-1111-0005\",\n  \"role\": \"staff\",\n  \"warehouse_ids\": [\"{{warehouse_id}}\"],\n  \"language\": \"ja\",\n  \"notification_preferences\": {\n    \"email\": true,\n    \"sms\": true\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/organizations/{{current_org_id}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"organizations",
+								"{{current_org_id}}",
+								"users"
+							]
+						},
+						"description": "Create a new user in an organization. Requires 'SuperAdmin' or 'OrgAdmin' role.\n\nRestrictions:\n- OrgAdmin cannot create SuperAdmin users\n- Warehouse IDs must belong to the target organization\n- Email must be unique\n- Password must be at least 8 characters with uppercase, lowercase, and number\n\nAvailable roles: super_admin, org_admin, warehouse_manager, staff, transport_admin, driver, shipper"
+					},
+					"response": []
+				},
+				{
+					"name": "List Users",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/organizations/{{current_org_id}}/users?page=1&limit=20&sortBy=created_at&sortOrder=desc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"organizations",
+								"{{current_org_id}}",
+								"users"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number (default: 1)"
+								},
+								{
+									"key": "limit",
+									"value": "20",
+									"description": "Items per page (default: 20, max: 100)"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search by email, first_name, or last_name",
+									"disabled": true
+								},
+								{
+									"key": "role",
+									"value": "",
+									"description": "Filter by role",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "",
+									"description": "Filter by status (active, inactive, suspended, deleted)",
+									"disabled": true
+								},
+								{
+									"key": "sortBy",
+									"value": "created_at",
+									"description": "Sort field (email, first_name, last_name, role, status, created_at, last_login_at)"
+								},
+								{
+									"key": "sortOrder",
+									"value": "desc",
+									"description": "Sort order (asc, desc)"
+								}
+							]
+						},
+						"description": "List all users in an organization with pagination and filtering. Requires 'SuperAdmin', 'OrgAdmin', or 'WarehouseManager' role.\n\nFilters:\n- search: Searches across email, first_name, last_name\n- role: Filter by specific role\n- status: Filter by status (excludes deleted by default)\n- sortBy: Sort by any field\n- sortOrder: asc or desc"
+					},
+					"response": []
+				},
+				{
+					"name": "List Users - Filter by Role",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/organizations/{{current_org_id}}/users?role=staff",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"organizations",
+								"{{current_org_id}}",
+								"users"
+							],
+							"query": [
+								{
+									"key": "role",
+									"value": "staff",
+									"description": "Filter by role (super_admin, org_admin, warehouse_manager, staff, transport_admin, driver, shipper)"
+								}
+							]
+						},
+						"description": "List users filtered by role. Requires 'SuperAdmin', 'OrgAdmin', or 'WarehouseManager' role."
+					},
+					"response": []
+				},
+				{
+					"name": "List Users - Search",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/organizations/{{current_org_id}}/users?search=tanaka",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"organizations",
+								"{{current_org_id}}",
+								"users"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "tanaka",
+									"description": "Search term (case insensitive)"
+								}
+							]
+						},
+						"description": "Search users by email, first name, or last name. Case insensitive. Requires 'SuperAdmin', 'OrgAdmin', or 'WarehouseManager' role."
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"{{user_id}}"
+							]
+						},
+						"description": "Get a single user by ID. Requires 'SuperAdmin', 'OrgAdmin', or 'WarehouseManager' role.\n\nAccess Control:\n- SuperAdmin can view any user\n- OrgAdmin/WarehouseManager can only view users in their organization"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"first_name\": \"Yumi Updated\",\n  \"last_name\": \"Tanaka Updated\",\n  \"phone\": \"+81-90-1111-0099\",\n  \"warehouse_ids\": [\"{{warehouse_id}}\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"{{user_id}}"
+							]
+						},
+						"description": "Update user details. Requires 'SuperAdmin' or 'OrgAdmin' role.\n\nUpdateable Fields:\n- email, password, phone, first_name, last_name\n- role (subject to role creation restrictions)\n- warehouse_ids (must belong to user's organization)\n- language, status, notification_preferences\n\nRestrictions:\n- Cannot change user's ID or org_id\n- Email must be unique if changed\n- Warehouse IDs must belong to the organization"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User Password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"password\": \"NewPassword123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"{{user_id}}"
+							]
+						},
+						"description": "Update user password. Requires 'SuperAdmin' or 'OrgAdmin' role.\n\nPassword must be at least 8 characters with uppercase, lowercase, and number."
+					},
+					"response": []
+				},
+				{
+					"name": "Update User Status",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"suspended\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"{{user_id}}"
+							]
+						},
+						"description": "Update user status. Requires 'SuperAdmin' or 'OrgAdmin' role.\n\nValid status values: active, inactive, suspended, deleted"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 204) {",
+									"    console.log('✅ User deleted successfully');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"{{user_id}}"
+							]
+						},
+						"description": "Soft delete a user (sets status to 'deleted'). Requires 'SuperAdmin' or 'OrgAdmin' role.\n\nRestrictions:\n- Cannot delete your own account\n- Data is preserved for audit purposes (soft delete)\n\nResponse: 204 No Content on success"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "login_email",
+			"value": "admin@tokyo-logistics.jp",
+			"type": "string"
+		},
+		{
+			"key": "login_password",
+			"value": "Password123",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refresh_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "token_expiry",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "current_user_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "current_org_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "warehouse_id",
+			"value": "aaaa1111-aaaa-4aaa-aaaa-aaaaaaaaaaaa",
+			"type": "string"
+		},
+		{
+			"key": "berth_id",
+			"value": "dddd0001-dddd-4ddd-addd-dddddddddddd",
+			"type": "string"
+		},
+		{
+			"key": "reservation_id",
+			"value": "10000001-0000-4000-a000-000000000001",
+			"type": "string",
+			"description": "Sample reservation ID from test data"
+		},
+		{
+			"key": "approval_request_id",
+			"value": "20000001-0000-4000-a000-000000000001",
+			"type": "string",
+			"description": "Sample approval request ID from test data"
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"type": "string",
+			"description": "User ID for testing user endpoints"
+		}
+	]
+}

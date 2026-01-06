@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiting Area Status - Berth Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #1a1a1a;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #1976d2;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header-left .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .current-time {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .current-date {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .stat-card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .waiting-list {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .truck-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .truck-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateX(5px);
+        }
+
+        .truck-card.priority {
+            border-color: #ff9800;
+            box-shadow: 0 0 20px rgba(255, 152, 0, 0.3);
+        }
+
+        .truck-card.priority::before {
+            content: '⭐ HIGH PRIORITY';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff9800;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .truck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .truck-plate {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .wait-time {
+            font-size: 32px;
+            font-weight: 700;
+            color: #4caf50;
+        }
+
+        .wait-time.warning {
+            color: #ff9800;
+        }
+
+        .wait-time.danger {
+            color: #f44336;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .truck-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-ready {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+
+        .badge-waiting {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+            border: 1px solid #ff9800;
+        }
+
+        .call-btn {
+            flex: 1;
+            padding: 10px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .call-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(76, 175, 80, 0.5);
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+        }
+
+        .capacity-bar {
+            margin-top: 15px;
+        }
+
+        .capacity-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50 0%, #45a049 100%);
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .progress-fill.warning {
+            background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+        }
+
+        .progress-fill.danger {
+            background: linear-gradient(90deg, #f44336 0%, #d32f2f 100%);
+        }
+
+        .activity-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #4caf50;
+        }
+
+        .activity-item.warning {
+            border-left-color: #ff9800;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-bottom: 5px;
+        }
+
+        .activity-text {
+            font-size: 14px;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .truck-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-right {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .current-time {
+                font-size: 36px;
+            }
+
+            .truck-plate {
+                font-size: 20px;
+            }
+
+            .wait-time {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Index</a>
+
+        <div class="header">
+            <div class="header-left">
+                <h1>🅿️ Waiting Area Status</h1>
+                <p class="subtitle">Tokyo Distribution Center - Live Display</p>
+            </div>
+            <div class="header-right">
+                <div class="current-time" id="currentTime">10:15:32</div>
+                <div class="current-date">Monday, November 25, 2025</div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="icon">🚛</div>
+                <div class="number" id="waitingCount">7</div>
+                <div class="label">Trucks Waiting</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">⏱️</div>
+                <div class="number" id="avgWait">12</div>
+                <div class="label">Avg Wait (min)</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">⚡</div>
+                <div class="number" id="processingCount">5</div>
+                <div class="label">In Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">✅</div>
+                <div class="number" id="completedCount">32</div>
+                <div class="label">Completed Today</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="waiting-list">
+                <div class="section-title">
+                    <span>📋</span>
+                    <span>Queue - Next to Call</span>
+                </div>
+
+                <!-- Priority Truck -->
+                <div class="truck-card priority">
+                    <div class="truck-header">
+                        <div class="truck-plate">Tokyo 300 あ 12-34</div>
+                        <div class="wait-time">5 min</div>
+                    </div>
+                    <div class="truck-info">
+                        <div class="info-item">
+                            <span class="info-label">Driver</span>
+                            <span class="info-value">Yamada Taro</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Type</span>
+                            <span class="info-value">📦 Inbound</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Berth Ready</span>
+                            <span class="info-value">B-11</span>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <span class="status-badge badge-ready">✓ Berth Ready</span>
+                        <button class="call-btn" onclick="callTruck('Tokyo 300 あ 12-34', 'B-11')">📢 Call to Berth B-11</button>
+                    </div>
+                </div>
+
+                <!-- Regular Trucks -->
+                <div class="truck-card">
+                    <div class="truck-header">
+                        <div class="truck-plate">Yokohama 500 か 67-89</div>
+                        <div class="wait-time warning">18 min</div>
+                    </div>
+                    <div class="truck-info">
+                        <div class="info-item">
+                            <span class="info-label">Driver</span>
+                            <span class="info-value">Sato Hanako</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Type</span>
+                            <span class="info-value">📤 Outbound</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Scheduled</span>
+                            <span class="info-value">09:30</span>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <span class="status-badge badge-waiting">⏳ Waiting for berth</span>
+                    </div>
+                </div>
+
+                <div class="truck-card">
+                    <div class="truck-header">
+                        <div class="truck-plate">Osaka 300 さ 11-22</div>
+                        <div class="wait-time">12 min</div>
+                    </div>
+                    <div class="truck-info">
+                        <div class="info-item">
+                            <span class="info-label">Driver</span>
+                            <span class="info-value">Tanaka Ichiro</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Type</span>
+                            <span class="info-value">📦 Inbound</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Berth Ready</span>
+                            <span class="info-value">A-05</span>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <span class="status-badge badge-ready">✓ Berth Ready</span>
+                        <button class="call-btn" onclick="callTruck('Osaka 300 さ 11-22', 'A-05')">📢 Call to Berth A-05</button>
+                    </div>
+                </div>
+
+                <div class="truck-card">
+                    <div class="truck-header">
+                        <div class="truck-plate">Saitama 400 た 33-44</div>
+                        <div class="wait-time">8 min</div>
+                    </div>
+                    <div class="truck-info">
+                        <div class="info-item">
+                            <span class="info-label">Driver</span>
+                            <span class="info-value">Suzuki Kenji</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Type</span>
+                            <span class="info-value">📦 Inbound</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Scheduled</span>
+                            <span class="info-value">10:30</span>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <span class="status-badge badge-waiting">⏳ Early arrival</span>
+                    </div>
+                </div>
+
+                <div class="truck-card">
+                    <div class="truck-header">
+                        <div class="truck-plate">Nagoya 500 な 55-66</div>
+                        <div class="wait-time warning">25 min</div>
+                    </div>
+                    <div class="truck-info">
+                        <div class="info-item">
+                            <span class="info-label">Driver</span>
+                            <span class="info-value">Watanabe Yuki</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Type</span>
+                            <span class="info-value">📤 Outbound</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Scheduled</span>
+                            <span class="info-value">09:45</span>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <span class="status-badge badge-waiting">⏳ Cargo not ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="panel-card">
+                    <div class="section-title">📊 Capacity Status</div>
+                    <div class="capacity-bar">
+                        <div class="capacity-label">
+                            <span>Waiting Area</span>
+                            <span><strong>7 / 20</strong> trucks</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 35%">35%</div>
+                        </div>
+                    </div>
+                    <div class="capacity-bar">
+                        <div class="capacity-label">
+                            <span>Active Berths</span>
+                            <span><strong>14 / 20</strong> berths</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill warning" style="width: 70%">70%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="section-title">📢 Recent Activity</div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-time">10:14 AM</div>
+                            <div class="activity-text">✓ Chiba 300 は 77-88 called to Berth C-08</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-time">10:10 AM</div>
+                            <div class="activity-text">✓ Kyoto 400 ま 99-00 completed work at B-15</div>
+                        </div>
+                        <div class="activity-item warning">
+                            <div class="activity-time">10:08 AM</div>
+                            <div class="activity-text">⚠️ Yokohama 500 か 67-89 waiting >15 min</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-time">10:05 AM</div>
+                            <div class="activity-text">✓ Osaka 300 さ 11-22 checked in</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-time">10:02 AM</div>
+                            <div class="activity-text">✓ Saitama 400 た 33-44 entered waiting area</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-time">10:00 AM</div>
+                            <div class="activity-text">✓ Kanagawa 500 や 12-34 departed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+            document.getElementById('currentTime').textContent = timeStr;
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Update wait times
+        function updateWaitTimes() {
+            document.querySelectorAll('.wait-time').forEach(elem => {
+                const currentMin = parseInt(elem.textContent);
+                elem.textContent = (currentMin + 1) + ' min';
+
+                // Update classes
+                elem.classList.remove('warning', 'danger');
+                if (currentMin + 1 > 20) {
+                    elem.classList.add('danger');
+                } else if (currentMin + 1 > 15) {
+                    elem.classList.add('warning');
+                }
+            });
+        }
+
+        setInterval(updateWaitTimes, 60000); // Every minute
+
+        function callTruck(plate, berth) {
+            if (confirm(`📢 Call truck to berth?\n\nVehicle: ${plate}\nBerth: ${berth}\n\nThis will:\n• Send SMS to driver\n• Show on LED display\n• Update berth status`)) {
+                alert(`✅ Truck called!\n\nIn real app: Would:\n• Send notification to driver\n• Update LED display: "${plate} → Berth ${berth}"\n• Mark berth as occupied\n• Start work timer`);
+
+                // Remove truck from list
+                event.target.closest('.truck-card').style.opacity = '0';
+                setTimeout(() => {
+                    event.target.closest('.truck-card').remove();
+                    document.getElementById('waitingCount').textContent =
+                        parseInt(document.getElementById('waitingCount').textContent) - 1;
+                }, 300);
+            }
+        }
+
+        // Simulate new truck arrivals
+        setInterval(() => {
+            console.log('Simulating new truck arrival...');
+            // In real app: Would poll API for new check-ins
+        }, 30000);
+    </script>
+</body>
+</html>

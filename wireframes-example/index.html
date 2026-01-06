@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berth Management Wireframes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card .meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .card .meta span {
+            font-size: 0.85rem;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 50px 0 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚛 Berth Management</h1>
+            <p>Interactive Wireframes & Prototypes - 22 Screens</p>
+        </div>
+
+        <h2 class="section-title">📱 Core User Interfaces</h2>
+        <div class="grid">
+            <a href="01-driver-mobile.html" class="card">
+                <div class="card-icon">📱</div>
+                <h2>Driver Mobile (PWA)</h2>
+                <p>QR code check-in flow for truck drivers. Mobile-optimized progressive web app.</p>
+                <span class="badge">Mobile</span>
+                <div class="meta">
+                    <span>📐 375x812px</span>
+                    <span>👤 Driver</span>
+                </div>
+            </a>
+
+            <a href="19-driver-waiting-redirect.html" class="card">
+                <div class="card-icon">⏳</div>
+                <h2>Driver Waiting Area Redirect</h2>
+                <p>Mobile screen when driver arrives early/inappropriately and is redirected to waiting area with live queue tracking.</p>
+                <span class="badge">Mobile</span>
+                <div class="meta">
+                    <span>📐 375x812px</span>
+                    <span>👤 Driver</span>
+                </div>
+            </a>
+
+            <a href="02-staff-tablet.html" class="card">
+                <div class="card-icon">📋</div>
+                <h2>Staff Tablet Dashboard</h2>
+                <p>Real-time operations dashboard for warehouse staff. Auto-refresh every 5 seconds.</p>
+                <span class="badge">Tablet</span>
+                <div class="meta">
+                    <span>📐 768-1024px</span>
+                    <span>👤 Staff</span>
+                </div>
+            </a>
+
+            <a href="03-manager-desktop.html" class="card">
+                <div class="card-icon">🖥️</div>
+                <h2>Manager Desktop Calendar</h2>
+                <p>Schedule management with calendar view, berth allocation, and bulk operations.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 >1024px</span>
+                    <span>👤 Manager</span>
+                </div>
+            </a>
+
+            <a href="04-analytics-dashboard.html" class="card">
+                <div class="card-icon">📊</div>
+                <h2>Analytics Dashboard</h2>
+                <p>Key metrics, charts, and reports. Wait time, throughput, berth utilization.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 >1024px</span>
+                    <span>👤 Manager/Admin</span>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title">📅 Reservation Flow</h2>
+        <div class="grid">
+            <a href="05-booking-form.html" class="card">
+                <div class="card-icon">📝</div>
+                <h2>Booking Form</h2>
+                <p>3-step reservation creation with date/time selection, vehicle info, and cargo details.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 800px</span>
+                    <span>👤 Driver/Transport</span>
+                </div>
+            </a>
+
+            <a href="06-reservation-confirmation.html" class="card">
+                <div class="card-icon">✅</div>
+                <h2>Reservation Confirmation</h2>
+                <p>Success page with QR code, booking details, and next steps instructions.</p>
+                <span class="badge">Mobile/Desktop</span>
+                <div class="meta">
+                    <span>📐 600px</span>
+                    <span>👤 Driver/Transport</span>
+                </div>
+            </a>
+
+            <a href="07-my-reservations.html" class="card">
+                <div class="card-icon">📋</div>
+                <h2>My Reservations List</h2>
+                <p>View all bookings with filters, search, and quick actions (edit, cancel, view QR).</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1200px</span>
+                    <span>👤 Driver/Transport</span>
+                </div>
+            </a>
+
+            <a href="08-pending-queue.html" class="card">
+                <div class="card-icon">⏳</div>
+                <h2>Pending Reservations Queue</h2>
+                <p>Staff view for approving/rejecting pending bookings with bulk actions.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1400px</span>
+                    <span>👤 Staff/Manager</span>
+                </div>
+            </a>
+
+            <a href="09-berth-assignment.html" class="card">
+                <div class="card-icon">🅿️</div>
+                <h2>Berth Assignment Interface</h2>
+                <p>Visual berth selection with auto-assignment, scoring, and conflict detection.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1400px</span>
+                    <span>👤 Staff/Manager</span>
+                </div>
+            </a>
+
+            <a href="22-approval-queue.html" class="card">
+                <div class="card-icon">📋</div>
+                <h2>Approval Queue</h2>
+                <p>Manager approval workflow for time changes, cancellations, and emergency slot requests with detailed request cards.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1400px</span>
+                    <span>👤 Manager</span>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title">⚙️ Operations Flow</h2>
+        <div class="grid">
+            <a href="10-quick-checkin.html" class="card">
+                <div class="card-icon">⚠️</div>
+                <h2>Quick Check-In Override</h2>
+                <p>Manual check-in for walk-in trucks without reservation. Requires manager approval.</p>
+                <span class="badge">Mobile/Desktop</span>
+                <div class="meta">
+                    <span>📐 600px</span>
+                    <span>👤 Staff</span>
+                </div>
+            </a>
+
+            <a href="11-checkin-history.html" class="card">
+                <div class="card-icon">📋</div>
+                <h2>Check-In History Log</h2>
+                <p>Timeline view of all check-in events with filtering by method, status, and date.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1400px</span>
+                    <span>👤 Staff/Manager</span>
+                </div>
+            </a>
+
+            <a href="12-waiting-area.html" class="card">
+                <div class="card-icon">🅿️</div>
+                <h2>Waiting Area Status</h2>
+                <p>Live display board showing trucks in queue with wait times and berth assignments.</p>
+                <span class="badge">Display Board</span>
+                <div class="meta">
+                    <span>📐 1600px</span>
+                    <span>👤 Display/Staff</span>
+                </div>
+            </a>
+
+            <a href="13-berth-status-board.html" class="card">
+                <div class="card-icon">🅿️</div>
+                <h2>Berth Status Board</h2>
+                <p>Real-time visualization of all berths by zone with live work timers.</p>
+                <span class="badge">Display Board</span>
+                <div class="meta">
+                    <span>📐 1800px</span>
+                    <span>👤 Display/Staff</span>
+                </div>
+            </a>
+
+            <a href="14-work-coordination.html" class="card">
+                <div class="card-icon">🔄</div>
+                <h2>Work Coordination Panel</h2>
+                <p>Staff coordination with work progress tracking, worker assignment, and alerts.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1600px</span>
+                    <span>👤 Staff/Manager</span>
+                </div>
+            </a>
+
+            <a href="15-worker-tasks.html" class="card">
+                <div class="card-icon">👷</div>
+                <h2>Worker Task Assignment</h2>
+                <p>Assign workers to tasks with availability tracking and performance metrics.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1600px</span>
+                    <span>👤 Manager</span>
+                </div>
+            </a>
+
+            <a href="20-outbound-loading-staff.html" class="card">
+                <div class="card-icon">📤</div>
+                <h2>Outbound Loading Management</h2>
+                <p>Staff tablet interface for managing outbound shipments with pick list, item verification, and loading progress tracking.</p>
+                <span class="badge">Tablet</span>
+                <div class="meta">
+                    <span>📐 768px</span>
+                    <span>👤 Staff</span>
+                </div>
+            </a>
+
+            <a href="21-driver-bol-signing.html" class="card">
+                <div class="card-icon">✍️</div>
+                <h2>BOL Digital Signing</h2>
+                <p>Driver mobile interface for cargo inspection, Bill of Lading review, and digital signature capture for outbound shipments.</p>
+                <span class="badge">Mobile</span>
+                <div class="meta">
+                    <span>📐 375x812px</span>
+                    <span>👤 Driver</span>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title">📊 Monitoring & Insights</h2>
+        <div class="grid">
+            <a href="16-org-dashboard.html" class="card">
+                <div class="card-icon">📊</div>
+                <h2>Organization Dashboard</h2>
+                <p>Multi-location KPIs, trends, and warehouse comparison with Chart.js visualizations.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1800px</span>
+                    <span>👤 Admin/Executive</span>
+                </div>
+            </a>
+
+            <a href="17-berth-utilization.html" class="card">
+                <div class="card-icon">🔥</div>
+                <h2>Berth Utilization Analytics</h2>
+                <p>Hourly heatmap, daily trends, and zone comparison for optimization insights.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1600px</span>
+                    <span>👤 Manager/Admin</span>
+                </div>
+            </a>
+
+            <a href="18-cargo-tracking.html" class="card">
+                <div class="card-icon">📦</div>
+                <h2>Cargo Tracking Status</h2>
+                <p>Real-time cargo location tracking with WMS integration and status updates.</p>
+                <span class="badge">Desktop</span>
+                <div class="meta">
+                    <span>📐 1400px</span>
+                    <span>👤 Staff/Manager</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
